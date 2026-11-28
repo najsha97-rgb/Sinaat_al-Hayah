@@ -6,16 +6,26 @@ Menyediakan bacaan dwibahasa Arab–Melayu, nota kaki [1..89], ringkasan eksklus
 60 mutiara kata hikmah, 45 glosari istilah, carian penuh, dan penghantaran PDF.
 """
 
+import concurrent.futures
 import html
 import json
 import os
 import random
 import re
+import socket
 import socketserver
 import threading
 import time
 from http.server import BaseHTTPRequestHandler
 from pathlib import Path
+
+# Paksa resolusi IPv4 untuk mengelakkan kelewatan 20 saat (timeout IPv6) di Windows / ISP tempatan
+_original_getaddrinfo = socket.getaddrinfo
+
+def _ipv4_getaddrinfo(host, port, family=0, type=0, proto=0, flags=0):
+    return _original_getaddrinfo(host, port, socket.AF_INET, type, proto, flags)
+
+socket.getaddrinfo = _ipv4_getaddrinfo
 
 try:
     import requests
@@ -563,9 +573,16 @@ def load_bot_token() -> str:
 class TelegramClient:
     def __init__(self, token: str):
         self.base = f"https://api.telegram.org/bot{token}"
+        self.session = requests.Session()
+        self.poll_session = requests.Session()
+        adapter = requests.adapters.HTTPAdapter(pool_connections=10, pool_maxsize=20, max_retries=2)
+        self.session.mount("https://", adapter)
+        self.poll_session.mount("https://", adapter)
 
-    def call(self, method: str, payload: dict):
-        resp = requests.post(f"{self.base}/{method}", json=payload, timeout=40)
+    def call(self, method: str, payload: dict, is_poll: bool = False):
+        s = self.poll_session if is_poll else self.session
+        timeout = 40 if is_poll else 15
+        resp = s.post(f"{self.base}/{method}", json=payload, timeout=timeout)
         return resp.json()
 
     def send_action_result(self, chat_id: int, res: dict, message_id: int | None = None):
@@ -573,7 +590,7 @@ class TelegramClient:
             cover_path = next((p for p in COVER_CANDIDATES if p.exists()), None)
             if cover_path:
                 with cover_path.open("rb") as f:
-                    requests.post(
+                    self.session.post(
                         f"{self.base}/sendPhoto",
                         data={"chat_id": chat_id, "caption": "🖼️ Ilustrasi Kulit Rasmi — Membina Kehidupan (Ṣinā‘at al-Ḥayāh)"},
                         files={"photo": (cover_path.name, f, "image/png")},
@@ -593,7 +610,7 @@ class TelegramClient:
                 })
                 return
             with pdf_path.open("rb") as f:
-                requests.post(
+                self.session.post(
                     f"{self.base}/sendDocument",
                     data={"chat_id": chat_id, "caption": "📘 Membina Kehidupan (Ṣinā‘at al-Ḥayāh) — Edisi Lengkap PDF"},
                     files={"document": (pdf_path.name, f, "application/pdf")},
@@ -615,6 +632,10 @@ class TelegramClient:
                 payload["reply_markup"] = kb
             r = self.call("editMessageText", payload)
             if r.get("ok"):
+                return
+            # Elakkan hantar mesej baharu jika teks tidak berubah (Telegram 'message is not modified')
+            desc = str(r.get("description", "")).lower()
+            if "message is not modified" in desc:
                 return
 
         for idx, chunk in enumerate(chunks):
@@ -642,36 +663,45 @@ def main():
     start_health_server()
     client = TelegramClient(token)
     offset = None
-    print("SINAAT_BOT sedang berjalan (Long Polling)...")
+    executor = concurrent.futures.ThreadPoolExecutor(max_workers=4)
+    print("SINAAT_BOT sedang berjalan (Pantas IPv4 + Session Pooling)...")
+
+    def process_update(upd):
+        try:
+            if "message" in upd:
+                msg = upd["message"]
+                chat_id = msg["chat"]["id"]
+                txt = msg.get("text", "")
+                if txt:
+                    res = handle_text_command(chat_id, txt)
+                    client.send_action_result(chat_id, res)
+            elif "callback_query" in upd:
+                cq = upd["callback_query"]
+                # Jawab callback serta-merta agar UI butang responsif <0.2s tanpa putaran
+                client.call("answerCallbackQuery", {"callback_query_id": cq["id"]})
+                chat_id = cq["message"]["chat"]["id"]
+                msg_id = cq["message"]["message_id"]
+                res = handle_callback(chat_id, cq.get("data", ""))
+                client.send_action_result(chat_id, res, message_id=msg_id)
+        except Exception as exc:
+            print(f"[Ralat Proses Update] {exc}")
 
     while True:
         try:
-            updates = client.call("getUpdates", {"timeout": 30, "offset": offset})
+            updates = client.call("getUpdates", {"timeout": 30, "offset": offset}, is_poll=True)
             if not updates.get("ok"):
-                time.sleep(3)
+                time.sleep(2)
                 continue
             for upd in updates.get("result", []):
                 offset = upd["update_id"] + 1
-                if "message" in upd:
-                    msg = upd["message"]
-                    chat_id = msg["chat"]["id"]
-                    txt = msg.get("text", "")
-                    if txt:
-                        res = handle_text_command(chat_id, txt)
-                        client.send_action_result(chat_id, res)
-                elif "callback_query" in upd:
-                    cq = upd["callback_query"]
-                    client.call("answerCallbackQuery", {"callback_query_id": cq["id"]})
-                    chat_id = cq["message"]["chat"]["id"]
-                    msg_id = cq["message"]["message_id"]
-                    res = handle_callback(chat_id, cq.get("data", ""))
-                    client.send_action_result(chat_id, res, message_id=msg_id)
+                executor.submit(process_update, upd)
         except KeyboardInterrupt:
             print("SINAAT_BOT dihentikan.")
+            executor.shutdown(wait=False)
             break
         except Exception as exc:
             print(f"[Ralat Polling] {exc}")
-            time.sleep(5)
+            time.sleep(3)
 
 
 if __name__ == "__main__":

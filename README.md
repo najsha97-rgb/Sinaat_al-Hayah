@@ -1,7 +1,7 @@
 # ṢINĀ‘AT AL-ḤAYĀH — MEMBINA KEHIDUPAN
 ### صِنَاعَةُ الْحَيَاةِ
 **Teori Kesetiaan, Motivasi, Seni dan Strategi Membentuk Penggerak Kehidupan dan Pendukung Peradaban**  
-*Karya Agung Asy-Syeikh Muhammad Ahmad Ar-Rasyid (رحمه الله)*
+*Karya Mantap Asy-Syeikh Muhammad Ahmad Ar-Rasyid (رحمه الله)*
 
 [![PWA](https://img.shields.io/badge/PWA-Offline--First-10b981?style=for-the-badge&logo=pwa)](https://najsha97-rgb.github.io/Sinaat_al-Hayah/)
 [![GitHub Pages](https://img.shields.io/badge/GitHub-Pages-181717?style=for-the-badge&logo=github)](https://najsha97-rgb.github.io/Sinaat_al-Hayah/)
@@ -12,9 +12,9 @@
 ---
 
 ## 🌟 PENGENALAN
-Aplikasi Web Progresif (PWA) dan Arkib Ilmiah Digital Dwibahasa (Arab–Melayu) bagi karya monumental **Ṣinā‘at al-Ḥayāh** oleh tokoh pemikir haraki terulung dunia Islam, **Asy-Syeikh Muḥammad Aḥmad ar-Rāsyid** (*rahimahullah*). 
+Aplikasi Web Progresif (PWA) dan Arkib Ilmiah Digital Dwibahasa (Arab–Melayu) bagi karya mantap **Ṣinā‘at al-Ḥayāh** oleh tokoh pemikir haraki terulung dunia Islam, **Asy-Syeikh Muḥammad Aḥmad ar-Rāsyid** (*rahimahullah*). 
 
-Buku ini merupakan magnum opus strategi pembinaan tamadun yang mengadunkan falsafah kesetiaan (*al-walā'*), sains kepimpinan peradaban, pembentukan jisim kritikal pakar (*critical mass*), dan transformasi ummah melangkaui aktivisme rutin menuju peneraju **Peradaban Baru Islam (PBI)**.
+Buku ini merupakan karya strategi pembinaan tamadun yang mengadunkan falsafah kesetiaan (*al-walā'*), sains kepimpinan peradaban, pembentukan jisim kritikal pakar (*critical mass*), dan transformasi ummah melangkaui aktivisme rutin menuju peneraju **Peradaban Baru Islam (PBI)**.
 
 ---
 
@@ -35,7 +35,7 @@ Naskhah ini dibahagikan kepada Mukadimah, 6 Bab Induk, Wasiat Penutup, dan Lampi
 6. ⚖️ **Bab 5: Pembetulan Haluan dan Syarat-Syarat (Istidrākāt wa Shurūṭ)**
    - *Intisari:* Dialog pengkhususan di Dār al-Nadwah, pemisahan syariat vs adat tempatan, kematangan memaafkan sesama mukmin (*Al-Mu'min Yuṣāfiḥ*), dan pengurusan risiko kegagalan awal.
 7. 🧭 **Bab 6: Wasiat Penutup — Bekalan Perjalanan (Wa Ba‘du)**
-   - *Intisari:* Wasiat agung tentang keseimbangan antara keheningan uzlah jiwa dan kesungguhan terjun ke medan peradaban.
+   - *Intisari:* Wasiat mantap tentang keseimbangan antara keheningan uzlah jiwa dan kesungguhan terjun ke medan peradaban.
 8. 📑 **Lampiran: Ringkasan Falsafah Buku (Al-Mustakhlaṣ)**
    - *Intisari:* Rumusan padat formula *Ṣinā‘at al-Ḥayāh* sebagai panduan eksekutif harian para aktivis dan pendukung perubahan.
 

@@ -3,7 +3,7 @@
 SINAAT_BOT — Bot Telegram Interaktif Buku Ṣinā‘at al-Ḥayāh (Membina Kehidupan)
 Karya Muḥammad Aḥmad al-Rāsyid.
 Menyediakan bacaan dwibahasa Arab–Melayu, nota kaki [1..89], ringkasan eksklusif,
-60 mutiara kata hikmah, 45 glosari istilah, carian penuh, dan penghantaran PDF.
+60 mutiara kata hikmah, 45 glosari istilah, dan carian penuh.
 """
 
 import concurrent.futures
@@ -38,12 +38,9 @@ QUOTES_FILE = BASE_DIR / "sinaat_quotes.json"
 GLOSSARY_FILE = BASE_DIR / "sinaat_glossary.json"
 CONFIG_FILE = BASE_DIR / "config.json"
 
-PDF_CANDIDATES = [
-    BASE_DIR.parent / "SINAAT_PWA" / "pdf" / "Membina_Kehidupan_Sinaat_al_Hayah.pdf",
-    BASE_DIR.parent / "PENERBITAN BUKU" / "Membina_Kehidupan_Sinaat_al_Hayah.pdf",
-]
-
 COVER_CANDIDATES = [
+    BASE_DIR / "cover_sinaat.png",
+    BASE_DIR.parent / "images" / "cover_sinaat.png",
     BASE_DIR.parent / "SINAAT_PWA" / "images" / "cover_sinaat.png",
     BASE_DIR.parent / "PENERBITAN BUKU" / "ilustrasi" / "cover_redrawn_sinaat.png",
 ]
@@ -156,8 +153,7 @@ def build_main_menu_response() -> tuple[str, dict]:
         "• <code>/glosari [kata]</code> — Glosari istilah konsep\n"
         "• <code>/cari [kata kunci]</code> — Carian seluruh buku\n"
         "• <code>/nota [1-89]</code> — Semak nota kaki\n"
-        "• <code>/kulit</code> — Ilustrasi &amp; huraian logik kulit buku\n"
-        "• <code>/pdf</code> — Muat turun naskhah PDF buku"
+        "• <code>/kulit</code> — Ilustrasi &amp; huraian logik kulit buku"
     )
     kb = {
         "inline_keyboard": [
@@ -171,11 +167,10 @@ def build_main_menu_response() -> tuple[str, dict]:
             ],
             [
                 {"text": "🖼️ Ilustrasi Kulit", "callback_data": "action:cover"},
-                {"text": "📥 Muat Turun PDF", "callback_data": "action:pdf"},
+                {"text": "🌐 Buka Web PWA", "url": "https://sinaat-al-hayah.pages.dev/"},
             ],
             [
-                {"text": "🌐 Buka Web PWA", "url": "https://sinaat-al-hayah.pages.dev/"},
-                {"text": "ℹ️ Bantuan", "callback_data": "menu:help"},
+                {"text": "ℹ️ Panduan & Bantuan", "callback_data": "menu:help"},
             ],
         ]
     }
@@ -466,8 +461,6 @@ def handle_text_command(chat_id: int, text: str) -> dict:
             "text": f"📝 <b>Nota Kaki [{key}]</b> (<i>{tg_escape(entry.get('chapter', ''))}</i>)\n────────────────────\n{tg_escape(entry['text'])}",
             "reply_markup": None,
         }
-    if cmd == "/pdf":
-        return {"type": "pdf"}
     if cmd == "/kulit":
         return {"type": "cover"}
     if cmd in ("/help", "/bantuan"):
@@ -489,8 +482,6 @@ def handle_callback(chat_id: int, data: str) -> dict:
     if data == "menu:ringkasan":
         msg, kb = build_chapters_menu("sum")
         return {"type": "edit", "text": msg, "reply_markup": kb}
-    if data == "action:pdf":
-        return {"type": "pdf"}
     if data == "action:cover":
         return {"type": "cover"}
     if data == "quote:rand":
@@ -599,23 +590,6 @@ class TelegramClient:
             msg, kb = format_subtopic_reading(chat_id, 0, 0, 0)
             for chunk in chunk_html_message(msg):
                 self.call("sendMessage", {"chat_id": chat_id, "text": chunk, "parse_mode": "HTML", "reply_markup": kb})
-            return
-
-        if res["type"] == "pdf":
-            pdf_path = next((p for p in PDF_CANDIDATES if p.exists()), None)
-            if not pdf_path:
-                self.call("sendMessage", {
-                    "chat_id": chat_id,
-                    "text": "Fail PDF buku belum ditemui di pelayan. Sila rujuk folder PENERBITAN BUKU.",
-                })
-                return
-            with pdf_path.open("rb") as f:
-                self.session.post(
-                    f"{self.base}/sendDocument",
-                    data={"chat_id": chat_id, "caption": "📘 Membina Kehidupan (Ṣinā‘at al-Ḥayāh) — Edisi Lengkap PDF"},
-                    files={"document": (pdf_path.name, f, "application/pdf")},
-                    timeout=90,
-                )
             return
 
         chunks = chunk_html_message(res["text"])

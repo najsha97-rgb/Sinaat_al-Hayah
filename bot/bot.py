@@ -38,6 +38,13 @@ QUOTES_FILE = BASE_DIR / "sinaat_quotes.json"
 GLOSSARY_FILE = BASE_DIR / "sinaat_glossary.json"
 CONFIG_FILE = BASE_DIR / "config.json"
 
+SUMMARY_PDF_CANDIDATES = [
+    BASE_DIR / "Ringkasan_Eksklusif_Sinaat_al_Hayah.pdf",
+    BASE_DIR.parent / "docs" / "Ringkasan_Eksklusif_Sinaat_al_Hayah.pdf",
+    BASE_DIR.parent / "pdf" / "Ringkasan_Eksklusif_Sinaat_al_Hayah.pdf",
+    BASE_DIR.parent / "PENERBITAN BUKU" / "Ringkasan_Eksklusif_Sinaat_al_Hayah.pdf",
+]
+
 COVER_CANDIDATES = [
     BASE_DIR / "cover_sinaat.png",
     BASE_DIR.parent / "images" / "cover_sinaat.png",
@@ -149,6 +156,7 @@ def build_main_menu_response() -> tuple[str, dict]:
         "Pilih menu di bawah atau gunakan arahan:\n"
         "• <code>/bab</code> — Pilih bab &amp; baca dwibahasa\n"
         "• <code>/ringkasan</code> — Ringkasan eksklusif &amp; Kunci Amal Haraki\n"
+        "• <code>/pdf</code> — Muat turun PDF Ringkasan Eksklusif\n"
         "• <code>/mutiara [kata]</code> — Mutiara kata hikmah\n"
         "• <code>/glosari [kata]</code> — Glosari istilah konsep\n"
         "• <code>/cari [kata kunci]</code> — Carian seluruh buku\n"
@@ -162,14 +170,15 @@ def build_main_menu_response() -> tuple[str, dict]:
                 {"text": "📋 Ringkasan", "callback_data": "menu:ringkasan"},
             ],
             [
+                {"text": "📥 Muat Turun Ringkasan (PDF)", "callback_data": "action:pdf_ringkasan"},
                 {"text": "💎 Mutiara Rawak", "callback_data": "quote:rand"},
+            ],
+            [
                 {"text": "📚 Glosari Rawak", "callback_data": "gloss:rand"},
-            ],
-            [
                 {"text": "🖼️ Ilustrasi Kulit", "callback_data": "action:cover"},
-                {"text": "🌐 Buka Web PWA", "url": "https://sinaat-al-hayah.pages.dev/"},
             ],
             [
+                {"text": "🌐 Buka Web PWA", "url": "https://sinaat-al-hayah.pages.dev/"},
                 {"text": "ℹ️ Panduan & Bantuan", "callback_data": "menu:help"},
             ],
         ]
@@ -180,6 +189,8 @@ def build_main_menu_response() -> tuple[str, dict]:
 def build_chapters_menu(prefix: str = "ch") -> tuple[str, dict]:
     title = "📖 <b>Pilih Bahagian / Bab Buku:</b>" if prefix == "ch" else "📋 <b>Pilih Bab untuk Ringkasan Eksklusif:</b>"
     rows = []
+    if prefix == "sum":
+        rows.append([{"text": "📥 Muat Turun Ringkasan Penuh (PDF)", "callback_data": "action:pdf_ringkasan"}])
     for idx, ch in enumerate(BOOK_DATA.get("chapters", [])):
         label = f"{ch['number']} — {ch['title']}"
         if len(label) > 48:
@@ -303,7 +314,10 @@ def format_summary(ch_idx: int) -> tuple[str, dict]:
                 {"text": "📖 Baca Teks Bab", "callback_data": f"ch:{ch_idx}"},
                 {"text": "📋 Semua Ringkasan", "callback_data": "menu:ringkasan"},
             ],
-            [{"text": "🏠 Menu Utama", "callback_data": "menu:home"}],
+            [
+                {"text": "📥 Muat Turun Ringkasan (PDF)", "callback_data": "action:pdf_ringkasan"},
+                {"text": "🏠 Menu Utama", "callback_data": "menu:home"},
+            ],
         ]
     }
     return "\n\n".join(lines), kb
@@ -461,6 +475,8 @@ def handle_text_command(chat_id: int, text: str) -> dict:
             "text": f"📝 <b>Nota Kaki [{key}]</b> (<i>{tg_escape(entry.get('chapter', ''))}</i>)\n────────────────────\n{tg_escape(entry['text'])}",
             "reply_markup": None,
         }
+    if cmd in ("/pdf", "/ringkasan_pdf", "/muatturun"):
+        return {"type": "pdf_ringkasan"}
     if cmd == "/kulit":
         return {"type": "cover"}
     if cmd in ("/help", "/bantuan"):
@@ -482,6 +498,8 @@ def handle_callback(chat_id: int, data: str) -> dict:
     if data == "menu:ringkasan":
         msg, kb = build_chapters_menu("sum")
         return {"type": "edit", "text": msg, "reply_markup": kb}
+    if data in ("action:pdf_ringkasan", "action:pdf"):
+        return {"type": "pdf_ringkasan"}
     if data == "action:cover":
         return {"type": "cover"}
     if data == "quote:rand":
@@ -590,6 +608,29 @@ class TelegramClient:
             msg, kb = format_subtopic_reading(chat_id, 0, 0, 0)
             for chunk in chunk_html_message(msg):
                 self.call("sendMessage", {"chat_id": chat_id, "text": chunk, "parse_mode": "HTML", "reply_markup": kb})
+            return
+
+        if res["type"] == "pdf_ringkasan":
+            pdf_path = next((p for p in SUMMARY_PDF_CANDIDATES if p.exists()), None)
+            if not pdf_path:
+                self.call("sendMessage", {
+                    "chat_id": chat_id,
+                    "text": "Fail PDF Ringkasan Eksklusif sedang disiapkan. Sila layari Web PWA untuk bacaan pantas.",
+                })
+                return
+            with pdf_path.open("rb") as f:
+                self.session.post(
+                    f"{self.base}/sendDocument",
+                    data={
+                        "chat_id": chat_id,
+                        "caption": "📑 <b>Ringkasan Eksklusif & Peta Konsep Ṣinā‘at al-Ḥayāh</b>\n"
+                                   "<i>Membina Kehidupan: Teori Kesetiaan, Motivasi & Strategi</i>\n"
+                                   "Karya: Muḥammad Aḥmad al-Rāsyid rahimahullah",
+                        "parse_mode": "HTML",
+                    },
+                    files={"document": (pdf_path.name, f, "application/pdf")},
+                    timeout=90,
+                )
             return
 
         chunks = chunk_html_message(res["text"])

@@ -164,6 +164,7 @@ def build_main_menu_response() -> tuple[str, dict]:
                 {"text": "📥 Muat Turun PDF", "callback_data": "action:pdf"},
             ],
             [
+                {"text": "🌐 Buka Web PWA", "url": "https://sinaat-al-hayah.pages.dev/"},
                 {"text": "ℹ️ Bantuan", "callback_data": "menu:help"},
             ],
         ]

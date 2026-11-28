@@ -2,6 +2,7 @@ services:
   - type: web
     name: sinaat-al-hayah-bot
     env: python
+    rootDir: bot
     buildCommand: pip install -r requirements.txt
     startCommand: python bot.py
     envVars:

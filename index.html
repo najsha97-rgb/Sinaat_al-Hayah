@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const m = document.querySelector('meta[name="color-scheme"]');
+      const saved = localStorage.getItem('sinaat_theme');
+      const isDark = (saved === 'dark') || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      const theme = isDark ? 'dark' : 'light';
+      if (m && (saved === 'light' || saved === 'dark')) m.content = saved;
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch {}
+  </script>
+  <meta name="theme-color" content="#0c4a3e">
+  <meta name="description" content="Pembaca digital dwibahasa Arab–Melayu, ringkasan eksklusif, 60 mutiara kata hikmah, dan 45 glosari istilah buku Ṣinā‘at al-Ḥayāh karya Muḥammad Aḥmad al-Rāsyid.">
+  <title>Ṣinā‘at al-Ḥayāh — Membina Kehidupan | PWA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="./icons/favicon.png">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./css/style.css">
+  <script defer src="./data/sinaat_data.js"></script>
+  <script defer src="./data/sinaat_quotes.js"></script>
+  <script defer src="./data/sinaat_glossary.js"></script>
+  <script defer src="./js/app.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Langkau ke kandungan utama</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <button type="button" id="btn-mobile-drawer" class="icon-btn mobile-only" aria-label="Buka senarai bab" aria-haspopup="dialog" aria-controls="mobile-drawer-dialog">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <img src="./icons/icon-192.png" alt="" class="brand-logo" width="40" height="40">
+        <div class="brand-text">
+          <span class="brand-ar" lang="ar" dir="rtl">صِنَاعَةُ الْحَيَاةِ</span>
+          <span class="brand-title">Membina Kehidupan</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="btn-open-search" class="action-pill" aria-haspopup="dialog" aria-controls="search-dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="btn-label">Cari</span>
+        </button>
+
+        <a href="./infografik.html" class="action-pill" title="Buka Infografik Visual &amp; Aliran Siri Buku" style="text-decoration:none;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+          <span class="btn-label">Infografik</span>
+        </a>
+
+        <button type="button" id="btn-open-peradaban" class="action-pill" title="Wawasan Ummah Fadhilah &amp; PBI" onclick="openPeradabanModal()">
+          <span style="font-size:1.05rem; line-height:1;">🌍</span>
+          <span class="btn-label">Ummah Fadhilah &amp; PBI</span>
+        </button>
+
+        <button type="button" id="btn-open-bookmarks" class="action-pill" aria-haspopup="dialog" aria-controls="bookmarks-dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <span class="btn-label">Penanda</span>
+          <span id="bookmark-count" class="badge-count" hidden>0</span>
+        </button>
+
+        <button type="button" id="btn-theme-toggle" class="icon-btn" aria-label="Tukar tema warna" aria-pressed="false" title="Tukar mod terang/gelap">
+          <svg id="icon-sun" class="theme-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg id="icon-moon" class="theme-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="tabs-nav" aria-label="Bahagian Ekosistem Buku">
+      <div class="tabs-bar" focusgroup="tablist nomemory" role="tablist" aria-label="Mod Kandungan">
+        <button type="button" role="tab" id="tab-reader" aria-controls="panel-reader" aria-selected="true">Teks Penuh</button>
+        <button type="button" role="tab" id="tab-summary" aria-controls="panel-summary" aria-selected="false">Ringkasan Eksklusif</button>
+        <button type="button" role="tab" id="tab-quotes" aria-controls="panel-quotes" aria-selected="false">Mutiara Hikmah <span class="tab-badge">60</span></button>
+        <button type="button" role="tab" id="tab-glossary" aria-controls="panel-glossary" aria-selected="false">Glosari Istilah <span class="tab-badge">45</span></button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar-desktop" aria-label="Navigasi Bab Buku">
+      <div class="sidebar-cover-card">
+        <img src="./images/cover_sinaat.png" alt="Kulit buku Membina Kehidupan: Ṣinā‘at al-Ḥayāh" class="cover-thumb">
+        <div class="cover-meta">
+          <p class="cover-author">Muḥammad Aḥmad al-Rāsyid</p>
+          <p class="cover-stats" id="sidebar-stats">11 bahagian · 41 subtajuk · 89 nota kaki</p>
+        </div>
+      </div>
+
+      <div class="sidebar-heading">Senarai Bab &amp; Bahagian</div>
+      <ul id="desktop-chapter-list" class="chapter-nav-list"></ul>
+    </aside>
+
+    <main id="main-content" class="main-workspace" tabindex="-1">
+      <!-- PANEL 1: READER -->
+      <div id="panel-reader" role="tabpanel" aria-labelledby="tab-reader">
+        <div class="panel-inner">
+          <section class="chapter-hero">
+            <div class="hero-top-row">
+              <span id="reader-badge" class="chapter-kicker">MUKADIMAH</span>
+              <div class="hero-controls">
+                <button type="button" id="btn-bookmark-current" class="chip-btn" aria-pressed="false">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                  <span>Tandai Bab</span>
+                </button>
+              </div>
+            </div>
+            <h1 id="reader-chapter-title" class="chapter-title">Memuatkan buku...</h1>
+            <p id="reader-chapter-ar" class="chapter-title-ar" lang="ar" dir="rtl"></p>
+
+            <div class="reader-toolbar">
+              <div class="toolbar-group" role="group" aria-label="Mod paparan bahasa">
+                <button type="button" class="mode-btn active" data-mode="bilingual">Selari</button>
+                <button type="button" class="mode-btn" data-mode="malay">Melayu</button>
+                <button type="button" class="mode-btn" data-mode="arabic">Arab</button>
+              </div>
+
+              <div class="toolbar-group" role="group" aria-label="Saiz teks">
+                <button type="button" id="btn-font-dec" class="mode-btn" aria-label="Kecilkan saiz teks">A-</button>
+                <span id="font-size-label" class="font-indicator">100%</span>
+                <button type="button" id="btn-font-inc" class="mode-btn" aria-label="Besarkan saiz teks">A+</button>
+              </div>
+
+              <div class="toolbar-group">
+                <label for="subtopic-jump" class="visually-hidden">Lompat ke subtajuk</label>
+                <select id="subtopic-jump" class="subtopic-select" aria-label="Lompat ke subtajuk"></select>
+              </div>
+            </div>
+          </section>
+
+          <div id="missing-scan-banner" class="notice-banner" hidden>
+            <strong>Nota Integriti Sumber:</strong> Bahagian akhir Bab 6 pada imbasan naskhah asal (halaman 132–133) tiada dalam sumber digital dan kekal ditanda secara amanah tanpa rekaan teks.
+          </div>
+
+          <div id="reader-content" class="reader-stream"></div>
+
+          <nav class="chapter-pager" aria-label="Navigasi antara subtajuk dan bab">
+            <button type="button" id="btn-prev-item" class="pager-card pager-prev">
+              <svg class="pager-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+              <span class="pager-text">
+                <span class="pager-kicker">SEBELUMNYA</span>
+                <span id="prev-item-title" class="pager-title">—</span>
+              </span>
+            </button>
+            <button type="button" id="btn-next-item" class="pager-card pager-next">
+              <span class="pager-text">
+                <span class="pager-kicker">SETERUSNYA</span>
+                <span id="next-item-title" class="pager-title">—</span>
+              </span>
+              <svg class="pager-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </nav>
+        </div>
+      </div>
+
+      <!-- PANEL 2: SUMMARY -->
+      <div id="panel-summary" role="tabpanel" aria-labelledby="tab-summary" hidden="until-found">
+        <div class="panel-inner">
+          <div class="section-header-card">
+            <div>
+              <span class="chapter-kicker">INTISARI ILMIAH &amp; MANHAJ</span>
+              <h2 id="summary-heading" class="section-title">Ringkasan Eksklusif Bab Semasa</h2>
+            </div>
+            <div class="toolbar-group" role="group" aria-label="Skop ringkasan">
+              <button type="button" class="scope-btn active" data-scope="chapter">Keseluruhan Bab</button>
+              <button type="button" class="scope-btn" data-scope="subtopic">Subtajuk Spesifik</button>
+            </div>
+          </div>
+
+          <div id="summary-content" class="summary-stack"></div>
+        </div>
+      </div>
+
+      <!-- PANEL 3: QUOTES -->
+      <div id="panel-quotes" role="tabpanel" aria-labelledby="tab-quotes" hidden="until-found">
+        <div class="panel-inner">
+          <div class="section-header-card">
+            <div>
+              <span class="chapter-kicker">MUTIARA KATA HIKMAH</span>
+              <h2 class="section-title">60 Untaian Hikmah Tarbawi &amp; Haraki</h2>
+            </div>
+            <div class="filter-controls">
+              <label for="quotes-filter-cat" class="visually-hidden">Tapis kategori hikmah</label>
+              <select id="quotes-filter-cat" class="filter-select" aria-label="Tapis kategori hikmah">
+                <option value="all">Semua Kategori</option>
+              </select>
+              <label for="quotes-search" class="visually-hidden">Cari mutiara kata hikmah</label>
+              <input type="search" id="quotes-search" class="filter-input" placeholder="Cari kata kunci atau tokoh...">
+            </div>
+          </div>
+          <div class="font-compare-bar" role="group" aria-label="Pilihan Font Arab Mutiara Hikmah">
+            <span class="font-compare-label">Pilihan Font Arab:</span>
+            <button type="button" class="font-pill-btn active" data-quote-font="amiri">Semua Amiri Gold</button>
+            <button type="button" class="font-pill-btn" data-quote-font="compare">Banding Berselang-Seli</button>
+            <button type="button" class="font-pill-btn" data-quote-font="almarai">Semua Almarai Gold</button>
+          </div>
+          <p id="quotes-count-info" class="results-meta"></p>
+          <div id="quotes-grid" class="cards-grid"></div>
+        </div>
+      </div>
+
+      <!-- PANEL 4: GLOSSARY -->
+      <div id="panel-glossary" role="tabpanel" aria-labelledby="tab-glossary" hidden="until-found">
+        <div class="panel-inner">
+          <div class="section-header-card">
+            <div>
+              <span class="chapter-kicker">GLOSARI KONSEP TAMADUN &amp; HARAKAH</span>
+              <h2 class="section-title">45 Istilah Utama Buku Ṣinā‘at al-Ḥayāh</h2>
+            </div>
+            <div class="filter-controls">
+              <label for="glossary-filter-cat" class="visually-hidden">Tapis kategori glosari</label>
+              <select id="glossary-filter-cat" class="filter-select" aria-label="Tapis kategori glosari">
+                <option value="all">Semua Bahagian</option>
+              </select>
+              <label for="glossary-search" class="visually-hidden">Cari istilah glosari</label>
+              <input type="search" id="glossary-search" class="filter-input" placeholder="Cari istilah Arab atau Melayu...">
+            </div>
+          </div>
+          <p id="glossary-count-info" class="results-meta"></p>
+          <div id="glossary-grid" class="glossary-list"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- MOBILE DRAWER DIALOG -->
+  <dialog id="mobile-drawer-dialog" class="drawer-dialog" closedby="any" aria-labelledby="drawer-dialog-title">
+    <div class="dialog-header">
+      <h2 id="drawer-dialog-title">Senarai Bab &amp; Bahagian</h2>
+      <button type="button" class="dialog-close-btn" data-close-dialog="mobile-drawer-dialog" aria-label="Tutup senarai bab">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <ul id="mobile-chapter-list" class="chapter-nav-list"></ul>
+    </div>
+  </dialog>
+
+  <!-- FOOTNOTE DIALOG -->
+  <dialog id="footnote-dialog" class="app-dialog" closedby="any" aria-labelledby="fn-dialog-title">
+    <div class="dialog-header">
+      <h2 id="fn-dialog-title">Nota Kaki</h2>
+      <button type="button" class="dialog-close-btn" data-close-dialog="footnote-dialog" aria-label="Tutup nota kaki">&times;</button>
+    </div>
+    <div id="fn-dialog-body" class="dialog-body"></div>
+  </dialog>
+
+  <!-- SEARCH DIALOG -->
+  <dialog id="search-dialog" class="app-dialog app-dialog--wide" closedby="any" aria-labelledby="search-dialog-title">
+    <div class="dialog-header">
+      <h2 id="search-dialog-title">Carian Seluruh Buku</h2>
+      <button type="button" class="dialog-close-btn" data-close-dialog="search-dialog" aria-label="Tutup carian">&times;</button>
+    </div>
+    <div class="dialog-body">
+      <div class="search-bar-box">
+        <label for="global-search-input" class="visually-hidden">Kata kunci carian</label>
+        <input type="search" id="global-search-input" class="filter-input search-input-lg" placeholder="Taip perkataan Arab, Melayu, mutiara, atau istilah...">
+      </div>
+      <div id="global-search-results" class="search-results-list"></div>
+    </div>
+  </dialog>
+
+  <!-- BOOKMARKS DIALOG -->
+  <dialog id="bookmarks-dialog" class="app-dialog" closedby="any" aria-labelledby="bookmarks-dialog-title">
+    <div class="dialog-header">
+      <h2 id="bookmarks-dialog-title">Penanda Bacaan Disimpan</h2>
+      <button type="button" class="dialog-close-btn" data-close-dialog="bookmarks-dialog" aria-label="Tutup penanda">&times;</button>
+    </div>
+    <div id="bookmarks-list-body" class="dialog-body"></div>
+  </dialog>
+
+  <!-- PERADABAN & UMMAH FADHILAH MODAL -->
+  <div class="peradaban-modal-overlay" id="modalPeradabanSpotlight" style="display: none;" onclick="if(event.target===this)closePeradabanModal()">
+    <div class="peradaban-modal-box" role="dialog" aria-modal="true" aria-labelledby="peradaban-title">
+      <div class="peradaban-modal-header">
+        <div class="peradaban-modal-badge">🌍 WAWASAN 100 TAHUN KEDUA (PBI)</div>
+        <button type="button" class="dialog-close-btn" onclick="closePeradabanModal()" aria-label="Tutup">&times;</button>
+      </div>
+
+      <div class="peradaban-modal-body">
+        <div style="margin-bottom: 4px;">
+          <h2 id="peradaban-title" style="margin: 0; font-size: 1.35rem; font-weight: 800; color: light-dark(#0369a1, #7dd3fc);">Ummah Fadhilah, Kuasa Nasional &amp; Peradaban Baru Islam</h2>
+          <p style="margin: 4px 0 0; font-size: 0.85rem; color: var(--ink-secondary);">Sumbangan Buku Membina Kehidupan (Ṣinā‘at al-Ḥayāh) Sebagai Jurutera Tamadun &amp; Formula Kelayakan Haraki</p>
+        </div>
+
+        <!-- 1. Kedudukan Strategik -->
+        <div class="peradaban-card-highlight">
+          <div class="peradaban-card-header">
+            <span class="peradaban-card-icon">🧭</span>
+            <div>
+              <h3 style="margin:0; font-size:1.05rem; font-weight:700; color: light-dark(#0369a1, #7dd3fc);">Trajektori 5 Fasa Pemikiran al-Rāsyid &amp; Kedudukan Ṣinā‘at al-Ḥayāh</h3>
+              <span style="font-size:0.75rem; color: light-dark(#b45309, #fde047); font-weight:600;">Jambatan Pembina Kehidupan Sebelum Fasa Teorisasi Perubahan</span>
+            </div>
+          </div>
+          <p class="peradaban-desc-text">
+            Pemikiran al-Rāsyid berkembang secara berperingkat: bermula dengan <strong>Tetralogi Asas</strong> (<em>Al-Muntalaq, Al-‘Awā’iq, Al-Raqā’iq, Al-Masār</em>), diperkukuh dengan <strong>Manhajiyyah al-Tarbiyah al-Da‘wiyyah</strong> (sistem kurikulum kader), disusuli karya penting ini: <strong>Ṣinā‘at al-Ḥayāh</strong> (2004) sebagai <em>jurutera tamadun</em>, kemudian kematangan fiqh siyasah dalam <strong>Uṣūl al-Iftā' wa al-Ijtihād</strong> (4 jilid), sehinggalah terbitnya mahakarya akhir hayat beliau: <strong>Tanẓīr al-Taghyīr</strong> (Teorisasi Perubahan, 2012).
+          </p>
+          <p class="peradaban-desc-text" style="margin-top: 6px;">
+            Justeru, <strong>Ṣinā‘at al-Ḥayāh</strong> ialah prasyarat mutlak: umat tidak mampu melaksanakan peralihan kuasa dan perubahan sistemik (<em>Tanẓīr al-Taghyīr</em>) tanpa terlebih dahulu melahirkan pasukan pembina berdaya saing (<em>al-akiffā'</em>) yang menguasai formula <strong>Harta, Ilmu, dan Keindahan</strong>.
+          </p>
+        </div>
+
+        <!-- 2. Lima Teras Sumbangan Operasi -->
+        <div>
+          <h3 style="font-size:1rem; font-weight:800; color: var(--ink-primary); margin:0 0 10px; display:flex; align-items:center; gap:8px;">
+            <span>📌</span> <span>Lima Teras Sumbangan Operasi Ṣinā‘at al-Ḥayāh</span>
+          </h3>
+
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div class="peradaban-pillar-card">
+              <div class="peradaban-pillar-header">
+                <span class="peradaban-pillar-icon">🔓</span>
+                <div class="peradaban-pillar-titles">
+                  <h4>1. Anjakan Paradigma: Memecahkan Mangga Usang Kejumudan</h4>
+                  <span class="peradaban-pillar-tag">Epigraf &amp; 4 Bekalan Di Atas Arus</span>
+                </div>
+              </div>
+              <p class="peradaban-desc-text">
+                Menolak pasif dan fatalisme; membekalkan da'i dengan <strong>Sabar yang Indah, Ilmu yang Mantap, Harta yang Melimpah, dan Keindahan yang Mempesona</strong>.
+              </p>
+            </div>
+
+            <div class="peradaban-pillar-card">
+              <div class="peradaban-pillar-header">
+                <span class="peradaban-pillar-icon">⚛️</span>
+                <div class="peradaban-pillar-titles">
+                  <h4>2. Sunnatullah Kesetiaan Berorbit &amp; Kestabilan Atom (Bab 1)</h4>
+                  <span class="peradaban-pillar-tag">Fizik Kuantum &amp; Kuasa Pakatan (Al-Ḥilf)</span>
+                </div>
+              </div>
+              <p class="peradaban-desc-text">
+                Model organisasi berasaskan nukleus fikrah, kapasiti orbit &le; 90 elektron aktif untuk mengelakkan pereputan dalaman, dan pakatan strategik yang memelihara jati diri.
+              </p>
+            </div>
+
+            <div class="peradaban-pillar-card">
+              <div class="peradaban-pillar-header">
+                <span class="peradaban-pillar-icon">📊</span>
+                <div class="peradaban-pillar-titles">
+                  <h4>3. Kalkulus Matematik Dakwah &amp; Bank al-Tarjīḥ (Bab 2)</h4>
+                  <span class="peradaban-pillar-tag">Perancangan Demografi Empirikal</span>
+                </div>
+              </div>
+              <p class="peradaban-desc-text">
+                Model 20 Juta Populasi &rarr; 500k Elit &rarr; 250k Sasaran &rarr; <strong>1,000–3,000 Pasukan Pembina Khusus</strong> (Ulama Fiqh, Pemikir, Orator, Sasterawan, Falak, Doktor).
+              </p>
+            </div>
+
+            <div class="peradaban-pillar-card">
+              <div class="peradaban-pillar-header">
+                <span class="peradaban-pillar-icon">💎</span>
+                <div class="peradaban-pillar-titles">
+                  <h4>4. Formula Tiga Serangkai: Harta + Ilmu + Keindahan = Al-Akiffā'</h4>
+                  <span class="peradaban-pillar-tag">Kemandirian Ekonomi, Sains &amp; Estetika Sinan</span>
+                </div>
+              </div>
+              <p class="peradaban-desc-text">
+                Melahirkan golongan layak berdaya saing: integriti ekonomi pasar, penguasaan teleskop dan pisau bedah, serta estetika arsitektur dan seni khat penakluk jiwa.
+              </p>
+            </div>
+
+            <div class="peradaban-pillar-card">
+              <div class="peradaban-pillar-header">
+                <span class="peradaban-pillar-icon">🛡️</span>
+                <div class="peradaban-pillar-titles">
+                  <h4>5. Teori Kesatria (Fursān) &amp; 10 Benteng Pemelihara (Bab 3 &amp; 6)</h4>
+                  <span class="peradaban-pillar-tag">Dominasi Berpaksi &amp; Kilang Garisan Belakang</span>
+                </div>
+              </div>
+              <p class="peradaban-desc-text">
+                Nisbah 1,000 kesatria memandu 20,000 pengikut, dominasi berpaksi Palestin, jambatan sosial khidmat marhaen, dan 10 benteng kawalan mutu fikrah.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Pemetaan 8 Tonggak Kuasa Nasional -->
+        <div>
+          <h3 style="font-size:1rem; font-weight:800; color: var(--ink-primary); margin:0 0 10px; display:flex; align-items:center; gap:8px;">
+            <span>🏛️</span> <span>Pemetaan dengan Lapan (8) Tonggak Kuasa Nasional</span>
+          </h3>
+
+          <div style="overflow-x:auto;">
+            <table class="peradaban-matrix-table">
+              <thead>
+                <tr>
+                  <th style="width:25%;">Tonggak Kuasa Nasional</th>
+                  <th style="width:40%;">Sumbangan Ṣinā‘at al-Ḥayāh</th>
+                  <th style="width:35%;">Rujukan Konsep</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Tasawur &amp; Akidah</strong></td>
+                  <td>Tauhid rasional berpaksikan hukum alam kosmos; firasat masa hadapan.</td>
+                  <td><em>Al-Walā' Nāmūs al-Kawn &amp; Al-Qarā'in</em></td>
+                </tr>
+                <tr>
+                  <td><strong>2. Kepimpinan Berwibawa</strong></td>
+                  <td>Kepimpinan bertingkat, menara kawalan syura, pengiktirafan bakat unggul.</td>
+                  <td><em>Dua Tonggak di Menara Kawalan</em></td>
+                </tr>
+                <tr>
+                  <td><strong>3. Kedaulatan Syarak</strong></td>
+                  <td>Keseimbangan thawabit dan keluwesan ijtihad kreatif (al-infitāḥ).</td>
+                  <td><em>Al-Taq‘īd al-Jāmi‘ &amp; Al-‘Awāṣim</em></td>
+                </tr>
+                <tr>
+                  <td><strong>4. Kekuatan Ekonomi</strong></td>
+                  <td>Kemandirian modal harakah; memadukan pena ilmu dan gemerincing emas.</td>
+                  <td><em>Ṣarīr al-Qaṣabah &amp; Sūq ‘Ukāẓ</em></td>
+                </tr>
+                <tr>
+                  <td><strong>5. Kesatuan Ummah</strong></td>
+                  <td>Kuasa pakatan strategik molekul atom (al-ḥilf); saling melengkapi.</td>
+                  <td><em>Al-Ḥilf &amp; Al-Takāmul Haraki</em></td>
+                </tr>
+                <tr>
+                  <td><strong>6. Pertahanan &amp; Keselamatan</strong></td>
+                  <td>Kilang kader garisan belakang rahsia; kalis penyusupan oportunis.</td>
+                  <td><em>Tarbiyat al-Rijāl di Garisan Belakang</em></td>
+                </tr>
+                <tr>
+                  <td><strong>7. Sains, Teknologi &amp; Modal Insan</strong></td>
+                  <td>Bank al-Tarjīḥ; pakar falak, perubatan, undang-undang, kejuruteraan.</td>
+                  <td><em>Bank al-Tarjīḥ &amp; Pisau Bedah</em></td>
+                </tr>
+                <tr>
+                  <td><strong>8. Kesenian &amp; Integriti Budaya</strong></td>
+                  <td>Citra keindahan mempesona; seni bina Mimar Sinan dan kaligrafi khat.</td>
+                  <td><em>Al-Jamāl al-Bāhir &amp; Ṣan‘at al-Syumūkh</em></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4. Wawasan PBI: Wasiat Dwi-Paksi -->
+        <div style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(2, 132, 199, 0.15) 100%); border: 1px solid light-dark(#10b981, #34d399); border-radius: 14px; padding: 16px 20px;">
+          <h4 style="margin: 0 0 6px; font-size: 0.98rem; font-weight: 800; color: light-dark(#065f46, #6ee7b7); display:flex; align-items:center; gap:8px;">
+            <span>🚀</span> <span>Wawasan 100 Tahun Kedua Menuju Peradaban Baru Islam (PBI)</span>
+          </h4>
+          <p class="peradaban-desc-text" style="margin: 0;">
+            Pengarang menutup karyanya dengan <strong>Wasiat Dwi-Paksi</strong>: memadukan <strong>Takwa kepada Allah SWT (Paksi Ruhiyyah)</strong> dengan <strong>Membina Kehidupan (Paksi Ketamadunan)</strong>. 12 Pembaharuan Teori Haraki menjadi peta jalan bagi generasi 2026 ke hadapan untuk bangkit menegakkan kepimpinan adil dan peradaban yang diredai Allah Taala.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-live" class="toast-banner" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

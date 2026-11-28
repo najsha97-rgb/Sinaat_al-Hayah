@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infografik Aliran &amp; Siri Nombor — Ṣinā‘at al-Ḥayāh</title>
+  <link rel="icon" type="image/png" href="./icons/favicon.png">
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    .font-ar { font-family: 'Almarai', 'Amiri', serif; }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="bg-[#0b1315] text-slate-100 min-h-screen p-4 md:p-8 antialiased selection:bg-emerald-500 selection:text-white">
+
+  <!-- TOP BAR WITH BACK TO READER BUTTON -->
+  <div class="max-w-6xl mx-auto mb-6 flex items-center justify-between">
+    <a href="./index.html" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/60 text-emerald-400 hover:text-emerald-300 text-xs font-semibold transition-all">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      <span>Kembali ke Pembaca PWA</span>
+    </a>
+    <span class="text-xs text-slate-400 font-medium">Buku: <em>Ṣinā‘at al-Ḥayāh</em></span>
+  </div>
+
+  <div class="max-w-6xl mx-auto">
+    <!-- HEADER -->
+    <header class="mb-8 border-b border-emerald-800/40 pb-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-600/40 text-emerald-300 text-xs font-semibold tracking-wider uppercase mb-2">
+            <span>📊 Peta Visual, Turutan Nombor &amp; Siri Aliran</span>
+          </div>
+          <h1 class="text-2xl md:text-4xl font-extrabold tracking-tight text-white flex items-center gap-2">
+            <span>Infografik Aliran &amp; Siri Nombor</span>
+            <span class="text-emerald-400 font-ar text-2xl md:text-3xl font-normal">صِنَاعَةُ الحَيَاةِ</span>
+          </h1>
+          <p class="text-slate-400 text-sm mt-1.5 max-w-2xl">
+            Panduan visual menyeluruh merangkumi 10 modul aliran logik, nisbah matematik dakwah, rantaian sejarah tamadun, dan siri bertingkat daripada Epigraf hingga Penutup.
+          </p>
+        </div>
+
+        <!-- Metric Counter Grid -->
+        <div class="grid grid-cols-4 gap-2 bg-slate-900/90 p-3 rounded-2xl border border-slate-800 text-center shadow-lg">
+          <div class="px-2">
+            <div class="text-amber-400 font-black text-xl">4</div>
+            <div class="text-[10px] text-slate-400">Bekalan Arus</div>
+          </div>
+          <div class="px-2 border-l border-slate-800">
+            <div class="text-emerald-400 font-black text-xl">6</div>
+            <div class="text-[10px] text-slate-400">Saluran Firasat</div>
+          </div>
+          <div class="px-2 border-l border-slate-800">
+            <div class="text-cyan-400 font-black text-xl">10</div>
+            <div class="text-[10px] text-slate-400">Benteng Pengawal</div>
+          </div>
+          <div class="px-2 border-l border-slate-800">
+            <div class="text-yellow-400 font-black text-xl">12</div>
+            <div class="text-[10px] text-slate-400">Inovasi Teori</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Category Navigation Tabs -->
+      <nav class="flex items-center gap-2 overflow-x-auto pt-5 text-xs">
+        <button onclick="filterModule('all')" id="tab-all" class="tab-btn px-3.5 py-2 rounded-xl bg-emerald-600 text-white font-semibold whitespace-nowrap shadow-sm transition-all">
+          Semua Modul (10)
+        </button>
+        <button onclick="filterModule('teras')" id="tab-teras" class="tab-btn px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium whitespace-nowrap transition-all">
+          Epigraf &amp; Mukadimah
+        </button>
+        <button onclick="filterModule('kosmos')" id="tab-kosmos" class="tab-btn px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium whitespace-nowrap transition-all">
+          Bab 1: Kosmos &amp; Atom
+        </button>
+        <button onclick="filterModule('matematik')" id="tab-matematik" class="tab-btn px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium whitespace-nowrap transition-all">
+          Bab 2–3: Kalkulus Fursān
+        </button>
+        <button onclick="filterModule('sejarah')" id="tab-sejarah" class="tab-btn px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium whitespace-nowrap transition-all">
+          Bab 4: Rantaian Sejarah
+        </button>
+        <button onclick="filterModule('benteng')" id="tab-benteng" class="tab-btn px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium whitespace-nowrap transition-all">
+          Bab 5–6: 10 Benteng
+        </button>
+        <button onclick="filterModule('wasiat')" id="tab-wasiat" class="tab-btn px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium whitespace-nowrap transition-all">
+          Penutup: 12 Pembaharuan
+        </button>
+      </nav>
+    </header>
+
+    <!-- CONTENT MODULES -->
+    <main class="space-y-6">
+
+      <!-- 1. ALIRAN 4 FASA EPIGRAF -->
+      <section class="mod-card glass-card rounded-2xl p-6 border-l-4 border-l-amber-500 shadow-xl" data-cat="teras">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center font-bold text-sm">01</span>
+            <h2 class="text-lg md:text-xl font-bold text-white">Aliran 4 Fasa Pembebasan Epigraf Pembuka</h2>
+          </div>
+          <span class="text-xs text-amber-400 font-semibold bg-amber-950/60 px-3 py-1 rounded-full border border-amber-800/50">Aliran Fasa Haraki</span>
+        </div>
+        <p class="text-xs md:text-sm text-slate-300 mb-4">
+          Langkah anjakan paradigma pendakwah Muslim meredah belenggu keterasingan menuju kepimpinan tamadun:
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3.5">
+          <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800 relative">
+            <div class="text-amber-400 text-xs font-bold mb-1">FASA 1: KESEDARAN</div>
+            <div class="text-sm font-semibold text-white">Menolak Kelesuan Pasif</div>
+            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Menyedari himpitan tembok sempit dan kelesuan sikap pasif (*salb*) yang membelit diri.</p>
+          </div>
+          <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800 relative">
+            <div class="text-amber-400 text-xs font-bold mb-1">FASA 2: KEBERANIAN</div>
+            <div class="text-sm font-semibold text-white">Pecahkan Mangga Usang</div>
+            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Enggan menunggu "anak kunci lambat"; memecahkan mangga kejumudan dan mencampakkannya jauh.</p>
+          </div>
+          <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800 relative">
+            <div class="text-amber-400 text-xs font-bold mb-1">FASA 3: PENGEMBARAAN</div>
+            <div class="text-sm font-semibold text-white">Ilmu &amp; Al-Kitab</div>
+            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Melangkah keluar ke ufuk luas yang terang benderang bersama ilmu pengetahuan dan wahyu Al-Quran.</p>
+          </div>
+          <div class="bg-emerald-950/70 p-4 rounded-xl border border-emerald-600/40">
+            <div class="text-emerald-400 text-xs font-bold mb-1">FASA 4: KEMUNCAK</div>
+            <div class="text-sm font-semibold text-emerald-200">Bina Kehidupan &amp; Tamadun</div>
+            <p class="text-xs text-emerald-300/80 mt-1.5 leading-relaxed">Memutar roda ketamadunan (*dūlāb al-ḥaḍārah*) dan menjadi jurutera membina kehidupan.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. SIRI 4 BEKALAN WAJIB DI ATAS ARUS -->
+      <section class="mod-card glass-card rounded-2xl p-6 border-l-4 border-l-emerald-500 shadow-xl" data-cat="teras">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center font-bold text-sm">02</span>
+            <h2 class="text-lg md:text-xl font-bold text-white">Siri 4 Bekalan Wajib Pendakwah di Atas Arus (Mukadimah)</h2>
+          </div>
+          <span class="text-xs text-emerald-400 font-semibold bg-emerald-950/60 px-3 py-1 rounded-full border border-emerald-800/50">4 Bekalan Haraki</span>
+        </div>
+        <p class="text-xs md:text-sm text-slate-300 mb-4">
+          Posisi pendakwah bukan hanyut mengikut arus dan bukan merempuh membabi buta, tetapi berada <strong>di atas arus dan selari dengannya</strong> dengan 4 bekalan:
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800 hover:border-emerald-600/50 transition-colors">
+            <div class="text-2xl mb-1.5">🛡️</div>
+            <div class="text-xs font-semibold text-emerald-400 uppercase tracking-wider">Paksi Jiwa</div>
+            <h3 class="font-bold text-white text-sm mt-0.5">1. Kesabaran (الصَّبْرُ)</h3>
+            <p class="text-xs text-slate-400 mt-2 leading-relaxed">Daya tahan rohani menempuh cabaran mehnah tanpa goyah dan tanpa tergesa-gesa memetik buah.</p>
+          </div>
+          <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800 hover:border-cyan-600/50 transition-colors">
+            <div class="text-2xl mb-1.5">📖</div>
+            <div class="text-xs font-semibold text-cyan-400 uppercase tracking-wider">Paksi Pelaksanaan</div>
+            <h3 class="font-bold text-white text-sm mt-0.5">2. Ilmu (العِلْمُ)</h3>
+            <p class="text-xs text-slate-400 mt-2 leading-relaxed">Kefahaman syarak dan penguasaan ilmu moden sebagai peta pandu arah bagi setiap tindakan berstrategi.</p>
+          </div>
+          <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800 hover:border-amber-600/50 transition-colors">
+            <div class="text-2xl mb-1.5">💰</div>
+            <div class="text-xs font-semibold text-amber-400 uppercase tracking-wider">Paksi Sokongan</div>
+            <h3 class="font-bold text-white text-sm mt-0.5">3. Harta (المَالُ)</h3>
+            <p class="text-xs text-slate-400 mt-2 leading-relaxed">Kemandirian ekonomi, perniagaan, dan pelaburan agar suara mimbar disokong kekuatan perbendaharaan.</p>
+          </div>
+          <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800 hover:border-pink-600/50 transition-colors">
+            <div class="text-2xl mb-1.5">🎨</div>
+            <div class="text-xs font-semibold text-pink-400 uppercase tracking-wider">Paksi Lambang</div>
+            <h3 class="font-bold text-white text-sm mt-0.5">4. Keindahan (أَطْيَافُ الجَمَالِ)</h3>
+            <p class="text-xs text-slate-400 mt-2 leading-relaxed">Citarasa seni bina, sastera, khat, dan estetika yang menawan hati nurani masyarakat beremosi.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. STRUKTUR ATOM -->
+      <section class="mod-card glass-card rounded-2xl p-6 border-l-4 border-l-cyan-500 shadow-xl" data-cat="kosmos">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center font-bold text-sm">03</span>
+            <h2 class="text-lg md:text-xl font-bold text-white">Siri 4 Neraca Haraki Struktur Atom: Proton &amp; Elektron (Bab 1)</h2>
+          </div>
+          <span class="text-xs text-cyan-400 font-semibold bg-cyan-950/60 px-3 py-1 rounded-full border border-cyan-800/50">Analogi Zarah</span>
+        </div>
+        <p class="text-xs md:text-sm text-slate-300 mb-4">
+          Pengarang membuktikan tingkah laku manusia menyerupai perilaku fizik zarah atom yang melahirkan 4 kaedah organisasi dakwah:
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800">
+            <div class="text-cyan-400 font-bold text-xs mb-1">NERACA 1</div>
+            <h3 class="text-white font-semibold text-sm">Kepimpinan Bertingkat</h3>
+            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Nukleus di tengah menjadi pusat tarikan, manakala elektron mengorbit dalam orbit bertingkat (orbit teras kader vs orbit luar simpatisan).</p>
+          </div>
+          <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800">
+            <div class="text-cyan-400 font-bold text-xs mb-1">NERACA 2 (HAD &le; 90)</div>
+            <h3 class="text-white font-semibold text-sm">Had Kapasiti Orbit</h3>
+            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Atom tidak mampu menampung lebih 90 elektron tanpa merosak kestabilan; organisasi tidak boleh menghimpun kader melebihi daya kawalan tarbiah.</p>
+          </div>
+          <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800">
+            <div class="text-cyan-400 font-bold text-xs mb-1">NERACA 3</div>
+            <h3 class="text-white font-semibold text-sm">Daya Tarikan Nukleus Ilmu</h3>
+            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Hanya nukleus ilmu, wibawa akhlak, dan tarbiah yang teguh mampu menahan ahli daripada terpelanting keluar akibat putaran laju.</p>
+          </div>
+          <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800">
+            <div class="text-cyan-400 font-bold text-xs mb-1">NERACA 4</div>
+            <h3 class="text-white font-semibold text-sm">Kuasa Pakatan (Al-Ḥilf)</h3>
+            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Sebagaimana atom-atom berkongsi elektron membentuk molekul stabil, dakwah wajib membina pakatan strategik bagi memenangi medan awam.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 6 SALURAN FIRASAT -->
+      <section class="mod-card glass-card rounded-2xl p-6 border-l-4 border-l-indigo-500 shadow-xl" data-cat="kosmos">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-xl bg-indigo-500/20 text-indigo-300 flex items-center justify-center font-bold text-sm">04</span>
+            <h2 class="text-lg md:text-xl font-bold text-white">Siri 6 Saluran Firasat &amp; Penyingkapan Masa Hadapan (Bab 1)</h2>
+          </div>
+          <span class="text-xs text-indigo-400 font-semibold bg-indigo-950/60 px-3 py-1 rounded-full border border-indigo-800/50">6 Saluran Qarā'in</span>
+        </div>
+        <p class="text-xs md:text-sm text-slate-300 mb-4">
+          Allah Taala mengurniakan kepada pendakwah tanda-tanda petunjuk (*qarā'in*) yang mengkhabarkan berita hari esok melalui 6 saluran berurutan:
+        </p>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 text-center">
+          <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800">
+            <div class="w-7 h-7 mx-auto rounded-full bg-indigo-900/80 text-indigo-300 text-xs flex items-center justify-center font-bold mb-2">1</div>
+            <div class="text-xs font-bold text-white">Mimpi Benar</div>
+            <div class="text-[10px] text-slate-400 mt-1 italic font-ar">الرُّؤْيَا الصَّادِقَة</div>
+          </div>
+          <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800">
+            <div class="w-7 h-7 mx-auto rounded-full bg-indigo-900/80 text-indigo-300 text-xs flex items-center justify-center font-bold mb-2">2</div>
+            <div class="text-xs font-bold text-white">Firasat Mukmin</div>
+            <div class="text-[10px] text-slate-400 mt-1 italic font-ar">فِرَاسَةُ المُؤْمِن</div>
+          </div>
+          <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800">
+            <div class="w-7 h-7 mx-auto rounded-full bg-indigo-900/80 text-indigo-300 text-xs flex items-center justify-center font-bold mb-2">3</div>
+            <div class="text-xs font-bold text-white">Ilham Ketuhanan</div>
+            <div class="text-[10px] text-slate-400 mt-1 italic font-ar">الإِلْهَامُ الرَّبَّانِي</div>
+          </div>
+          <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800">
+            <div class="w-7 h-7 mx-auto rounded-full bg-indigo-900/80 text-indigo-300 text-xs flex items-center justify-center font-bold mb-2">4</div>
+            <div class="text-xs font-bold text-white">Bisikan Jiwa</div>
+            <div class="text-[10px] text-slate-400 mt-1 italic font-ar">هَاتِفُ النَّفْس</div>
+          </div>
+          <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800">
+            <div class="w-7 h-7 mx-auto rounded-full bg-indigo-900/80 text-indigo-300 text-xs flex items-center justify-center font-bold mb-2">5</div>
+            <div class="text-xs font-bold text-white">Petanda Baik</div>
+            <div class="text-[10px] text-slate-400 mt-1 italic font-ar">الفَأْلُ الحَسَن</div>
+          </div>
+          <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800">
+            <div class="w-7 h-7 mx-auto rounded-full bg-indigo-900/80 text-indigo-300 text-xs flex items-center justify-center font-bold mb-2">6</div>
+            <div class="text-xs font-bold text-white">Tafwīḍ &amp; Doa</div>
+            <div class="text-[10px] text-slate-400 mt-1 italic font-ar">تَفْوِيضُ الأَمْر</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. BANK AL-TARJIH -->
+      <section class="mod-card glass-card rounded-2xl p-6 border-l-4 border-l-yellow-500 shadow-xl" data-cat="matematik">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-xl bg-yellow-500/20 text-yellow-300 flex items-center justify-center font-bold text-sm">05</span>
+            <h2 class="text-lg md:text-xl font-bold text-white">Kalkulus Matematik Dakwah: Bank al-Tarjīḥ (Bab 2)</h2>
+          </div>
+          <span class="text-xs text-yellow-400 font-semibold bg-yellow-950/60 px-3 py-1 rounded-full border border-yellow-800/50">Nisbah &amp; Sasaran</span>
+        </div>
+        <p class="text-xs md:text-sm text-slate-300 mb-4">
+          Model pembuktian bahawa dakwah tidak memerlukan majoriti mutlak, sebaliknya memenangi 50% daripada penentu pendapat awam menerusi pasukan pembina pakar:
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3.5 text-center mb-5">
+          <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
+            <div class="text-slate-400 text-xs">Populasi Sebuah Negara</div>
+            <div class="text-2xl md:text-3xl font-black text-white mt-1">20,000,000</div>
+            <div class="text-[11px] text-slate-500 mt-1">Masyarakat Umum</div>
+          </div>
+          <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
+            <div class="text-amber-400 text-xs">Penentu Pendapat Awam</div>
+            <div class="text-2xl md:text-3xl font-black text-amber-300 mt-1">500,000</div>
+            <div class="text-[11px] text-slate-400 mt-1">Elit Berpengaruh (2.5%)</div>
+          </div>
+          <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
+            <div class="text-cyan-400 text-xs">Sasaran Kesetiaan Dakwah</div>
+            <div class="text-2xl md:text-3xl font-black text-cyan-300 mt-1">250,000</div>
+            <div class="text-[11px] text-slate-400 mt-1">50% Penentu Pendapat Awam</div>
+          </div>
+          <div class="bg-emerald-950/70 p-4 rounded-xl border border-emerald-600/50">
+            <div class="text-emerald-400 text-xs">Teras Pasukan Pembina</div>
+            <div class="text-2xl md:text-3xl font-black text-emerald-300 mt-1">1,000 – 3,000</div>
+            <div class="text-[11px] text-emerald-400/90 mt-1">Pakar Khusus Pelbagai Bidang</div>
+          </div>
+        </div>
+
+        <div class="bg-slate-950/70 p-4 rounded-xl border border-slate-800">
+          <div class="text-xs font-bold text-slate-200 uppercase tracking-wider mb-3">
+            Agihan Perincian Pasukan Pembina Khusus yang Disebut Pengarang:
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5 text-center text-xs">
+            <div class="bg-slate-900 p-3 rounded-lg border border-slate-800">
+              <span class="text-emerald-400 font-bold text-lg block">20</span>
+              <span class="text-slate-300 text-[11px]">Ulama Fiqh Lintas Mazhab</span>
+            </div>
+            <div class="bg-slate-900 p-3 rounded-lg border border-slate-800">
+              <span class="text-cyan-400 font-bold text-lg block">5</span>
+              <span class="text-slate-300 text-[11px]">Perintis Pemikiran Syumul</span>
+            </div>
+            <div class="bg-slate-900 p-3 rounded-lg border border-slate-800">
+              <span class="text-yellow-400 font-bold text-lg block">50</span>
+              <span class="text-slate-300 text-[11px]">Penceramah Sastera Awam</span>
+            </div>
+            <div class="bg-slate-900 p-3 rounded-lg border border-slate-800">
+              <span class="text-pink-400 font-bold text-lg block">5</span>
+              <span class="text-slate-300 text-[11px]">Penyair &amp; Penulis Prosa</span>
+            </div>
+            <div class="bg-slate-900 p-3 rounded-lg border border-slate-800">
+              <span class="text-indigo-400 font-bold text-lg block">1 – 2</span>
+              <span class="text-slate-300 text-[11px]">Pakar Astronomi / Fizik</span>
+            </div>
+            <div class="bg-slate-900 p-3 rounded-lg border border-slate-800">
+              <span class="text-rose-400 font-bold text-lg block">50</span>
+              <span class="text-slate-300 text-[11px]">Doktor Pakar Perubatan</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. FORMULA AL-AKIFFA' -->
+      <section class="mod-card glass-card rounded-2xl p-6 border-l-4 border-l-rose-500 shadow-xl" data-cat="matematik">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-xl bg-rose-500/20 text-rose-300 flex items-center justify-center font-bold text-sm">06</span>
+            <h2 class="text-lg md:text-xl font-bold text-white">Formula Tiga Serangkai Kelayakan: Al-Akiffā' (Bab 2)</h2>
+          </div>
+          <span class="text-xs text-rose-400 font-semibold bg-rose-950/60 px-3 py-1 rounded-full border border-rose-800/50">Persamaan Matematik</span>
+        </div>
+
+        <div class="bg-gradient-to-r from-slate-900 via-emerald-950/40 to-slate-900 p-6 rounded-xl border border-emerald-800/40 text-center">
+          <div class="inline-flex flex-wrap items-center justify-center gap-3 text-sm md:text-base font-bold text-white">
+            <span class="bg-amber-950/60 px-4 py-2 rounded-xl border border-amber-600/40 text-amber-300">
+              Harta (المَال)
+            </span>
+            <span class="text-emerald-400 text-2xl">+</span>
+            <span class="bg-cyan-950/60 px-4 py-2 rounded-xl border border-cyan-600/40 text-cyan-300">
+              Ilmu (العِلْم)
+            </span>
+            <span class="text-emerald-400 text-2xl">+</span>
+            <span class="bg-pink-950/60 px-4 py-2 rounded-xl border border-pink-600/40 text-pink-300">
+              Keindahan (الجَمَال)
+            </span>
+            <span class="text-emerald-400 text-2xl">=</span>
+            <span class="bg-emerald-600 text-white px-5 py-2 rounded-xl shadow-lg shadow-emerald-900/40">
+              Al-Akiffā' (الأَكْفَاء — Golongan Berdaya Saing)
+            </span>
+          </div>
+          <p class="text-xs md:text-sm text-slate-300 max-w-2xl mx-auto mt-4 leading-relaxed">
+            Formula ini membuktikan bahawa keunggulan dakwah bertamadun lahir daripada gabungan kemampuan ekonomi, penguasaan ilmu syarak dan moden, serta penghayatan seni estetika—menghapuskan rasa rendah diri (*al-qazamah*) serta menggantikan sebarang keperluan kepada kekasaran.
+          </p>
+        </div>
+      </section>
+
+      <!-- 7. FURSAN -->
+      <section class="mod-card glass-card rounded-2xl p-6 border-l-4 border-l-violet-500 shadow-xl" data-cat="matematik">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-xl bg-violet-500/20 text-violet-300 flex items-center justify-center font-bold text-sm">07</span>
+            <h2 class="text-lg md:text-xl font-bold text-white">Nisbah Pengkaderan Kesatria (Fursān) &amp; 3 Syarat Dominasi (Bab 3)</h2>
+          </div>
+          <span class="text-xs text-violet-400 font-semibold bg-violet-950/60 px-3 py-1 rounded-full border border-violet-800/50">Piramid Fursān</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800">
+            <h3 class="text-xs font-bold text-violet-400 uppercase tracking-wider mb-2">Nisbah Penapisan Fursān</h3>
+            <div class="flex items-center justify-around text-center py-3">
+              <div>
+                <div class="text-2xl font-black text-slate-300">20,000</div>
+                <div class="text-[10px] text-slate-400">Ahli Biasa Dihimpun</div>
+              </div>
+              <div class="text-violet-400 font-bold text-lg">➔ Mehnah ➔</div>
+              <div>
+                <div class="text-2xl font-black text-amber-400">1,000</div>
+                <div class="text-[10px] text-amber-300/80">Tokoh Fursān (Kesatria)</div>
+              </div>
+            </div>
+            <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+              Jemaah memerlukan 20,000 kader di medan supaya dapat menapis dan melahirkan 1,000 pahlawan fikiran dan kepimpinan yang memimpin ribuan pengikut setia (*atbā‘*).
+            </p>
+          </div>
+
+          <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800">
+            <h3 class="text-xs font-bold text-violet-400 uppercase tracking-wider mb-2">3 Syarat Dominasi Berpaksi (*Axial Hegemony*)</h3>
+            <ul class="text-xs text-slate-300 space-y-2">
+              <li class="flex items-start gap-2">
+                <span class="text-emerald-400 font-bold">1.</span>
+                <span><strong>Pusat Kawalan Berfokus:</strong> Bertindak bagai laser tajam yang memancarkan kekuatan ke satu titik tanpa berselerak.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-emerald-400 font-bold">2.</span>
+                <span><strong>Isu Paksi Hidup:</strong> Berpaut pada isu universal umat yang membakar emosi seperti pembebasan Palestin.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-emerald-400 font-bold">3.</span>
+                <span><strong>Jambatan Sosial (Jisr al-‘Ubūr):</strong> Merentas sempadan kedaerahan untuk menyantuni elit masyarakat luas.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. KARYA SINAN & SEJARAH -->
+      <section class="mod-card glass-card rounded-2xl p-6 border-l-4 border-l-blue-500 shadow-xl" data-cat="sejarah">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-xl bg-blue-500/20 text-blue-300 flex items-center justify-center font-bold text-sm">08</span>
+            <h2 class="text-lg md:text-xl font-bold text-white">Galeri Rantaian Sejarah &amp; 4 Mahakarya Mimar Sinan (Bab 4)</h2>
+          </div>
+          <span class="text-xs text-blue-400 font-semibold bg-blue-950/60 px-3 py-1 rounded-full border border-blue-800/50">Kronologi Karya</span>
+        </div>
+
+        <div class="mb-4">
+          <div class="text-xs font-bold text-slate-300 mb-2">4 Peringkat Kematangan Seni Bina Mimar Sinan Pasha:</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5 text-xs">
+            <div class="bg-slate-900 p-3 rounded-lg border border-slate-800">
+              <span class="text-blue-400 font-bold block mb-0.5">1. Masjid Khusruwiah</span>
+              <span class="text-slate-400 text-[11px]">Halab (Aleppo), 1546M — Langkah sulung eksperimen kubah tunggal.</span>
+            </div>
+            <div class="bg-slate-900 p-3 rounded-lg border border-slate-800">
+              <span class="text-blue-400 font-bold block mb-0.5">2. Masjid Syahzadah</span>
+              <span class="text-slate-400 text-[11px]">Istanbul, 1548M — Fasa magang (*apprenticeship*) dengan 4 separuh kubah.</span>
+            </div>
+            <div class="bg-slate-900 p-3 rounded-lg border border-slate-800">
+              <span class="text-blue-400 font-bold block mb-0.5">3. Masjid Sulaimaniah</span>
+              <span class="text-slate-400 text-[11px]">Istanbul, 1557M — Fasa tukang mahir (*journeyman*), kompleks tamadun lengkap.</span>
+            </div>
+            <div class="bg-emerald-950/70 p-3 rounded-lg border border-emerald-600/40">
+              <span class="text-emerald-300 font-bold block mb-0.5">4. Masjid Selimiah</span>
+              <span class="text-emerald-300/80 text-[11px]">Edirne, 1575M — Mahakarya agung (*masterpiece*) kubah 31.28m atas 8 tiang.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-3 text-xs border-t border-slate-800/60">
+          <div>
+            <span class="text-amber-400 font-bold block mb-1">Rantaian Sanad 8 Tokoh Pengkhat Utama:</span>
+            <p class="text-slate-400 leading-relaxed">
+              Ibnu Muqlah (pencipta nisbah) ➔ Ibnu al-Bawwāb ➔ Yāqūt al-Musta‘ṣimī ➔ Syeikh Hamdullah ➔ Hāfiz Osman ➔ Ṣāliḥah al-Naqsyalī (tokoh wanita) ➔ Ḥāmid al-Āmidī ➔ Hāsyim al-Baghdādī.
+            </p>
+          </div>
+          <div>
+            <span class="text-cyan-400 font-bold block mb-1">Galeri 5 Tokoh Moden Pembina Tamadun:</span>
+            <p class="text-slate-400 leading-relaxed">
+              1. Niẓām Hyderabad (Penerbitan Turath) · 2. Ṣiddīq Ḥasan Khān (Ulama-Raja Bhopal) · 3. Amir ‘Umar Ṭūsūn (Dermawan Mesir) · 4. Menteri Ḥaidar Bāmāt (Kaukasus) · 5. Dr. ‘Alī ‘Abd al-Wāḥid Wāfī (Sosiologi Islam).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. 10 BENTENG -->
+      <section class="mod-card glass-card rounded-2xl p-6 border-l-4 border-l-emerald-400 shadow-xl" data-cat="benteng">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center font-bold text-sm">09</span>
+            <h2 class="text-lg md:text-xl font-bold text-white">Siri 10 Benteng Pemelihara Teori (*Al-‘Asyāriyyah al-‘Āṣimah*) (Bab 6)</h2>
+          </div>
+          <span class="text-xs text-emerald-400 font-semibold bg-emerald-950/60 px-3 py-1 rounded-full border border-emerald-800/50">10 Benteng Pengawal</span>
+        </div>
+        <p class="text-xs md:text-sm text-slate-300 mb-4">
+          Sepuluh benteng mutlak yang memelihara gerakan agar teori pembinaan kehidupan tidak tergelincir menjadi sekularisme atau oportunisme:
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+          <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800">
+            <div class="text-emerald-400 font-bold text-[11px] mb-1">BENTENG 01</div>
+            <div class="font-bold text-white">Al-Intiqā'</div>
+            <div class="text-slate-400 text-[11px] mt-1.5 leading-relaxed">Pemilihan kader yang ketat berasaskan mutu dan keikhlasan.</div>
+          </div>
+          <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800">
+            <div class="text-emerald-400 font-bold text-[11px] mb-1">BENTENG 02</div>
+            <div class="font-bold text-white">Garisan Belakang</div>
+            <div class="text-slate-400 text-[11px] mt-1.5 leading-relaxed">Kekuatan tarbiah rohani dan qiamullail sebagai bekalan dalaman.</div>
+          </div>
+          <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800">
+            <div class="text-emerald-400 font-bold text-[11px] mb-1">BENTENG 03</div>
+            <div class="font-bold text-white">Ketaatan Asas</div>
+            <div class="text-slate-400 text-[11px] mt-1.5 leading-relaxed">Ketaatan penuh (*al-ṭā‘ah*) kepada saf kepimpinan induk jemaah.</div>
+          </div>
+          <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800">
+            <div class="text-emerald-400 font-bold text-[11px] mb-1">BENTENG 04</div>
+            <div class="font-bold text-white">Nama Induk</div>
+            <div class="text-slate-400 text-[11px] mt-1.5 leading-relaxed">Mengekalkan identiti asal tanpa ghairah menukar jenama gerakan.</div>
+          </div>
+          <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800">
+            <div class="text-emerald-400 font-bold text-[11px] mb-1">BENTENG 05</div>
+            <div class="font-bold text-white">Keahlian Sejagat</div>
+            <div class="text-slate-400 text-[11px] mt-1.5 leading-relaxed">Keahlian Islam yang melangkaui batas bangsa dan sentimen kedaerahan.</div>
+          </div>
+          <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800">
+            <div class="text-emerald-400 font-bold text-[11px] mb-1">BENTENG 06</div>
+            <div class="font-bold text-white">Fiqh Sahih</div>
+            <div class="text-slate-400 text-[11px] mt-1.5 leading-relaxed">Berpegang teguh pada dalil sahih; menolak *talfīq* dan mencari rukhsah mudah.</div>
+          </div>
+          <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800">
+            <div class="text-emerald-400 font-bold text-[11px] mb-1">BENTENG 07</div>
+            <div class="font-bold text-white">Fiqh Ta'ṣīlī</div>
+            <div class="text-slate-400 text-[11px] mt-1.5 leading-relaxed">Mengasaskan fiqh dakwah pada metodologi salafussoleh yang mendalam.</div>
+          </div>
+          <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800">
+            <div class="text-emerald-400 font-bold text-[11px] mb-1">BENTENG 08</div>
+            <div class="font-bold text-white">Tarbiah Bersanad</div>
+            <div class="text-slate-400 text-[11px] mt-1.5 leading-relaxed">Pembinaan kepimpinan bertahap bersama guru mursyid yang berwibawa.</div>
+          </div>
+          <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800">
+            <div class="text-emerald-400 font-bold text-[11px] mb-1">BENTENG 09</div>
+            <div class="font-bold text-white">Tawaduk &amp; Syukur</div>
+            <div class="text-slate-400 text-[11px] mt-1.5 leading-relaxed">Keikhlasan mutlak, menjauhi sifat ujub, hasad, dan memburu pujian.</div>
+          </div>
+          <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800">
+            <div class="text-emerald-400 font-bold text-[11px] mb-1">BENTENG 10</div>
+            <div class="font-bold text-white">Generasi Perintis</div>
+            <div class="text-slate-400 text-[11px] mt-1.5 leading-relaxed">Memuliakan adab dan pengorbanan generasi terawal (*al-ra‘īl al-awwal*).</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. 12 INOVASI -->
+      <section class="mod-card glass-card rounded-2xl p-6 border-l-4 border-l-amber-400 shadow-xl" data-cat="wasiat">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center font-bold text-sm">10</span>
+            <h2 class="text-lg md:text-xl font-bold text-white">Siri 12 Pembaharuan Teori &amp; Wasiat Dwi-Paksi (Penutup)</h2>
+          </div>
+          <span class="text-xs text-amber-400 font-semibold bg-amber-950/60 px-3 py-1 rounded-full border border-amber-800/50">12 Inovasi</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 text-xs mb-5">
+          <div class="bg-slate-900/90 p-3 rounded-lg border border-slate-800">
+            <span class="text-amber-400 font-bold">1.</span> Kerja awam &amp; bina kesetiaan (*al-walā'*).
+          </div>
+          <div class="bg-slate-900/90 p-3 rounded-lg border border-slate-800">
+            <span class="text-amber-400 font-bold">2.</span> Bebaskan ilmuwan daripada rutin dalaman.
+          </div>
+          <div class="bg-slate-900/90 p-3 rounded-lg border border-slate-800">
+            <span class="text-amber-400 font-bold">3.</span> Martabatkan seni &amp; sains kemanusiaan.
+          </div>
+          <div class="bg-slate-900/90 p-3 rounded-lg border border-slate-800">
+            <span class="text-amber-400 font-bold">4.</span> Madrasah estetika &amp; pengetahuan am.
+          </div>
+          <div class="bg-slate-900/90 p-2.5 rounded-lg border border-slate-800">
+            <span class="text-amber-400 font-bold">5.</span> Bina tamadun sebagai tugas utama dakwah.
+          </div>
+          <div class="bg-slate-900/90 p-3 rounded-lg border border-slate-800">
+            <span class="text-amber-400 font-bold">6.</span> Raikan seluruh usaha kebaikan Muslim.
+          </div>
+          <div class="bg-slate-900/90 p-3 rounded-lg border border-slate-800">
+            <span class="text-amber-400 font-bold">7.</span> Kuasai ekonomi, perniagaan &amp; pelaburan.
+          </div>
+          <div class="bg-slate-900/90 p-3 rounded-lg border border-slate-800">
+            <span class="text-amber-400 font-bold">8.</span> Ta'sil fiqh dakwah dengan sunnatullah.
+          </div>
+          <div class="bg-slate-900/90 p-3 rounded-lg border border-slate-800">
+            <span class="text-amber-400 font-bold">9.</span> Lahirkan kesatria medan (*fāris da‘wī*).
+          </div>
+          <div class="bg-slate-900/90 p-3 rounded-lg border border-slate-800">
+            <span class="text-amber-400 font-bold">10.</span> Suburkan ijtihad &amp; kreativiti bebas.
+          </div>
+          <div class="bg-slate-900/90 p-3 rounded-lg border border-slate-800">
+            <span class="text-amber-400 font-bold">11.</span> Putuskan buruan jawatan organisasi.
+          </div>
+          <div class="bg-slate-900/90 p-3 rounded-lg border border-slate-800">
+            <span class="text-amber-400 font-bold">12.</span> Pengkhususan berinstitusi tanpa trauma.
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-r from-emerald-950 via-slate-900 to-emerald-950 p-5 rounded-xl border border-emerald-600/40 text-center">
+          <div class="text-amber-400 text-xs font-bold uppercase tracking-wider mb-1.5">Wasiat Akhir Agung Pengarang</div>
+          <div class="text-white font-serif text-sm md:text-lg font-bold italic mb-3">
+            "Aku berwasiat kepada mereka agar bertakwa kepada Allah Taala, dan agar membina kehidupan..."
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-3 text-xs md:text-sm">
+            <span class="bg-slate-900/90 px-4 py-1.5 rounded-lg text-emerald-300 border border-emerald-800">
+              Benteng Dalaman: <strong>Taqwā Allāh</strong>
+            </span>
+            <span class="text-amber-400 font-bold text-lg">+</span>
+            <span class="bg-slate-900/90 px-4 py-1.5 rounded-lg text-amber-300 border border-amber-800">
+              Gerak Kerja Luaran: <strong>Ṣinā‘at al-Ḥayāh</strong>
+            </span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="mt-10 pt-6 border-t border-slate-800 text-center text-xs text-slate-500">
+      Infografik Rasmi Ekosistem <em>Ṣinā‘at al-Ḥayāh</em> (Membina Kehidupan) · Berpandukan Teks Terselaras &amp; Panduan Penyelarasan
+    </footer>
+  </div>
+
+  <script>
+    function filterModule(cat) {
+      const cards = document.querySelectorAll('.mod-card');
+      const tabs = document.querySelectorAll('.tab-btn');
+
+      tabs.forEach(t => {
+        t.classList.remove('bg-emerald-600', 'text-white', 'font-semibold');
+        t.classList.add('bg-slate-800', 'text-slate-300', 'font-medium');
+      });
+
+      const activeTab = document.getElementById('tab-' + cat);
+      if (activeTab) {
+        activeTab.classList.remove('bg-slate-800', 'text-slate-300', 'font-medium');
+        activeTab.classList.add('bg-emerald-600', 'text-white', 'font-semibold');
+      }
+
+      cards.forEach(card => {
+        if (cat === 'all' || card.getAttribute('data-cat') === cat) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

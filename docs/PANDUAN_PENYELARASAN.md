@@ -818,4 +818,13 @@ ightarrow$ *pendukung*).
      - Menyediakan peraturan CSS berlapis menggunakan `light-dark()` dan pemilih `[data-theme="light"]` / `[data-theme="dark"]` agar kontras warna terjamin 100% tepat dalam apa jua keadaan pelayar.
 * **Kemas Kini Cache PWA:** Naik taraf versi *Service Worker* kepada `sinaat-pwa-v26`.
 
+### 71. Penyelarasan Istilah Naskhah: 'Karya Mantap' (Penggantian Istilah 'Karya Agung')
+* **Ketetapan Pengguna:**
+  Menggantikan istilah "Karya Agung" kepada "Karya Mantap" (atau sekadar "Karya") bagi merujuk kepada buku *Ṣinā‘at al-Ḥayāh* karya Asy-Syeikh Muhammad Ahmad Ar-Rasyid (رحمه الله) di seluruh dokumentasi repositori (`README.md`), halaman infografik (`infografik.html`), dan teks berkaitan.
+* **Perubahan Terlibat:**
+  1. `README.md`: Mengemas kini subtajuk utama menjadi `*Karya Mantap Asy-Syeikh Muhammad Ahmad Ar-Rasyid (رحمه الله)*` serta perenggan pengenalan.
+  2. `infografik.html`: Menyelaraskan teks wasiat akhir pengarang dan rujukan mahakarya seni bina.
+  3. Menyegerakkan komit ke repositori GitHub (`https://github.com/najsha97-rgb/Sinaat_al-Hayah`).
+
+
 

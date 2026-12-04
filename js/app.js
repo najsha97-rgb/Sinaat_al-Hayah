@@ -12,7 +12,10 @@
     mode: 'sinaat_display_mode',
     scale: 'sinaat_font_scale',
     bookmarks: 'sinaat_bookmarks',
-    quoteFont: 'sinaat_quote_font_mode'
+    quoteFont: 'sinaat_quote_font_mode',
+    tasykil: 'sinaat_show_tasykil',
+    arVoice: 'sinaat_ar_voice',
+    ttsRate: 'sinaat_tts_rate'
   };
 
   const initialCh = clampChapter(parseInt(localStorage.getItem(STORAGE.chapter) || '0', 10));
@@ -23,11 +26,202 @@
     subtopicIdx: initialSt,
     displayMode: localStorage.getItem(STORAGE.mode) || 'bilingual',
     fontScale: parseFloat(localStorage.getItem(STORAGE.scale) || '1') || 1,
+    showTasykil: localStorage.getItem(STORAGE.tasykil) !== '0',
+    arVoice: localStorage.getItem(STORAGE.arVoice) || '',
+    ttsRate: parseFloat(localStorage.getItem(STORAGE.ttsRate) || '0.95') || 0.95,
+    ttsSessionId: 0,
+    speakingScope: null, // { type: 'subtopic' | 'quote', id }
     summaryScope: 'chapter',
     quoteFontMode: localStorage.getItem(STORAGE.quoteFont) || 'amiri',
     bookmarks: loadBookmarks(),
     footnoteMap: new Map((DATA.footnotes || []).map((f) => [String(f.id), f]))
   };
+
+  const ARABIC_DIACRITICS = /[\u064B-\u065F\u0670\u06D6-\u06ED]/g;
+
+  function fmtAr(text) {
+    const s = String(text || '');
+    return state.showTasykil ? s : s.replace(ARABIC_DIACRITICS, '');
+  }
+
+  function normalizeSearchText(text) {
+    return String(text || '')
+      .replace(ARABIC_DIACRITICS, '')
+      .replace(/\u0640/g, '')
+      .replace(/[أإآٱ]/g, 'ا')
+      .replace(/ة/g, 'ه')
+      .replace(/ى/g, 'ي')
+      .replace(/ؤ/g, 'و')
+      .replace(/ئ/g, 'ي')
+      .replace(/[āĀ]/g, 'a')
+      .replace(/[īĪ]/g, 'i')
+      .replace(/[ūŪ]/g, 'u')
+      .replace(/[ṣṢ]/g, 's')
+      .replace(/[ḍḌ]/g, 'd')
+      .replace(/[ṭṬ]/g, 't')
+      .replace(/[ẓẒ]/g, 'z')
+      .replace(/[ḥḤ]/g, 'h')
+      .replace(/[‘’'ʻ`]/g, '')
+      .toLowerCase()
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function getArabicVoices() {
+    if (!('speechSynthesis' in window)) return [];
+    return window.speechSynthesis.getVoices().filter((v) => {
+      const lang = (v.lang || '').toLowerCase().replace('_', '-');
+      const name = (v.name || '').toLowerCase();
+      return lang.startsWith('ar') || /arabic|hamed|zariyah|shakir|naayf|tariq|salma/.test(name);
+    });
+  }
+
+  function pickArabicVoice() {
+    const list = getArabicVoices();
+    if (!list.length) return null;
+    if (state.arVoice) {
+      const match = list.find((v) => v.name === state.arVoice);
+      if (match) return match;
+    }
+    return list.find((v) => /hamed/i.test(v.name) && /natural|online/i.test(v.name))
+      || list.find((v) => /hamed|naayf|tariq|shakir/i.test(v.name))
+      || list.find((v) => (v.lang || '').toLowerCase().replace('_', '-') === 'ar-sa')
+      || list[0];
+  }
+
+  function syncSpeakButtons() {
+    const sc = state.speakingScope;
+    const subBtn = document.getElementById('btn-speak-subtopic');
+    if (subBtn) {
+      const on = Boolean(sc && sc.type === 'subtopic');
+      subBtn.textContent = on ? '⏹ Henti Bacaan' : '🔊 Dengar Arab';
+      subBtn.classList.toggle('speaking', on);
+    }
+    document.querySelectorAll('[data-speak-quote]').forEach((b) => {
+      const on = Boolean(sc && sc.type === 'quote' && String(b.dataset.speakQuote) === String(sc.id));
+      b.textContent = on ? '⏹ Henti' : '🔊 Dengar';
+      b.classList.toggle('speaking', on);
+    });
+  }
+
+  function stopArabicSpeech() {
+    state.ttsSessionId++;
+    state.speakingScope = null;
+    if ('speechSynthesis' in window) {
+      try { window.speechSynthesis.cancel(); } catch {}
+    }
+    syncSpeakButtons();
+  }
+
+  function splitSpeechChunks(text) {
+    const clean = String(text || '').replace(/[﴿﴾«»•\[\]]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!clean) return [];
+    const parts = clean.split(/(?<=[.!?؟،:;])\s+/);
+    const out = [];
+    for (const p of parts) {
+      if (p.length <= 210) {
+        out.push(p);
+      } else {
+        let buf = '';
+        for (const w of p.split(' ')) {
+          if ((buf + ' ' + w).length > 200) {
+            if (buf) out.push(buf.trim());
+            buf = w;
+          } else {
+            buf = buf ? `${buf} ${w}` : w;
+          }
+        }
+        if (buf) out.push(buf.trim());
+      }
+    }
+    return out;
+  }
+
+  function speakArabicTexts(texts, scope) {
+    if (!('speechSynthesis' in window)) {
+      showToast('Pelayar ini tidak menyokong bacaan suara Arab.');
+      return;
+    }
+    const voice = pickArabicVoice();
+    if (!voice) {
+      showToast('Suara Arab (ar-SA) belum ditemui. Buka di Microsoft Edge atau aktifkan pek bahasa Arab.');
+      return;
+    }
+    stopArabicSpeech();
+    const chunks = texts.flatMap(splitSpeechChunks);
+    if (!chunks.length) {
+      showToast('Tiada teks Arab untuk dibacakan di subtajuk ini.');
+      return;
+    }
+    const myId = ++state.ttsSessionId;
+    state.speakingScope = scope;
+    syncSpeakButtons();
+
+    let idx = 0;
+    const next = () => {
+      if (myId !== state.ttsSessionId || idx >= chunks.length) {
+        if (myId === state.ttsSessionId) {
+          state.speakingScope = null;
+          syncSpeakButtons();
+        }
+        return;
+      }
+      const u = new SpeechSynthesisUtterance(chunks[idx++]);
+      u.voice = voice;
+      u.lang = voice.lang || 'ar-SA';
+      u.rate = state.ttsRate;
+      u.onend = next;
+      u.onerror = () => { if (myId === state.ttsSessionId) stopArabicSpeech(); };
+      window.speechSynthesis.speak(u);
+    };
+    next();
+  }
+
+  function renderVoiceBar() {
+    const bar = document.getElementById('ar-voice-bar');
+    if (!bar) return;
+    if (!('speechSynthesis' in window) || state.displayMode === 'malay') {
+      bar.hidden = true;
+      return;
+    }
+    bar.hidden = false;
+    const voices = getArabicVoices();
+    const chosen = pickArabicVoice();
+    if (!voices.length) {
+      bar.innerHTML = '<span>ℹ️ Tip Bacaan Arab: Buka di <strong>Microsoft Edge</strong> atau pasang pek bahasa <em>Arabic (Saudi Arabia)</em> untuk suara <strong>Microsoft Hamed / Zariyah</strong>.</span>';
+      return;
+    }
+    const sel = document.createElement('select');
+    sel.setAttribute('aria-label', 'Pilih suara Arab');
+    voices.forEach((v) => {
+      const opt = document.createElement('option');
+      opt.value = v.name;
+      opt.textContent = `${v.name.replace(/Microsoft |Online \(Natural\) - /g, '')} (${v.lang})`;
+      if (chosen && v.name === chosen.name) opt.selected = true;
+      sel.appendChild(opt);
+    });
+    sel.addEventListener('change', (e) => {
+      state.arVoice = e.target.value;
+      try { localStorage.setItem(STORAGE.arVoice, state.arVoice); } catch {}
+    });
+
+    const rateSel = document.createElement('select');
+    rateSel.setAttribute('aria-label', 'Kelajuan bacaan');
+    [0.85, 0.95, 1.1].forEach((r) => {
+      const opt = document.createElement('option');
+      opt.value = String(r);
+      opt.textContent = `${r === 0.85 ? 'Perlahan' : r === 0.95 ? 'Biasa' : 'Pantas'} (${r}x)`;
+      if (state.ttsRate === r) opt.selected = true;
+      rateSel.appendChild(opt);
+    });
+    rateSel.addEventListener('change', (e) => {
+      state.ttsRate = parseFloat(e.target.value) || 0.95;
+      try { localStorage.setItem(STORAGE.ttsRate, String(state.ttsRate)); } catch {}
+    });
+
+    bar.innerHTML = '<span>🎙️ <strong>Suara Arab:</strong></span>';
+    bar.append(sel, rateSel);
+  }
 
   function clampChapter(idx) {
     if (!DATA.chapters || DATA.chapters.length === 0) return 0;
@@ -125,6 +319,7 @@
   }
 
   function activateTab(tabId, focusTab = false) {
+    stopArabicSpeech();
     tabs.forEach((tab) => {
       const selected = tab.id === tabId;
       tab.setAttribute('aria-selected', String(selected));
@@ -454,12 +649,24 @@
   }
 
   function renderReader() {
+    stopArabicSpeech();
     const ch = DATA.chapters[state.chapterIdx];
     if (!ch) return;
 
     document.getElementById('reader-badge').textContent = ch.number;
     document.getElementById('reader-chapter-title').textContent = ch.title;
-    document.getElementById('reader-chapter-ar').textContent = ch.title_ar || '';
+    document.getElementById('reader-chapter-ar').textContent = fmtAr(ch.title_ar || '');
+
+    const tBtn = document.getElementById('btn-toggle-tasykil');
+    if (tBtn) {
+      tBtn.hidden = state.displayMode === 'malay';
+      tBtn.classList.toggle('active', state.showTasykil);
+      tBtn.setAttribute('aria-pressed', String(state.showTasykil));
+      tBtn.textContent = state.showTasykil ? 'Tasykil: HIDUP' : 'Tasykil: UJI BACAAN';
+    }
+    const spkBtn = document.getElementById('btn-speak-subtopic');
+    if (spkBtn) spkBtn.hidden = state.displayMode === 'malay';
+    renderVoiceBar();
 
     const missingBanner = document.getElementById('missing-scan-banner');
     missingBanner.hidden = !String(ch.number).toUpperCase().includes('BAB 6');
@@ -505,7 +712,7 @@
         hAr.className = 'subtopic-heading-ar';
         hAr.lang = 'ar';
         hAr.dir = 'rtl';
-        hAr.textContent = st.title_ar;
+        hAr.textContent = fmtAr(st.title_ar);
         headRow.appendChild(hAr);
       }
 
@@ -632,19 +839,20 @@
       badge.textContent = detectNasKind(trimmed);
       const pAr = document.createElement('p');
       pAr.className = 'nas-ar';
-      pAr.textContent = trimmed;
+      pAr.textContent = fmtAr(trimmed);
       box.append(badge, pAr);
       arCol.appendChild(box);
       return;
     }
 
+    const displayTrimmed = fmtAr(trimmed);
     const p = document.createElement('p');
     const nasPat = /(﴿[^﴾]+﴾|«[^»]+»)/g;
     let last = 0;
     let m;
-    while ((m = nasPat.exec(trimmed)) !== null) {
+    while ((m = nasPat.exec(displayTrimmed)) !== null) {
       if (m.index > last) {
-        p.appendChild(document.createTextNode(trimmed.slice(last, m.index)));
+        p.appendChild(document.createTextNode(displayTrimmed.slice(last, m.index)));
       }
       const chip = document.createElement('span');
       chip.className = 'ar-yellow-chip';
@@ -654,8 +862,8 @@
       p.appendChild(chip);
       last = nasPat.lastIndex;
     }
-    if (last < trimmed.length) {
-      p.appendChild(document.createTextNode(trimmed.slice(last)));
+    if (last < displayTrimmed.length) {
+      p.appendChild(document.createTextNode(displayTrimmed.slice(last)));
     }
     arCol.appendChild(p);
   }
@@ -1023,12 +1231,12 @@
     if (!grid || !meta) return;
 
     const cat = document.getElementById('quotes-filter-cat').value;
-    const q = document.getElementById('quotes-search').value.trim().toLowerCase();
+    const q = normalizeSearchText(document.getElementById('quotes-search').value);
 
     const filtered = QUOTES.filter((item) => {
       if (cat !== 'all' && item.category !== cat) return false;
       if (!q) return true;
-      const hay = `${item.header} ${item.translation} ${item.arabic} ${item.dimensi_haraki} ${item.speaker}`.toLowerCase();
+      const hay = normalizeSearchText(`${item.header} ${item.translation} ${item.arabic} ${item.dimensi_haraki} ${item.speaker}`);
       return hay.includes(q);
     });
 
@@ -1101,6 +1309,19 @@
         copyQuoteText(formattedShareText, 'Mutiara kata hikmah berjaya disalin.');
       });
 
+      const btnSpeak = document.createElement('button');
+      btnSpeak.type = 'button';
+      btnSpeak.className = 'quote-action-btn';
+      btnSpeak.dataset.speakQuote = String(item.number);
+      btnSpeak.textContent = '🔊 Dengar';
+      btnSpeak.addEventListener('click', () => {
+        if (state.speakingScope?.type === 'quote' && state.speakingScope.id === item.number) {
+          stopArabicSpeech();
+          return;
+        }
+        speakArabicTexts([item.arabic], { type: 'quote', id: item.number });
+      });
+
       const btnShare = document.createElement('button');
       btnShare.type = 'button';
       btnShare.className = 'quote-action-btn';
@@ -1109,7 +1330,7 @@
         shareQuoteItem(item, formattedShareText);
       });
 
-      actions.append(btnCopy, btnShare);
+      actions.append(btnSpeak, btnCopy, btnShare);
       card.appendChild(actions);
 
       grid.appendChild(card);
@@ -1135,12 +1356,12 @@
     if (!list || !meta) return;
 
     const cat = document.getElementById('glossary-filter-cat').value;
-    const q = document.getElementById('glossary-search').value.trim().toLowerCase();
+    const q = normalizeSearchText(document.getElementById('glossary-search').value);
 
     const filtered = GLOSSARY.filter((item) => {
       if (cat !== 'all' && item.category !== cat) return false;
       if (!q) return true;
-      const hay = `${item.term} ${item.arabic} ${item.malay} ${item.definition} ${item.application}`.toLowerCase();
+      const hay = normalizeSearchText(`${item.term} ${item.arabic} ${item.malay} ${item.definition} ${item.application}`);
       return hay.includes(q);
     });
 
@@ -1225,7 +1446,7 @@
 
   function runGlobalSearch(rawQuery) {
     const container = document.getElementById('global-search-results');
-    const q = rawQuery.trim().toLowerCase();
+    const q = normalizeSearchText(rawQuery);
     container.innerHTML = '';
     if (q.length < 2) {
       const p = document.createElement('p');
@@ -1239,17 +1460,19 @@
     DATA.chapters.forEach((ch, idx) => {
       ch.subtopics.forEach((st, stIdx) => {
         const allText = [...st.paragraphs, ...st.arabic_paragraphs].join(' ').replace(/\[\[NAS_BOX\]\]\s*/g, '');
-        const pos = allText.toLowerCase().indexOf(q);
+        const normAll = normalizeSearchText(allText);
+        const pos = normAll.indexOf(q);
         if (pos !== -1) {
+          const strippedDisplay = allText.replace(ARABIC_DIACRITICS, '');
           const start = Math.max(0, pos - 50);
-          const snippet = allText.slice(start, start + 160);
+          const snippet = strippedDisplay.slice(start, start + 160);
           hits.push({ type: 'chapter', idx, stIdx, stId: st.id, title: `${ch.number} — ${st.title}`, snippet });
         }
       });
     });
 
     QUOTES.forEach((item) => {
-      if (`${item.header} ${item.translation} ${item.arabic}`.toLowerCase().includes(q)) {
+      if (normalizeSearchText(`${item.header} ${item.translation} ${item.arabic}`).includes(q)) {
         hits.push({
           type: 'quote',
           title: `Mutiara #${item.number}: ${item.header}`,
@@ -1259,7 +1482,7 @@
     });
 
     GLOSSARY.forEach((g) => {
-      if (`${g.term} ${g.malay} ${g.definition}`.toLowerCase().includes(q)) {
+      if (normalizeSearchText(`${g.term} ${g.malay} ${g.definition}`).includes(q)) {
         hits.push({
           type: 'glossary',
           title: `Glosari #${g.number}: ${g.term} (${g.malay})`,
@@ -1463,6 +1686,43 @@
       const n = getAdjacentPosition(1);
       if (n) selectPosition(n.chIdx, n.stIdx);
     });
+
+    document.getElementById('btn-toggle-tasykil')?.addEventListener('click', () => {
+      state.showTasykil = !state.showTasykil;
+      try { localStorage.setItem(STORAGE.tasykil, state.showTasykil ? '1' : '0'); } catch {}
+      renderReader();
+      showToast(state.showTasykil ? 'Tasykil penuh (berbaris) diaktifkan.' : 'Mod Uji Bacaan (tanpa baris) diaktifkan.');
+    });
+
+    document.getElementById('btn-speak-subtopic')?.addEventListener('click', () => {
+      if (state.speakingScope?.type === 'subtopic') {
+        stopArabicSpeech();
+        return;
+      }
+      const ch = DATA.chapters[state.chapterIdx];
+      const st = ch?.subtopics[state.subtopicIdx];
+      if (!st) return;
+      const arTexts = [st.title_ar || '', ...(st.arabic_paragraphs || [])].filter(Boolean);
+      speakArabicTexts(arTexts, { type: 'subtopic', id: state.subtopicIdx });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || !isTabActive('tab-reader')) return;
+      const tag = document.activeElement?.tagName || '';
+      if (['INPUT', 'TEXTAREA', 'SELECT', 'OPTION'].includes(tag)) return;
+      if (document.querySelector('dialog[open]')) return;
+      if (e.key === 'ArrowLeft') {
+        const p = getAdjacentPosition(-1);
+        if (p) selectPosition(p.chIdx, p.stIdx);
+      } else if (e.key === 'ArrowRight') {
+        const n = getAdjacentPosition(1);
+        if (n) selectPosition(n.chIdx, n.stIdx);
+      }
+    });
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.addEventListener('voiceschanged', renderVoiceBar);
+    }
 
     document.querySelectorAll('.scope-btn[data-scope]').forEach((btn) => {
       btn.addEventListener('click', () => {

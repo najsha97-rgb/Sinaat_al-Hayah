@@ -16,6 +16,10 @@
   </script>
   <meta name="theme-color" content="#0c4a3e">
   <meta name="description" content="Pembaca digital dwibahasa Arab–Melayu, ringkasan eksklusif, 60 mutiara kata hikmah, dan 45 glosari istilah buku Ṣinā‘at al-Ḥayāh karya Muḥammad Aḥmad al-Rāsyid.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ṣinā‘at al-Ḥayāh — Membina Kehidupan | Dwibahasa Arab–Melayu">
+  <meta property="og:description" content="Ekosistem pembacaan digital dwibahasa Arab–Melayu (Selari, Arab & Melayu + Suara Arab + Tasykil), ringkasan eksklusif 41 subtajuk, 60 mutiara kata hikmah, dan 45 glosari istilah.">
+  <meta property="og:image" content="./icons/icon-512.png">
   <title>Ṣinā‘at al-Ḥayāh — Membina Kehidupan | PWA</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -127,12 +131,19 @@
                 <button type="button" id="btn-font-inc" class="mode-btn" aria-label="Besarkan saiz teks">A+</button>
               </div>
 
+              <div class="toolbar-group" role="group" aria-label="Kawalan Teks Arab">
+                <button type="button" id="btn-toggle-tasykil" class="mode-btn active" aria-pressed="true" title="Hidupkan atau sembunyikan baris tasykil Arab">Tasykil: HIDUP</button>
+                <button type="button" id="btn-speak-subtopic" class="mode-btn" title="Dengar bacaan teks Arab subtajuk ini (TTS Arab)">🔊 Dengar Arab</button>
+              </div>
+
               <div class="toolbar-group">
                 <label for="subtopic-jump" class="visually-hidden">Lompat ke subtajuk</label>
                 <select id="subtopic-jump" class="subtopic-select" aria-label="Lompat ke subtajuk"></select>
               </div>
             </div>
           </section>
+
+          <div id="ar-voice-bar" class="ar-voice-bar" hidden></div>
 
           <div id="missing-scan-banner" class="notice-banner" hidden>
             <strong>Nota Integriti Sumber:</strong> Bahagian akhir Bab 6 pada imbasan naskhah asal (halaman 132–133) tiada dalam sumber digital dan kekal ditanda secara amanah tanpa rekaan teks.

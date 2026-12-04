@@ -1858,3 +1858,36 @@ textarea,
   background: rgba(2, 132, 199, 0.05);
 }
 
+/* Voice Bar & Active Arabic TTS Controls */
+.ar-voice-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+}
+
+.ar-voice-bar select {
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface-muted);
+  color: var(--ink-primary);
+  font: inherit;
+  font-size: 0.8rem;
+  max-width: 240px;
+}
+
+.mode-btn.speaking, .quote-action-btn.speaking {
+  background: linear-gradient(135deg, #b45309 0%, #d97706 100%) !important;
+  color: #ffffff !important;
+  border-color: #f59e0b !important;
+}
+
+

@@ -1,9 +1,9 @@
 /**
- * Service Worker: Ṣinā‘at al-Ḥayāh PWA (v28)
+ * Service Worker: Ṣinā‘at al-Ḥayāh PWA (v29)
  * Perlindungan Penuh Navigasi Bersih (Clean URLs) & Anti-Redirect Cloudflare Pages
  */
 
-const CACHE_NAME = 'sinaat-pwa-v28';
+const CACHE_NAME = 'sinaat-pwa-v29';
 const ASSETS_TO_CACHE = [
   './',
   './infografik',
@@ -25,7 +25,7 @@ const ASSETS_TO_CACHE = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(async (cache) => {
-      console.log('[ServiceWorker] Caching clean assets (v28)');
+      console.log('[ServiceWorker] Caching clean assets (v29)');
       await Promise.allSettled(
         ASSETS_TO_CACHE.map(async (url) => {
           try {

@@ -1,12 +1,12 @@
 /**
- * Service Worker: Ṣinā‘at al-Ḥayāh PWA (v29)
- * Perlindungan Penuh Navigasi Bersih (Clean URLs) & Anti-Redirect Cloudflare Pages
+ * Service Worker: Ṣinā‘at al-Ḥayāh PWA (v30)
+ * Perlindungan Penuh Navigasi Bersih (Clean URLs) & Keserasian Pelayan Tempatan / Cloudflare Pages
  */
 
-const CACHE_NAME = 'sinaat-pwa-v29';
+const CACHE_NAME = 'sinaat-pwa-v30';
 const ASSETS_TO_CACHE = [
   './',
-  './infografik',
+  './infografik.html',
   './manifest.json',
   './css/style.css',
   './js/app.js',
@@ -22,16 +22,25 @@ const ASSETS_TO_CACHE = [
   './icons/favicon.png'
 ];
 
+function unwrapRedirect(res) {
+  if (!res || !res.redirected) return res;
+  return new Response(res.body, {
+    status: res.status,
+    statusText: res.statusText,
+    headers: res.headers
+  });
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(async (cache) => {
-      console.log('[ServiceWorker] Caching clean assets (v29)');
+      console.log('[ServiceWorker] Caching clean assets (v30)');
       await Promise.allSettled(
         ASSETS_TO_CACHE.map(async (url) => {
           try {
             const res = await fetch(url, { cache: 'reload' });
             if (res && res.ok) {
-              await cache.put(url, res.clone());
+              await cache.put(url, unwrapRedirect(res).clone());
             }
           } catch (err) {
             console.warn('[ServiceWorker] Skip cache:', url, err);
@@ -62,26 +71,29 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // 1. Permintaan Navigasi Halaman (Elak 308 redirect Cloudflare secara automatik):
-  // Petakan sebarang cubaan akses /index.html atau /infografik.html kepada laluan bersih tempatan
+  // 1. Permintaan Navigasi Halaman: serasi dengan Cloudflare Pages (/infografik) & pelayan tempatan (/infografik.html)
   if (event.request.mode === 'navigate') {
     const isInfografik = url.pathname.includes('infografik');
-    const targetKey = isInfografik ? './infografik' : './';
+    const primaryKey = isInfografik ? './infografik.html' : './';
+    const altKey = isInfografik ? './infografik' : './index.html';
 
     event.respondWith(
-      caches.match(targetKey).then((cached) => {
+      (async () => {
+        const cached = (await caches.match(primaryKey)) || (await caches.match(altKey));
         if (cached) return cached;
-        return fetch(targetKey).then(async (networkRes) => {
-          if (networkRes && networkRes.ok) {
-            const cache = await caches.open(CACHE_NAME);
-            cache.put(targetKey, networkRes.clone());
-          }
-          return networkRes;
-        });
-      }).catch(async () => {
-        const fallback = await caches.match('./');
-        return fallback || Response.error();
-      })
+        for (const candidate of [primaryKey, altKey]) {
+          try {
+            const res = await fetch(candidate);
+            if (res && res.ok) {
+              const cleanRes = unwrapRedirect(res);
+              const cache = await caches.open(CACHE_NAME);
+              cache.put(primaryKey, cleanRes.clone());
+              return cleanRes;
+            }
+          } catch {}
+        }
+        return (await caches.match('./')) || Response.error();
+      })()
     );
     return;
   }

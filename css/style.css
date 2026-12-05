@@ -27,8 +27,8 @@
   --reader-font-scale: 1;
   --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-serif: "Source Serif 4", "Georgia", serif;
-  --font-amiri: "Amiri", "Traditional Arabic", "Scheherazade New", serif;
-  --font-almarai: "Almarai", "Segoe UI", sans-serif;
+  --font-amiri: "Amiri", "Traditional Arabic", "Arabic Typesetting", "Almarai", serif;
+  --font-almarai: "Almarai", "Amiri", "Traditional Arabic", "Arabic Typesetting", sans-serif;
   --font-arabic: var(--font-amiri);
 }
 

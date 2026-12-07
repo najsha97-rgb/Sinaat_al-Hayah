@@ -3,11 +3,13 @@
  * Perlindungan Penuh Navigasi Bersih (Clean URLs) & Keserasian Pelayan Tempatan / Cloudflare Pages
  */
 
-const CACHE_NAME = 'sinaat-pwa-v30';
+const CACHE_NAME = 'sinaat-pwa-v31';
 const ASSETS_TO_CACHE = [
   './',
   './infografik.html',
   './manifest.json',
+  './images/hero-bg.jpg',
+  './images/hero-bg-dark.jpg',
   './css/style.css',
   './js/app.js',
   './data/sinaat_data.js',

@@ -1890,4 +1890,42 @@ textarea,
   border-color: #f59e0b !important;
 }
 
-
+/* ===== USUL-STYLE LIGHT/DARK BACKDROP ===== */
+html {
+  background: var(--bg-page);
+}
+body {
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url('../images/hero-bg.jpg') center top / cover no-repeat;
+  opacity: 0.52;
+}
+[data-theme="dark"] body::before,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) body::before {
+  background-image: url('../images/hero-bg-dark.jpg');
+  opacity: 0.68;
+  filter: saturate(1.04) brightness(0.96);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"])) body::before {
+    background-image: url('../images/hero-bg-dark.jpg');
+    opacity: 0.68;
+    filter: saturate(1.04) brightness(0.96);
+  }
+}
+.sidebar-desktop, .article-card, .panel-card {
+  background: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+@media print {
+  body::before { display: none !important; }
+}

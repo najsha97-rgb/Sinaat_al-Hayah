@@ -960,8 +960,24 @@ body {
 
 .chapter-pager {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+  padding-top: 10px;
+}
+
+.pager-home {
+  justify-content: center;
+  text-align: center;
+  min-width: 118px;
+  font-weight: 700;
+  border-color: light-dark(rgba(180, 83, 9, 0.4), rgba(245, 158, 11, 0.45));
+  background: light-dark(rgba(251, 191, 36, 0.14), rgba(245, 158, 11, 0.14));
+}
+
+.panel-bottom-home {
+  display: flex;
+  justify-content: center;
+  margin-top: 22px;
   padding-top: 10px;
 }
 
@@ -1039,6 +1055,9 @@ body {
 @media (max-width: 680px) {
   .chapter-pager {
     grid-template-columns: 1fr;
+  }
+  .pager-home {
+    width: 100%;
   }
 }
 

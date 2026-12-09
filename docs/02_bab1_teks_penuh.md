@@ -115,7 +115,7 @@ Yakni balasan pahala atau hukuman datang kepadanya disegerakan pada jam itu juga
 
 Kita bukanlah malaikat yang maksum, dan bukan pula syaitan yang telah terkunci hatinya; sebaliknya kita memiliki jiwa yang mempunyai dua kecenderungan sebagaimana firman Allah SWT:
 
-> ﴿وَنَفْسٍۢ وَمَا سَوَّىٰهَا ۝٧ فَأَلْهَمَهَا فُجُورَهَا وَتَقْوَىٰهَا ۝٨﴾
+> ﴾وَنَفْسٍۢ وَمَا سَوَّىٰهَا ۝٧ فَأَلْهَمَهَا فُجُورَهَا وَتَقْوَىٰهَا ۝٨﴿
 >
 > *"Demi diri manusia dan Yang menyempurnakan kejadiannya, lalu mengilhamkan kepadanya jalan kefasikan dan jalan ketakwaannya."* (Surah al-Syams: 7–8)
 
@@ -159,13 +159,13 @@ Antara kesempurnaan kefahaman terhadap contoh-contoh peribadi yang ringkas dalam
 
 Antara neraca tersebut ialah: bahawa pendusta pasti akan terbongkar tembelangnya; dan wajib ke atas kita sebagai orang beriman menantikan saat terbongkarnya sesiapa yang berdusta itu dengan penuh kepastian—kita menantikannya sebagaimana kita menantikan berlakunya apa-apa peristiwa fizikal, seperti terbitnya matahari atau turunnya hujan apabila langit mendung tertutup awan. Antara neraca lain ialah firman Allah SWT:
 
-> ﴿...إِنَّ ٱللَّهَ لَا يُصْلِحُ عَمَلَ ٱلْمُفْسِدِينَ ۝٨١﴾
+> ﴾...إِنَّ ٱللَّهَ لَا يُصْلِحُ عَمَلَ ٱلْمُفْسِدِينَ ۝٨١﴿
 >
 > *"Sesungguhnya Allah tidak menjayakan kerja orang-orang yang melakukan kerosakan."* (Surah Yūnus: 81)
 
 Berhampiran dengannya ialah neraca firman-Nya:
 
-> ﴿...وَأَنَّ ٱللَّهَ لَا يَهْدِى كَيْدَ ٱلْخَآئِنِينَ ۝٥٢﴾
+> ﴾...وَأَنَّ ٱللَّهَ لَا يَهْدِى كَيْدَ ٱلْخَآئِنِينَ ۝٥٢﴿
 >
 > *"Dan sesungguhnya Allah tidak memberi petunjuk kepada tipu daya orang-orang yang khianat."* (Surah Yūsuf: 52)
 
@@ -173,7 +173,7 @@ Bahawa kesalahan pertama akan menarik kesalahan kedua, dan yang kedua menarik ya
 
 Sebaliknya, bertentangan dengan neraca ini ialah taufik yang menaungi orang yang mendapat hidayah dan orang yang jujur selaras dengan neraca firman-Nya:
 
-> ﴿وَٱلَّذِينَ ٱهْتَدَوْا۟ زَادَهُمْ هُدًۭى وَءَاتَىٰهُمْ تَقْوَىٰهُمْ ۝١٧﴾
+> ﴾وَٱلَّذِينَ ٱهْتَدَوْا۟ زَادَهُمْ هُدًۭى وَءَاتَىٰهُمْ تَقْوَىٰهُمْ ۝١٧﴿
 >
 > *"Dan orang-orang yang menerima petunjuk, Allah menambahkan kepada mereka hidayah dan mengurniakan kepada mereka ketakwaan mereka."* (Surah Muḥammad: 17)
 
@@ -211,7 +211,7 @@ Lihatlah orang yang zalim: nama buruk mengekori dirinya hingga selepas kematiann
 
 Betapa ramai kelompok mukmin yang tidak berdaya menolak kezaliman yang menimpa mereka, lalu Allah menyelamatkan mereka dan membinasakan orang zalim sebagai pembenaran kepada neraca firman-Nya:
 
-> ﴿إِنَّ ٱللَّهَ يُدَٰفِعُ عَنِ ٱلَّذِينَ ءَامَنُوٓا۟... ۝٣٨﴾
+> ﴾إِنَّ ٱللَّهَ يُدَٰفِعُ عَنِ ٱلَّذِينَ ءَامَنُوٓا۟... ۝٣٨﴿
 >
 > *"Sesungguhnya Allah membela orang-orang yang beriman."* (Surah al-Ḥajj: 38)
 
@@ -235,7 +235,7 @@ Jalan-jalan Allah Taala mengajarkan kepada hamba-hamba-Nya ilmu masa hadapan ini
 
 Antaranya ialah **mimpi yang benar (*al-ru'yā al-ṣāliḥah*)** yang dilihat oleh orang mukmin lalu ia berlaku sejelas cahaya fajar menyingsing; ia adalah satu bahagian daripada empat puluh enam bahagian kenabian sebagaimana dalam hadis sahih [7]. Apabila kiamat semakin hampir, mimpi orang mukmin hampir tidak pernah tersasar, dan ia terbukti benar sekalipun selepas masa yang lama, seperti benarnya mimpi Nabi Yusuf AS yang dilihat baginda semasa kecil lalu terbukti benar bertahun-tahun selepas baginda dewasa sempurna—sedangkan sepanjang tempoh itu bapa baginda tetap yakin akan keselamatan Yusuf dan berkata kepada anak-anaknya:
 
-> ﴿...وَأَعْلَمُ مِنَ ٱللَّهِ مَا لَا تَعْلَمُونَ ۝٨٦﴾
+> ﴾...وَأَعْلَمُ مِنَ ٱللَّهِ مَا لَا تَعْلَمُونَ ۝٨٦﴿
 >
 > *"Dan aku mengetahui daripada Allah apa yang kamu tidak ketahui."* (Surah Yūsuf: 86)
 

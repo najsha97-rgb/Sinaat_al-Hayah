@@ -558,7 +558,35 @@
     });
   }
 
-  function selectPosition(chIdx, stIdx = 0) {
+  function smartScrollToY(targetY) {
+    const clamped = Math.max(0, Math.round(targetY));
+    const dist = Math.abs(clamped - window.scrollY);
+    window.scrollTo({ top: clamped, behavior: dist > 2200 ? 'instant' : 'smooth' });
+  }
+
+  function scrollToReadingTarget(selector = '#reader-content') {
+    requestAnimationFrame(() => {
+      const header = document.querySelector('.site-header');
+      const headerH = header ? header.getBoundingClientRect().height : 96;
+      const el = document.querySelector(selector) || document.getElementById('main-content');
+      if (el) {
+        const y = el.getBoundingClientRect().top + window.scrollY;
+        smartScrollToY(y - headerH - 12);
+      } else {
+        smartScrollToY(0);
+      }
+    });
+  }
+
+  function goHomeToFrontpage() {
+    stopArabicSpeech();
+    const dlg = document.getElementById('mobile-drawer-dialog');
+    if (dlg && dlg.open) dlg.close();
+    activateTab('tab-reader');
+    selectPosition(0, 0, { scrollToTop: true });
+  }
+
+  function selectPosition(chIdx, stIdx = 0, navOpts = {}) {
     state.chapterIdx = clampChapter(chIdx);
     state.subtopicIdx = clampSubtopic(state.chapterIdx, stIdx);
     try {
@@ -568,7 +596,15 @@
     updateNavHighlight();
     renderReader();
     renderSummary();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (navOpts && navOpts.scrollToTop) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    } else if (!navOpts || !navOpts.skipScroll) {
+      if (isTabActive('tab-summary')) {
+        scrollToReadingTarget('#panel-summary');
+      } else {
+        scrollToReadingTarget('#reader-content');
+      }
+    }
   }
 
   function getAdjacentPosition(delta) {
@@ -1088,9 +1124,9 @@
           focusBtn.addEventListener('click', () => {
             state.summaryScope = 'subtopic';
             state.subtopicIdx = sIdx;
-            selectPosition(state.chapterIdx, sIdx);
+            selectPosition(state.chapterIdx, sIdx, { skipScroll: true });
             renderSummary();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            scrollToReadingTarget('#panel-summary');
           });
 
           const readBtn = document.createElement('button');
@@ -1208,10 +1244,10 @@
           </span>
         `;
         prevBtn.addEventListener('click', () => {
-          selectPosition(state.chapterIdx, sIdx - 1);
+          selectPosition(state.chapterIdx, sIdx - 1, { skipScroll: true });
           state.summaryScope = 'subtopic';
           renderSummary();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          scrollToReadingTarget('#panel-summary');
         });
         navRow.appendChild(prevBtn);
       }
@@ -1229,10 +1265,10 @@
           <svg class="pager-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
         `;
         nextBtn.addEventListener('click', () => {
-          selectPosition(state.chapterIdx, sIdx + 1);
+          selectPosition(state.chapterIdx, sIdx + 1, { skipScroll: true });
           state.summaryScope = 'subtopic';
           renderSummary();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          scrollToReadingTarget('#panel-summary');
         });
         navRow.appendChild(nextBtn);
       }
@@ -1740,6 +1776,21 @@
       const n = getAdjacentPosition(1);
       if (n) selectPosition(n.chIdx, n.stIdx);
     });
+    document.querySelectorAll('.js-home-btn').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        goHomeToFrontpage();
+      });
+    });
+    const brandGroup = document.querySelector('.brand-group');
+    const mobileDrawerBtn = document.getElementById('btn-mobile-drawer');
+    if (brandGroup) {
+      brandGroup.style.cursor = 'pointer';
+      brandGroup.addEventListener('click', (e) => {
+        if (mobileDrawerBtn && (e.target === mobileDrawerBtn || mobileDrawerBtn.contains(e.target))) return;
+        goHomeToFrontpage();
+      });
+    }
 
     document.getElementById('btn-toggle-tasykil')?.addEventListener('click', () => {
       state.showTasykil = !state.showTasykil;

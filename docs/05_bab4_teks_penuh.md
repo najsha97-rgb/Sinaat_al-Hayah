@@ -313,7 +313,7 @@ Antara Antony dengan para ahli pidato Arab yang riwayat khutbah mereka dihimpun 
 
 Antara khutbah-khutbah bangsa Arab dengan pidato-pidato Houston dan ‘Alī Syarī‘atī pula wujud pertalian nasab keilmuan dan disatukan oleh satu akar yang sama; kemudian mereka semua—termasuk Antony—mahaguru mereka ialah Hābīl pada permulaan kehidupan manusia, apabila beliau menyampaikan khutbahnya yang paling agung dengan berkata:
 
-> ﴿...إِنِّىٓ أَخَافُ ٱللَّهَ رَبَّ ٱلْعَٰلَمِينَ ۝٢٨﴾
+> ﴾...إِنِّىٓ أَخَافُ ٱللَّهَ رَبَّ ٱلْعَٰلَمِينَ ۝٢٨﴿
 >
 > *"...Sesungguhnya aku takut kepada Allah, Tuhan semesta alam..."* [28]
 
@@ -347,4 +347,4 @@ Antara khutbah-khutbah bangsa Arab dengan pidato-pidato Houston dan ‘Alī Syar
 [25] Namık Kemal (1840–1888M), sasterawan, penyair, dan pemikir pembaharuan era Uthmaniah.  
 [26] Karl Marx (1818–1883M), pengasas ideologi komunisme; manakala Theodor Herzl (1860–1904M) ialah pengasas gerakan Zionisme politik moden.  
 [27] Dalam cetakan asal Arab tercatat *al-bī'ah al-sāsiyyah*, yang merupakan kesilapan cetak bagi *al-bī'ah al-siyāsiyyah* (suasana politik).  
-[28] Potongan akhir firman Allah SWT merakamkan ucapan Hābīl kepada Qābīl dalam Surah al-Mā'idah, 5: 28: ﴿لَئِنۢ بَسَطتَ إِلَىَّ يَدَكَ لِتَقْتُلَنِى مَآ أَنَا۠ بِبَاسِطٍۢ يَدِىَ إِلَيْكَ لِأَقْتُلَكَ ۖ إِنِّىٓ أَخَافُ ٱللَّهَ رَبَّ ٱلْعَٰلَمِينَ ۝٢٨﴾ (*"Demi sesungguhnya, jika engkau menghulurkan tanganmu kepadaku untuk membunuhku, aku sekali-kali tidak akan menghulurkan tanganku kepadamu untuk membunuhmu; sesungguhnya aku takut kepada Allah, Tuhan semesta alam."*).
+[28] Potongan akhir firman Allah SWT merakamkan ucapan Hābīl kepada Qābīl dalam Surah al-Mā'idah, 5: 28: ﴾لَئِنۢ بَسَطتَ إِلَىَّ يَدَكَ لِتَقْتُلَنِى مَآ أَنَا۠ بِبَاسِطٍۢ يَدِىَ إِلَيْكَ لِأَقْتُلَكَ ۖ إِنِّىٓ أَخَافُ ٱللَّهَ رَبَّ ٱلْعَٰلَمِينَ ۝٢٨﴿ (*"Demi sesungguhnya, jika engkau menghulurkan tanganmu kepadaku untuk membunuhku, aku sekali-kali tidak akan menghulurkan tanganku kepadamu untuk membunuhmu; sesungguhnya aku takut kepada Allah, Tuhan semesta alam."*).

@@ -119,7 +119,7 @@ Penegasan kami ini berpunca daripada tiga hujah di sisi kami:
 
 **Ketiga:** Teori *Ṣinā‘at al-Ḥayāh* tidak menuntut semua pendakwah menjadi ahli falsafah atau penyair; sebaliknya ia mempunyai seratus kemahiran, kerjaya, seni, dan pengkhususan—dan kita tidak menyangka ada sesiapa yang berdiri di hadapan seratus pintu ini lalu mengetuknya tanpa satu pintu pun terbuka untuknya melangkah masuk ke rumah ijtihad dan sudut kreativiti. Teori kita bersih daripada membebankan sesiapa, menyusahkannya, atau menyempitkannya; bahkan di hadapan orang yang pintar terbentang pilihan bebas untuk dia melakar sendiri peranan yang dikehendakinya dengan izin Allah. Semua jalan menuju ke Kaherah dan Sana‘a—dan Nabi Ya‘qūb AS masih terus berpesan kepada anak-anaknya:
 
-> ﴿...يَٰبَنِىَّ لَا تَدْخُلُوا۟ مِنۢ بَابٍۢ وَٰحِدٍۢ وَٱدْخُلُوا۟ مِنْ أَبْوَٰبٍۢ مُّتَفَرِّقَةٍۢ... ۝٦٧﴾
+> ﴾...يَٰبَنِىَّ لَا تَدْخُلُوا۟ مِنۢ بَابٍۢ وَٰحِدٍۢ وَٱدْخُلُوا۟ مِنْ أَبْوَٰبٍۢ مُّتَفَرِّقَةٍۢ... ۝٦٧﴿
 >
 > *"Wahai anak-anakku! Janganlah kamu masuk dari satu pintu sahaja, sebaliknya masuklah dari pintu-pintu yang berlainan."* (Surah Yūsuf: 67) [5]
 
@@ -277,4 +277,4 @@ Pendakwah kadangkala bersopan santun, berhujah, dan mengikut aturan diplomasi de
 [7] Ungkapan bersejarah pejuang kemerdekaan Libya, ‘Umar al-Mukhtār (atau tokoh syuhada di tali gantung yang dinukilkan pengarang), sebagai lambang keizzahan di hadapan kezaliman.  
 [8] Al-Ḥārith al-Muḥāsibī (165–243H), *al-Ri‘āyah li Ḥuqūq Allāh*, kitab klasik penyucian jiwa yang dikritik oleh sebahagian ulama haraki apabila digunakan secara melampau sehingga melemahkan keberanian beramal.  
 [9] Abū Ḥāmid al-Ghazālī, *Iḥyā' ‘Ulūm al-Dīn*.  
-[10] Mengisyaratkan firman Allah SWT dalam Surah Fāṭir: 8: ﴿...فَلَا تَذْهَبْ نَفْسُكَ عَلَيْهِمْ حَسَرَٰتٍ... ۝٨﴾.
+[10] Mengisyaratkan firman Allah SWT dalam Surah Fāṭir: 8: ﴾...فَلَا تَذْهَبْ نَفْسُكَ عَلَيْهِمْ حَسَرَٰتٍ... ۝٨﴿.

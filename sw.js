@@ -3,7 +3,7 @@
  * Perlindungan Penuh Navigasi Bersih (Clean URLs) & Keserasian Pelayan Tempatan / Cloudflare Pages
  */
 
-const CACHE_NAME = 'sinaat-pwa-v33';
+const CACHE_NAME = 'sinaat-pwa-v35-baqarah';
 const ASSETS_TO_CACHE = [
   './',
   './infografik.html',
@@ -21,7 +21,8 @@ const ASSETS_TO_CACHE = [
   './images/cover_sinaat.png',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './icons/favicon.png'
+  './icons/favicon.png',
+  './js/baqarah-player.js?v=1',
 ];
 
 function unwrapRedirect(res) {
@@ -69,6 +70,7 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
+  if (event.request.headers.has('range') || /\.mp3(\?|$)/i.test(event.request.url)) return;
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;

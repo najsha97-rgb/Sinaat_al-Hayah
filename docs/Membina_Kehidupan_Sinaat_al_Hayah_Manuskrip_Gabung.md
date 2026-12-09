@@ -183,7 +183,7 @@ Yakni balasan pahala atau hukuman datang kepadanya disegerakan pada jam itu juga
 
 Kita bukanlah malaikat yang maksum, dan bukan pula syaitan yang telah terkunci hatinya; sebaliknya kita memiliki jiwa yang mempunyai dua kecenderungan sebagaimana firman Allah SWT:
 
-> ﴿وَنَفْسٍۢ وَمَا سَوَّىٰهَا ۝٧ فَأَلْهَمَهَا فُجُورَهَا وَتَقْوَىٰهَا ۝٨﴾
+> ﴾وَنَفْسٍۢ وَمَا سَوَّىٰهَا ۝٧ فَأَلْهَمَهَا فُجُورَهَا وَتَقْوَىٰهَا ۝٨﴿
 >
 > *"Demi diri manusia dan Yang menyempurnakan kejadiannya, lalu mengilhamkan kepadanya jalan kefasikan dan jalan ketakwaannya."* (Surah al-Syams: 7–8)
 
@@ -213,13 +213,13 @@ Antara kesempurnaan kefahaman terhadap contoh-contoh peribadi yang ringkas dalam
 
 Antara neraca tersebut ialah: bahawa pendusta pasti akan terbongkar tembelangnya; dan wajib ke atas kita sebagai orang beriman menantikan saat terbongkarnya sesiapa yang berdusta itu dengan penuh kepastian—kita menantikannya sebagaimana kita menantikan berlakunya apa-apa peristiwa fizikal, seperti terbitnya matahari atau turunnya hujan apabila langit mendung tertutup awan. Antara neraca lain ialah firman Allah SWT:
 
-> ﴿...إِنَّ ٱللَّهَ لَا يُصْلِحُ عَمَلَ ٱلْمُفْسِدِينَ ۝٨١﴾
+> ﴾...إِنَّ ٱللَّهَ لَا يُصْلِحُ عَمَلَ ٱلْمُفْسِدِينَ ۝٨١﴿
 >
 > *"Sesungguhnya Allah tidak menjayakan kerja orang-orang yang melakukan kerosakan."* (Surah Yūnus: 81)
 
 Berhampiran dengannya ialah neraca firman-Nya:
 
-> ﴿...وَأَنَّ ٱللَّهَ لَا يَهْدِى كَيْدَ ٱلْخَآئِنِينَ ۝٥٢﴾
+> ﴾...وَأَنَّ ٱللَّهَ لَا يَهْدِى كَيْدَ ٱلْخَآئِنِينَ ۝٥٢﴿
 >
 > *"Dan sesungguhnya Allah tidak memberi petunjuk kepada tipu daya orang-orang yang khianat."* (Surah Yūsuf: 52)
 
@@ -227,7 +227,7 @@ Bahawa kesalahan pertama akan menarik kesalahan kedua, dan yang kedua menarik ya
 
 Sebaliknya, bertentangan dengan neraca ini ialah taufik yang menaungi orang yang mendapat hidayah dan orang yang jujur selaras dengan neraca firman-Nya:
 
-> ﴿وَٱلَّذِينَ ٱهْتَدَوْا۟ زَادَهُمْ هُدًۭى وَءَاتَىٰهُمْ تَقْوَىٰهُمْ ۝١٧﴾
+> ﴾وَٱلَّذِينَ ٱهْتَدَوْا۟ زَادَهُمْ هُدًۭى وَءَاتَىٰهُمْ تَقْوَىٰهُمْ ۝١٧﴿
 >
 > *"Dan orang-orang yang menerima petunjuk, Allah menambahkan kepada mereka hidayah dan mengurniakan kepada mereka ketakwaan mereka."* (Surah Muḥammad: 17)
 
@@ -249,7 +249,7 @@ Lihatlah orang yang zalim: nama buruk mengekori dirinya hingga selepas kematiann
 
 Betapa ramai kelompok mukmin yang tidak berdaya menolak kezaliman yang menimpa mereka, lalu Allah menyelamatkan mereka dan membinasakan orang zalim sebagai pembenaran kepada neraca firman-Nya:
 
-> ﴿إِنَّ ٱللَّهَ يُدَٰفِعُ عَنِ ٱلَّذِينَ ءَامَنُوٓا۟... ۝٣٨﴾
+> ﴾إِنَّ ٱللَّهَ يُدَٰفِعُ عَنِ ٱلَّذِينَ ءَامَنُوٓا۟... ۝٣٨﴿
 >
 > *"Sesungguhnya Allah membela orang-orang yang beriman."* (Surah al-Ḥajj: 38)
 
@@ -267,7 +267,7 @@ Jalan-jalan Allah Taala mengajarkan kepada hamba-hamba-Nya ilmu masa hadapan ini
 
 Antaranya ialah **mimpi yang benar (*al-ru'yā al-ṣāliḥah*)** yang dilihat oleh orang mukmin lalu ia berlaku sejelas cahaya fajar menyingsing; ia adalah satu bahagian daripada empat puluh enam bahagian kenabian sebagaimana dalam hadis sahih [10]. Apabila kiamat semakin hampir, mimpi orang mukmin hampir tidak pernah tersasar, dan ia terbukti benar sekalipun selepas masa yang lama, seperti benarnya mimpi Nabi Yusuf AS yang dilihat baginda semasa kecil lalu terbukti benar bertahun-tahun selepas baginda dewasa sempurna—sedangkan sepanjang tempoh itu bapa baginda tetap yakin akan keselamatan Yusuf dan berkata kepada anak-anaknya:
 
-> ﴿...وَأَعْلَمُ مِنَ ٱللَّهِ مَا لَا تَعْلَمُونَ ۝٨٦﴾
+> ﴾...وَأَعْلَمُ مِنَ ٱللَّهِ مَا لَا تَعْلَمُونَ ۝٨٦﴿
 >
 > *"Dan aku mengetahui daripada Allah apa yang kamu tidak ketahui."* (Surah Yūsuf: 86)
 
@@ -671,7 +671,7 @@ Penegasan kami ini berpunca daripada tiga hujah di sisi kami:
 
 **Ketiga:** Teori *Ṣinā‘at al-Ḥayāh* tidak menuntut semua pendakwah menjadi ahli falsafah atau penyair; sebaliknya ia mempunyai seratus kemahiran, kerjaya, seni, dan pengkhususan—dan kita tidak menyangka ada sesiapa yang berdiri di hadapan seratus pintu ini lalu mengetuknya tanpa satu pintu pun terbuka untuknya melangkah masuk ke rumah ijtihad dan sudut kreativiti. Teori kita bersih daripada membebankan sesiapa, menyusahkannya, atau menyempitkannya; bahkan di hadapan orang yang pintar terbentang pilihan bebas untuk dia melakar sendiri peranan yang dikehendakinya dengan izin Allah. Semua jalan menuju ke Kaherah dan Sana‘a—dan Nabi Ya‘qūb AS masih terus berpesan kepada anak-anaknya:
 
-> ﴿...يَٰبَنِىَّ لَا تَدْخُلُوا۟ مِنۢ بَابٍۢ وَٰحِدٍۢ وَٱدْخُلُوا۟ مِنْ أَبْوَٰبٍۢ مُّتَفَرِّقَةٍۢ... ۝٦٧﴾
+> ﴾...يَٰبَنِىَّ لَا تَدْخُلُوا۟ مِنۢ بَابٍۢ وَٰحِدٍۢ وَٱدْخُلُوا۟ مِنْ أَبْوَٰبٍۢ مُّتَفَرِّقَةٍۢ... ۝٦٧﴿
 >
 > *"Wahai anak-anakku! Janganlah kamu masuk dari satu pintu sahaja, sebaliknya masuklah dari pintu-pintu yang berlainan."* (Surah Yūsuf: 67) [26]
 
@@ -960,7 +960,7 @@ Antara Antony dengan para ahli pidato Arab yang riwayat khutbah mereka dihimpun 
 
 Antara khutbah-khutbah bangsa Arab dengan pidato-pidato Houston dan ‘Alī Syarī‘atī pula wujud pertalian nasab keilmuan dan disatukan oleh satu akar yang sama; kemudian mereka semua—termasuk Antony—mahaguru mereka ialah Hābīl pada permulaan kehidupan manusia, apabila beliau menyampaikan khutbahnya yang paling agung dengan berkata:
 
-> ﴿...إِنِّىٓ أَخَافُ ٱللَّهَ رَبَّ ٱلْعَٰلَمِينَ ۝٢٨﴾
+> ﴾...إِنِّىٓ أَخَافُ ٱللَّهَ رَبَّ ٱلْعَٰلَمِينَ ۝٢٨﴿
 >
 > *"...Sesungguhnya aku takut kepada Allah, Tuhan semesta alam..."* [59]
 
@@ -1079,7 +1079,7 @@ Semua ini jelas di sisi kami; namun sebagai pendakwah Muslim kami menawarkan dir
 
 Pernah suatu ketika **‘Abd al-Ḥamīd**, salah seorang remaja yang bersamaku, dilimpahi nikmat kemanisan permulaan jalan dakwah; berkobar semangatnya selepas satu pengajian yang dalamnya aku menghuraikan firman Nabi Nūḥ AS:
 
-> ﴿قَالَ رَبِّ إِنِّى دَعَوْتُ قَوْمِى لَيْلًۭا وَنَهَارًۭا ۝٥﴾
+> ﴾قَالَ رَبِّ إِنِّى دَعَوْتُ قَوْمِى لَيْلًۭا وَنَهَارًۭا ۝٥﴿
 >
 > *"Nabi Nūḥ berdoa dengan berkata: Wahai Tuhanku, sesungguhnya aku telah menyeru kaumku malam dan siang."* [67]
 
@@ -1129,7 +1129,7 @@ Pada zaman silam dahulu aku sering bergurau mesra dengan saudara-saudaraku lalu 
 
 Bukan pada kebersihan, pengilat, dan serinya seperti pemeriksaan ketenteraan; sebaliknya aku memeriksa tahap hausnya, koyak-rabaknya, serta debu yang melekat padanya! Aku membalikkannya untuk melihat tapaknya: sesiapa yang tapak kasut bawahnya telah lusuh dan rosak, maka dialah yang berjaya, lalu aku berkata kepadanya: *"Saksimu ada bersamamu! Kasutmu bersaksi untukmu bahawa engkau bekerja keras, pergi dan pulang dalam urusan maslahah dakwah, serta mengamalkan kaedah:"*
 
-> ﴿وَجَآءَ مِنْ أَقْصَا ٱلْمَدِينَةِ رَجُلٌۭ يَسْعَىٰ قَالَ يَٰقَوْمِ ٱتَّبِعُوا۟ ٱلْمُرْسَلِينَ ۝٢٠﴾
+> ﴾وَجَآءَ مِنْ أَقْصَا ٱلْمَدِينَةِ رَجُلٌۭ يَسْعَىٰ قَالَ يَٰقَوْمِ ٱتَّبِعُوا۟ ٱلْمُرْسَلِينَ ۝٢٠﴿
 >
 > *"Dan datanglah seorang lelaki dari hujung kota dengan berlari-lari sambil berkata: Wahai kaumku, ikutilah para rasul."* [74]
 
@@ -1303,7 +1303,7 @@ Ia merupakan sebuah buku yang memandang kehidupan dan segala jalinan hubungannya
 [17] Rif‘at al-Jādirjī (1926–2020M), arkitek dan pemikir seni bina terkenal Iraq; bukunya *al-Ukhayḍir wa al-Qaṣr al-Billawrī* dan memoar *Bayna Syāri‘ Ṭāhā wa Hammersmith*.  
 [18] Dr. ‘Alī Syarī‘atī (1933–1977M), pemikir dan ahli sosiologi Iran yang terbunuh di Southampton, England (dianggap dibunuh oleh ejen SAVAK Shah); syarahannya *"Ārī, Īnchunīn Būd Barādar"* (*Ya, Begitulah Keadaannya Wahai Saudaraku*).  
 [19] Eli Cohen (m. 1965M), perisik Israel yang menyamar di Syria sebelum didedahkan dan dihukum gantung; Leftenan Jeneral ‘Alī ‘Alī ‘Āmir ialah panglima tentera Mesir dan ketua komando bersama Arab ketika itu.  
-[20] Mengisyaratkan firman Allah SWT dalam Surah al-Nisā': 100: ﴿وَمَن يُهَاجِرْ فِى سَبِيلِ ٱللَّهِ يَجِدْ فِى ٱلْأَرْضِ مُرَٰغَمًۭا كَثِيرًۭا وَسَعَةًۭ... ۝١٠٠﴾.  
+[20] Mengisyaratkan firman Allah SWT dalam Surah al-Nisā': 100: ﴾وَمَن يُهَاجِرْ فِى سَبِيلِ ٱللَّهِ يَجِدْ فِى ٱلْأَرْضِ مُرَٰغَمًۭا كَثِيرًۭا وَسَعَةًۭ... ۝١٠٠﴿.  
 [21] Catatan tahqiq: Dalam naskhah bercetak, pengarang menulis *"Abū Sufyān bin al-Ḥārith"*, namun dalam riwayat sahih Sirah Nabawiah dan *Ṣaḥīḥ al-Bukhārī* (Kitāb al-Maghāzī), pahlawan Quraisy ketiga yang tampil bertarung bersama ‘Alī RA dan Ḥamzah RA pada Hari Badar ialah **‘Ubaydah bin al-Ḥārith bin al-Muṭṭalib RA** (yang kemudian gugur syahid akibat luka di kakinya).  
 [22] Al-Bukhārī, *Ṣaḥīḥ al-Bukhārī*, jld. 1, hlm. 115 (cetakan Ṣubayḥ; rujukan asal pengarang).  
 [23] Al-Bukhārī, *Ṣaḥīḥ al-Bukhārī*, jld. 1, hlm. 117 (cetakan Ṣubayḥ; rujukan asal pengarang).  
@@ -1314,7 +1314,7 @@ Ia merupakan sebuah buku yang memandang kehidupan dan segala jalinan hubungannya
 [28] Ungkapan bersejarah pejuang kemerdekaan Libya, ‘Umar al-Mukhtār (atau tokoh syuhada di tali gantung yang dinukilkan pengarang), sebagai lambang keizzahan di hadapan kezaliman.  
 [29] Al-Ḥārith al-Muḥāsibī (165–243H), *al-Ri‘āyah li Ḥuqūq Allāh*, kitab klasik penyucian jiwa yang dikritik oleh sebahagian ulama haraki apabila digunakan secara melampau sehingga melemahkan keberanian beramal.  
 [30] Abū Ḥāmid al-Ghazālī, *Iḥyā' ‘Ulūm al-Dīn*.  
-[31] Mengisyaratkan firman Allah SWT dalam Surah Fāṭir: 8: ﴿...فَلَا تَذْهَبْ نَفْسُكَ عَلَيْهِمْ حَسَرَٰتٍ... ۝٨﴾.  
+[31] Mengisyaratkan firman Allah SWT dalam Surah Fāṭir: 8: ﴾...فَلَا تَذْهَبْ نَفْسُكَ عَلَيْهِمْ حَسَرَٰتٍ... ۝٨﴿.  
 [32] Tajuk bab ini diambil daripada ungkapan al-Quran yang berulang dalam pelbagai surah (seperti al-Baqarah: 25, 82, 277 dan al-‘Aṣr: 3) sebagai paksi yang menggabungkan keimanan dengan amal pembinaan tamadun.  
 [33] Merujuk sumbangan kepahlawanan dinasti Zankī, Sultan Ṣalāḥ al-Dīn al-Ayyūbī, serta para pemimpin Mamlūk di Mesir dan Syam dalam membendung kemaraan tentera Salib dan Mongol.  
 [34] Sultan Murad IV (memerintah 1623–1640M) memimpin sendiri ekspedisi ketenteraan Uthmaniah untuk menawan semula kota Baghdad daripada penguasaan Empayar Safawiah pada tahun 1638M.  
@@ -1342,7 +1342,7 @@ Ia merupakan sebuah buku yang memandang kehidupan dan segala jalinan hubungannya
 [56] Namık Kemal (1840–1888M), sasterawan, penyair, dan pemikir pembaharuan era Uthmaniah.  
 [57] Karl Marx (1818–1883M), pengasas ideologi komunisme; manakala Theodor Herzl (1860–1904M) ialah pengasas gerakan Zionisme politik moden.  
 [58] Dalam cetakan asal Arab tercatat *al-bī'ah al-sāsiyyah*, yang merupakan kesilapan cetak bagi *al-bī'ah al-siyāsiyyah* (suasana politik).  
-[59] Potongan akhir firman Allah SWT merakamkan ucapan Hābīl kepada Qābīl dalam Surah al-Mā'idah, 5: 28: ﴿لَئِنۢ بَسَطتَ إِلَىَّ يَدَكَ لِتَقْتُلَنِى مَآ أَنَا۠ بِبَاسِطٍۢ يَدِىَ إِلَيْكَ لِأَقْتُلَكَ ۖ إِنِّىٓ أَخَافُ ٱللَّهَ رَبَّ ٱلْعَٰلَمِينَ ۝٢٨﴾ (*"Demi sesungguhnya, jika engkau menghulurkan tanganmu kepadaku untuk membunuhku, aku sekali-kali tidak akan menghulurkan tanganku kepadamu untuk membunuhmu; sesungguhnya aku takut kepada Allah, Tuhan semesta alam."*).  
+[59] Potongan akhir firman Allah SWT merakamkan ucapan Hābīl kepada Qābīl dalam Surah al-Mā'idah, 5: 28: ﴾لَئِنۢ بَسَطتَ إِلَىَّ يَدَكَ لِتَقْتُلَنِى مَآ أَنَا۠ بِبَاسِطٍۢ يَدِىَ إِلَيْكَ لِأَقْتُلَكَ ۖ إِنِّىٓ أَخَافُ ٱللَّهَ رَبَّ ٱلْعَٰلَمِينَ ۝٢٨﴿ (*"Demi sesungguhnya, jika engkau menghulurkan tanganmu kepadaku untuk membunuhku, aku sekali-kali tidak akan menghulurkan tanganku kepadamu untuk membunuhmu; sesungguhnya aku takut kepada Allah, Tuhan semesta alam."*).  
 [60] *Dār al-Nadwah* ialah dewan permusyawaratan pembesar Quraisy di Makkah sebelum kedatangan Islam, manakala *Sūq ‘Ukāẓ* ialah pasar tahunan berhampiran Taif yang menjadi medan pertemuan syair, pidato, dan perbahasan sastera Arab. Pengarang mengumpamakan medan perbincangan strategik dan pengkhususan dakwah dengan dua institusi bersejarah ini.  
 [61] Kata-kata hikmah masyhur Imam Mālik bin Anas (m. 179H): *Lā yaṣluḥu ākhiru hādhihi al-ummah illā bimā ṣalaḥa bihi awwaluhā* ("Tidak akan baik akhir umat ini melainkan dengan apa yang telah membaikkan umat awalnya").  
 [62] Merujuk hadis sahih riwayat al-Bukhārī (no. 2035) dan Muslim (no. 2175) bahawa syaitan mengalir dalam tubuh anak Adam mengikut aliran darah.  

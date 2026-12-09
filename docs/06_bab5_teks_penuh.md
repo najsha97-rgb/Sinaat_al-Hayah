@@ -197,7 +197,7 @@ Semua ini jelas di sisi kami; namun sebagai pendakwah Muslim kami menawarkan dir
 
 Pernah suatu ketika **‘Abd al-Ḥamīd**, salah seorang remaja yang bersamaku, dilimpahi nikmat kemanisan permulaan jalan dakwah; berkobar semangatnya selepas satu pengajian yang dalamnya aku menghuraikan firman Nabi Nūḥ AS:
 
-> ﴿قَالَ رَبِّ إِنِّى دَعَوْتُ قَوْمِى لَيْلًۭا وَنَهَارًۭا ۝٥﴾
+> ﴾قَالَ رَبِّ إِنِّى دَعَوْتُ قَوْمِى لَيْلًۭا وَنَهَارًۭا ۝٥﴿
 >
 > *"Nabi Nūḥ berdoa dengan berkata: Wahai Tuhanku, sesungguhnya aku telah menyeru kaumku malam dan siang."* [8]
 
@@ -271,7 +271,7 @@ Pada zaman silam dahulu aku sering bergurau mesra dengan saudara-saudaraku lalu 
 
 Bukan pada kebersihan, pengilat, dan serinya seperti pemeriksaan ketenteraan; sebaliknya aku memeriksa tahap hausnya, koyak-rabaknya, serta debu yang melekat padanya! Aku membalikkannya untuk melihat tapaknya: sesiapa yang tapak kasut bawahnya telah lusuh dan rosak, maka dialah yang berjaya, lalu aku berkata kepadanya: *"Saksimu ada bersamamu! Kasutmu bersaksi untukmu bahawa engkau bekerja keras, pergi dan pulang dalam urusan maslahah dakwah, serta mengamalkan kaedah:"*
 
-> ﴿وَجَآءَ مِنْ أَقْصَا ٱلْمَدِينَةِ رَجُلٌۭ يَسْعَىٰ قَالَ يَٰقَوْمِ ٱتَّبِعُوا۟ ٱلْمُرْسَلِينَ ۝٢٠﴾
+> ﴾وَجَآءَ مِنْ أَقْصَا ٱلْمَدِينَةِ رَجُلٌۭ يَسْعَىٰ قَالَ يَٰقَوْمِ ٱتَّبِعُوا۟ ٱلْمُرْسَلِينَ ۝٢٠﴿
 >
 > *"Dan datanglah seorang lelaki dari hujung kota dengan berlari-lari sambil berkata: Wahai kaumku, ikutilah para rasul."* [15]
 

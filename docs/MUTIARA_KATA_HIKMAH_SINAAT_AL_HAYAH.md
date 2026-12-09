@@ -160,7 +160,7 @@
 ---
 
 ### 💎 Mutiara 16: Firman Allah SWT Tentang Penegak Syariat & Kegagalan Perosak (Surah Yūnus: 81)
-> ﴿فَلَمَّآ أَلْقَوْا۟ قَالَ مُوسَىٰ مَا جِئْتُم بِهِ ٱلسِّحْرُ ۖ إِنَّ ٱللَّهَ سَيُبْطِلُهُۥٓ ۖ إِنَّ ٱللَّهَ لَا يُصْلِحُ عَمَلَ ٱلْمُفْسِدِينَ ۝٨١﴾
+> ﴾فَلَمَّآ أَلْقَوْا۟ قَالَ مُوسَىٰ مَا جِئْتُم بِهِ ٱلسِّحْرُ ۖ إِنَّ ٱللَّهَ سَيُبْطِلُهُۥٓ ۖ إِنَّ ٱللَّهَ لَا يُصْلِحُ عَمَلَ ٱلْمُفْسِدِينَ ۝٨١﴿
 
 **Terjemahan:**
 *"Setelah mereka campakkan (benda-benda itu), Nabi Musa berkata: Apa yang kamu datangkan itu ialah sihir; sesungguhnya Allah akan membatalkannya (kepalsuan itu). Sesungguhnya Allah tidak akan menjayakan perbuatan orang-orang yang melakukan kerosakan."*
@@ -170,7 +170,7 @@
 ---
 
 ### 💎 Mutiara 17: Jaminan Pembelaan Allah Terhadap Orang Beriman (Surah al-Ḥajj: 38)
-> ﴿۞ إِنَّ ٱللَّهَ يُدَٰفِعُ عَنِ ٱلَّذِينَ ءَامَنُوٓا۟ ۗ إِنَّ ٱللَّهَ لَا يُحِبُّ كُلَّ خَوَّانٍۢ كَفُورٍ ۝٣٨﴾
+> ﴾۞ إِنَّ ٱللَّهَ يُدَٰفِعُ عَنِ ٱلَّذِينَ ءَامَنُوٓا۟ ۗ إِنَّ ٱللَّهَ لَا يُحِبُّ كُلَّ خَوَّانٍۢ كَفُورٍ ۝٣٨﴿
 
 **Terjemahan:**
 *"Sesungguhnya Allah membela orang-orang yang beriman; sesungguhnya Allah tidak menyukai tiap-tiap seorang yang khianat lagi tidak bersyukur."*
@@ -180,7 +180,7 @@
 ---
 
 ### 💎 Mutiara 18: Keyakinan Nabi Ya‘qūb AS di Sebalik Ketabahan (Surah Yūsuf: 86)
-> ﴿قَالَ إِنَّمَآ أَشْكُوا۟ بَثِّى وَحُزْنِىٓ إِلَى ٱللَّهِ وَأَعْلَمُ مِنَ ٱللَّهِ مَا لَا تَعْلَمُونَ ۝٨٦﴾
+> ﴾قَالَ إِنَّمَآ أَشْكُوا۟ بَثِّى وَحُزْنِىٓ إِلَى ٱللَّهِ وَأَعْلَمُ مِنَ ٱللَّهِ مَا لَا تَعْلَمُونَ ۝٨٦﴿
 
 **Terjemahan:**
 *"Nabi Ya‘qūb menjawab: Sesungguhnya aku hanyalah mengadukan kesusahan dan dukacitaku kepada Allah, dan aku mengetahui daripada Allah apa yang kamu tidak ketahui."*
@@ -292,7 +292,7 @@
 ---
 
 ### 💎 Mutiara 29: Memperbetul Hijrah kepada Jihad Produktiviti Ekonomi (Surah al-Nisā': 100, Bab 2)
-> ﴿۞ وَمَن يُهَاجِرْ فِى سَبِيلِ ٱللَّهِ يَجِدْ فِى ٱلْأَرْضِ مُرَٰغَمًۭا كَثِيرًۭا وَسَعَةًۭ... ۝١٠٠﴾
+> ﴾۞ وَمَن يُهَاجِرْ فِى سَبِيلِ ٱللَّهِ يَجِدْ فِى ٱلْأَرْضِ مُرَٰغَمًۭا كَثِيرًۭا وَسَعَةًۭ... ۝١٠٠﴿
 
 **Terjemahan:**
 *"Dan sesiapa yang berhijrah di jalan Allah, nescaya dia akan mendapati di muka bumi ini tempat berpindah yang banyak lagi kelapangan rezeki..."*
@@ -374,7 +374,7 @@
 ---
 
 ### 💎 Mutiara 37: Pesan Nabi Ya‘qūb AS Masuk dari Pintu Berlainan (Surah Yūsuf: 67, Bab 3)
-> ﴿وَقَالَ يَٰبَنِىَّ لَا تَدْخُلُوا۟ مِنۢ بَابٍۢ وَٰحِدٍۢ وَٱدْخُلُوا۟ مِنْ أَبْوَٰبٍۢ مُّتَفَرِّقَةٍۢ... ۝٦٧﴾
+> ﴾وَقَالَ يَٰبَنِىَّ لَا تَدْخُلُوا۟ مِنۢ بَابٍۢ وَٰحِدٍۢ وَٱدْخُلُوا۟ مِنْ أَبْوَٰبٍۢ مُّتَفَرِّقَةٍۢ... ۝٦٧﴿
 
 **Terjemahan:**
 *"Dan dia (Nabi Ya‘qūb) berkata: Wahai anak-anakku, janganlah kamu masuk melalui satu pintu sahaja, sebaliknya masuklah melalui pintu-pintu yang berlainan..."*
@@ -394,7 +394,7 @@
 ---
 
 ### 💎 Mutiara 39: Memperbetul Bahaya Kebimbangan Melampau (Surah Fāṭir: 8, Bab 3)
-> ﴿...فَلَا تَذْهَبْ نَفْسُكَ عَلَيْهِمْ حَسَرَٰتٍ... ۝٨﴾
+> ﴾...فَلَا تَذْهَبْ نَفْسُكَ عَلَيْهِمْ حَسَرَٰتٍ... ۝٨﴿
 
 **Terjemahan:**
 *"...Maka janganlah engkau membinasakan dirimu kerana menanggung dukacita terhadap mereka..."*
@@ -486,7 +486,7 @@
 ---
 
 ### 💎 Mutiara 48: Ucapan Agung Hābīl Sebagai Akar Retorik Berprinsip (Surah al-Mā'idah: 28, Bab 4)
-> ﴿لَئِنۢ بَسَطتَ إِلَىَّ يَدَكَ لِتَقْتُلَنِى مَآ أَنَا۠ بِبَاسِطٍۢ يَدِىَ إِلَيْكَ لِأَقْتُلَكَ ۖ إِنِّىٓ أَخَافُ ٱللَّهَ رَبَّ ٱلْعَٰلَمِينَ ۝٢٨﴾
+> ﴾لَئِنۢ بَسَطتَ إِلَىَّ يَدَكَ لِتَقْتُلَنِى مَآ أَنَا۠ بِبَاسِطٍۢ يَدِىَ إِلَيْكَ لِأَقْتُلَكَ ۖ إِنِّىٓ أَخَافُ ٱللَّهَ رَبَّ ٱلْعَٰلَمِينَ ۝٢٨﴿
 
 **Terjemahan:**
 *"Demi sesungguhnya, jika engkau menghulurkan tanganmu kepadaku untuk membunuhku, aku sekali-kali tidak akan menghulurkan tanganku kepadamu untuk membunuhmu; sesungguhnya aku takut kepada Allah, Tuhan semesta alam."*
@@ -548,7 +548,7 @@
 ---
 
 ### 💎 Mutiara 54: Seruan Nabi Nūḥ AS Sepanjang Siang dan Malam (Surah Nūḥ: 5, Bab 5)
-> ﴿قَالَ رَبِّ إِنِّى دَعَوْتُ قَوْمِى لَيْلًۭا وَنَهَارًۭا ۝٥﴾
+> ﴾قَالَ رَبِّ إِنِّى دَعَوْتُ قَوْمِى لَيْلًۭا وَنَهَارًۭا ۝٥﴿
 
 **Terjemahan:**
 *"Nabi Nūḥ berdoa dengan berkata: Wahai Tuhanku, sesungguhnya aku telah menyeru kaumku malam dan siang."*
@@ -558,7 +558,7 @@
 ---
 
 ### 💎 Mutiara 55: Teladan Lelaki Berlari dari Hujung Kota (Surah Yāsīn: 20, Bab 5)
-> ﴿وَجَآءَ مِنْ أَقْصَا ٱلْمَدِينَةِ رَجُلٌۭ يَسْعَىٰ قَالَ يَٰقَوْمِ ٱتَّبِعُوا۟ ٱلْمُرْسَلِينَ ۝٢٠﴾
+> ﴾وَجَآءَ مِنْ أَقْصَا ٱلْمَدِينَةِ رَجُلٌۭ يَسْعَىٰ قَالَ يَٰقَوْمِ ٱتَّبِعُوا۟ ٱلْمُرْسَلِينَ ۝٢٠﴿
 
 **Terjemahan:**
 *"Dan datanglah seorang lelaki dari hujung kota dengan berlari-lari sambil berkata: Wahai kaumku, ikutilah para rasul."*

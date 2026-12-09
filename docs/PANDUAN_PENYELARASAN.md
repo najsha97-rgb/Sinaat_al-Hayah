@@ -626,7 +626,7 @@ Telah ditetapkan bahawa terjemahan rasmi bagi judul-judul karya Syeikh Muhammad 
 ### 58. Penyeragaman Ayat al-Quran Mashaf Uthmani Bernombor, Hadis Nabi SAW & Kata-Kata Tokoh Dalam Kotak Kuning Bersekali Terjemahan *Italic* (Bahasa Arab & Bahasa Melayu)
 * **Latar Belakang:** Bagi memuliakan nas syarak dan membezakannya secara visual daripada teks naratif biasa di dalam naskhah asal bahasa Arab (`01_Teks_Arab`), manuskrip Melayu (`03_Teks_Diselaras`), DOCX/PDF, dan aplikasi web PWA:
 * **Ketetapan Penyelarasan:**
-  1. **Ayat al-Quran Wajib Mashaf Uthmani Bernombor (`﴿... ۝N﴾`):** Setiap ayat atau potongan ayat al-Quran—sama ada di dalam fail terjemahan Melayu mahupun fail sumber bahasa Arab (`01_Teks_Arab/*.md`)—mesti ditulis dalam teks **Rasm Uthmani / Mashaf Uthmani** lengkap berserta kurungan ayat `﴿...﴾` dan simbol nombor ayat Uthmani `۝١`, `۝٢`, dan seterusnya.
+  1. **Ayat al-Quran Wajib Mashaf Uthmani Bernombor (`﴾... ۝N﴿`):** Setiap ayat atau potongan ayat al-Quran—sama ada di dalam fail terjemahan Melayu mahupun fail sumber bahasa Arab (`01_Teks_Arab/*.md`)—mesti ditulis dalam teks **Rasm Uthmani / Mashaf Uthmani** lengkap berserta kurungan ayat `﴾...﴿` dan simbol nombor ayat Uthmani `۝١`, `۝٢`, dan seterusnya.
   2. **Hadis Nabi SAW & Kata-Kata Tokoh Bertashkil Penuh (`«...»`):** Setiap matan Hadis Nabawi SAW dan ungkapan tokoh besar (seperti Sayidina ‘Umar al-Khaṭṭāb RA, Mālik bin Nabī, ulama salaf, bait syair seni bina, dan kata hikmah tokoh lapangan) mesti lengkap bertashkil pada teks Arab dan diapit kemas tanda petikan Arab `«...»`.
   3. **Kotak Kuning (`.nas-yellow-box` / `.ar-yellow-chip`) & Terjemahan *Italic*:**
      - Setiap blok ayat al-Quran, Hadis Nabi SAW, dan kata-kata tokoh/syair hendaklah diletakkan di dalam **Kotak Kuning** bersempadan emas-kuning (dalam `SINAAT_PWA` merentasi kedua-dua lajur Melayu dan Arab, serta berlatar `#FFFBEB` / sempadan `#D97706` dalam `.docx`/PDF).
@@ -643,7 +643,7 @@ Telah ditetapkan bahawa terjemahan rasmi bagi judul-judul karya Syeikh Muhammad 
      - Sebutan fi‘il aktif (*ma‘rūf*) vs pasif (*majhūl*) diselaraskan berpandukan terjemahan bahasa Melayu rasmi (*03_Teks_Diselaras*).
      - Huruf mad panjang (*alif, waw, ya*) dikekalkan bersih tanpa meletakkan tanda sukun berlebihan selaras piawaian pedagogi Arab moden.
   3. **Invarian Pemeliharaan Nas & Rangka Asal (*Strict Skeleton Preservation*):**
-     - Kesemua ayat al-Quran Mashaf Uthmani bernombor `﴿... ۝N﴾` dipelihara 100% tanpa sebarang pengubahsuaian.
+     - Kesemua ayat al-Quran Mashaf Uthmani bernombor `﴾... ۝N﴿` dipelihara 100% tanpa sebarang pengubahsuaian.
      - Rangka konsonan huruf Arab (*consonant skeleton*) sebelum dan selepas pembarisan adalah sepadan sepenuhnya—sifar huruf/perkataan tercicir atau tersalah ganti.
      - Tanda petikan hadis/tokoh `«...»`, tajuk `### [صَفْحَةُ الكِتَاب: ...]`, dan pemisah `---` kekal utuh.
   4. **Pembersihan Awalan Bergumpal Berbaris (*Tashkil-Aware Glue Prefix Removal*):**

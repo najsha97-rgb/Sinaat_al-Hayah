@@ -10,11 +10,11 @@
   --bg-arabic: #F4F8F5;
   --ink-primary: #062319;
   --ink-secondary: #2C4A3E;
-  --ink-muted: #5A786C;
-  --accent-primary: #0D7A5F;
-  --accent-primary-hover: #095B46;
-  --accent-gold: #B45309;
-  --gold-quote: #92400E;
+  --ink-muted: #3F5C50;
+  --accent-primary: #0A624B;
+  --accent-primary-hover: #074736;
+  --accent-gold: #854006;
+  --gold-quote: #78350F;
   --gold-quote-border: #D97706;
   --accent-soft: rgba(16, 185, 129, 0.12);
   --border-subtle: rgba(5, 150, 105, 0.22);
@@ -96,11 +96,11 @@
   --bg-arabic: #F4F8F5;
   --ink-primary: #062319;
   --ink-secondary: #2C4A3E;
-  --ink-muted: #5A786C;
-  --accent-primary: #0D7A5F;
-  --accent-primary-hover: #095B46;
-  --accent-gold: #B45309;
-  --gold-quote: #92400E;
+  --ink-muted: #3F5C50;
+  --accent-primary: #0A624B;
+  --accent-primary-hover: #074736;
+  --accent-gold: #854006;
+  --gold-quote: #78350F;
   --gold-quote-border: #D97706;
   --accent-soft: rgba(16, 185, 129, 0.12);
   --border-subtle: rgba(5, 150, 105, 0.22);
@@ -752,10 +752,25 @@ body {
   font-weight: 700 !important;
 }
 
+:root:has(> head > meta[name="color-scheme"][content="light"]) .mode-btn:not(.active),
+:root:has(> head > meta[name="color-scheme"][content="light"]) .scope-btn:not(.active),
+:root:has(> head > meta[name="color-scheme"][content="light"]) .chip-btn:not([aria-pressed="true"]),
+[data-theme="light"] .mode-btn:not(.active),
+[data-theme="light"] .scope-btn:not(.active),
+[data-theme="light"] .chip-btn:not([aria-pressed="true"]) {
+  background: #FFFFFF !important;
+  color: #1E293B !important;
+  border-color: rgba(2, 132, 199, 0.35) !important;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) .chip-btn[aria-pressed="true"],
+:root:has(> head > meta[name="color-scheme"][content="light"]) .mode-btn.active,
+:root:has(> head > meta[name="color-scheme"][content="light"]) .scope-btn.active,
 [data-theme="light"] .chip-btn[aria-pressed="true"],
 [data-theme="light"] .mode-btn.active,
 [data-theme="light"] .scope-btn.active {
-  background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%) !important;
+  background-color: #0369A1 !important;
+  background-image: linear-gradient(135deg, #0284C7 0%, #0369A1 100%) !important;
   color: #FFFFFF !important;
   border-color: #0284C7 !important;
   box-shadow: 0 4px 14px rgba(2, 132, 199, 0.28) !important;
@@ -1845,7 +1860,7 @@ textarea,
 .peradaban-pillar-tag {
   font-size: 0.72rem;
   font-weight: 700;
-  color: light-dark(#b45309, #fde047);
+  color: light-dark(#854006, #fde047);
   display: inline-block;
   margin-top: 2px;
 }

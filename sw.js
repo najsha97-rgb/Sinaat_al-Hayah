@@ -3,7 +3,7 @@
  * Perlindungan Penuh Navigasi Bersih (Clean URLs) & Keserasian Pelayan Tempatan / Cloudflare Pages
  */
 
-const CACHE_NAME = 'sinaat-pwa-v35-baqarah';
+const CACHE_NAME = 'sinaat-pwa-v36-lightcontrast';
 const ASSETS_TO_CACHE = [
   './',
   './infografik.html',

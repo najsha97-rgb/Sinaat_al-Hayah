@@ -33,11 +33,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="./icons/favicon.png">
   <link rel="manifest" href="./manifest.json">
-  <link rel="stylesheet" href="./css/style.css?v=37_richcontrast">
+  <link rel="stylesheet" href="./css/style.css?v=38_quiz5jenis">
   <script defer src="./data/sinaat_data.js"></script>
   <script defer src="./data/sinaat_quotes.js"></script>
   <script defer src="./data/sinaat_glossary.js"></script>
-  <script defer src="./js/app.js?v=34_nav_home"></script>
+  <script defer src="./data/sinaat_quiz.js?v=38_quiz5jenis"></script>
+  <script defer src="./js/app.js?v=38_quiz5jenis"></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Langkau ke kandungan utama</a>
@@ -90,6 +91,7 @@
         <button type="button" role="tab" id="tab-summary" aria-controls="panel-summary" aria-selected="false">Ringkasan Eksklusif</button>
         <button type="button" role="tab" id="tab-quotes" aria-controls="panel-quotes" aria-selected="false">Mutiara Hikmah <span class="tab-badge">60</span></button>
         <button type="button" role="tab" id="tab-glossary" aria-controls="panel-glossary" aria-selected="false">Glosari Istilah <span class="tab-badge">45</span></button>
+        <button type="button" role="tab" id="tab-quiz" aria-controls="panel-quiz" aria-selected="false">Kuiz Pengukuhan <span class="tab-badge">84</span></button>
       </div>
     </nav>
   </header>
@@ -159,6 +161,8 @@
           </div>
 
           <div id="reader-content" class="reader-stream"></div>
+
+          <div id="reader-end-quiz"></div>
 
           <nav class="chapter-pager" aria-label="Navigasi antara subtajuk dan bab">
             <button type="button" id="btn-prev-item" class="pager-card pager-prev">
@@ -254,6 +258,29 @@
           </div>
           <p id="glossary-count-info" class="results-meta"></p>
           <div id="glossary-grid" class="glossary-list"></div>
+          <div class="panel-bottom-home">
+            <button type="button" class="pager-card pager-home js-home-btn" title="Kembali ke Paparan Utama (Home)">🏠 Home</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 5: KUIZ PENGUKUHAN 5 JENIS -->
+      <div id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden="until-found">
+        <div class="panel-inner">
+          <div class="section-header-card">
+            <div>
+              <span class="chapter-kicker">PENILAIAN &amp; PENGUKUHAN BAB · 5 JENIS SOALAN</span>
+              <h2 class="section-title">Kuiz Interaktif Ṣinā‘at al-Ḥayāh</h2>
+            </div>
+            <div class="fq-head-actions">
+              <span id="quizScorePill" class="fq-score-pill">Keseluruhan: 0 / 84 (0%)</span>
+              <button type="button" class="fq-btn is-locked" id="btnQuizSchemaToggle" aria-disabled="true">🔒 Skema Jawapan</button>
+            </div>
+          </div>
+          <div id="quizDashboard" class="fq-dash"></div>
+          <div id="quizActiveMeta" class="fq-active-meta"></div>
+          <div id="quizSchemaBox" hidden></div>
+          <div id="quizContainer" class="fq-list"></div>
           <div class="panel-bottom-home">
             <button type="button" class="pager-card pager-home js-home-btn" title="Kembali ke Paparan Utama (Home)">🏠 Home</button>
           </div>
@@ -484,6 +511,15 @@
       </div>
     </div>
   </div>
+
+  <!-- QUIZ LOCK DIALOG -->
+  <dialog id="quizLockModal" class="app-dialog" closedby="any" aria-labelledby="quizLockTitle">
+    <div class="dialog-header">
+      <h2 id="quizLockTitle">🔒 Skema Jawapan Dikunci</h2>
+      <button type="button" class="dialog-close-btn" id="closeQuizLockModal" aria-label="Tutup">&times;</button>
+    </div>
+    <div id="quizLockModalBody" class="dialog-body"></div>
+  </dialog>
 
   <div id="toast-live" class="toast-banner" role="status" aria-live="polite" hidden></div>
   <script defer src="./js/baqarah-player.js?v=1"></script>

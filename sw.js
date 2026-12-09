@@ -3,21 +3,22 @@
  * Perlindungan Penuh Navigasi Bersih (Clean URLs) & Keserasian Pelayan Tempatan / Cloudflare Pages
  */
 
-const CACHE_NAME = 'sinaat-pwa-v37-richcontrast';
+const CACHE_NAME = 'sinaat-pwa-v38-quiz5jenis';
 const ASSETS_TO_CACHE = [
   './',
   './infografik.html',
   './manifest.json',
   './images/hero-bg.jpg',
   './images/hero-bg-dark.jpg',
-  './css/style.css',
-  './js/app.js',
+  './css/style.css?v=38_quiz5jenis',
+  './js/app.js?v=38_quiz5jenis',
   './data/sinaat_data.js',
   './data/sinaat_data.json',
   './data/sinaat_quotes.js',
   './data/sinaat_quotes.json',
   './data/sinaat_glossary.js',
   './data/sinaat_glossary.json',
+  './data/sinaat_quiz.js?v=38_quiz5jenis',
   './images/cover_sinaat.png',
   './icons/icon-192.png',
   './icons/icon-512.png',

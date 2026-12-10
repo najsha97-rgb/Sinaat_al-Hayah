@@ -33,12 +33,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="./icons/favicon.png">
   <link rel="manifest" href="./manifest.json">
-  <link rel="stylesheet" href="./css/style.css?v=38_quiz5jenis">
+  <link rel="stylesheet" href="./css/style.css?v=39_translit">
   <script defer src="./data/sinaat_data.js"></script>
   <script defer src="./data/sinaat_quotes.js"></script>
   <script defer src="./data/sinaat_glossary.js"></script>
   <script defer src="./data/sinaat_quiz.js?v=38_quiz5jenis"></script>
-  <script defer src="./js/app.js?v=38_quiz5jenis"></script>
+  <script defer src="./js/app.js?v=39_translit"></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Langkau ke kandungan utama</a>
@@ -70,6 +70,11 @@
         <button type="button" id="btn-open-peradaban" class="action-pill" title="Wawasan Ummah Fadhilah &amp; PBI" onclick="openPeradabanModal()">
           <span style="font-size:1.05rem; line-height:1;">🌍</span>
           <span class="btn-label">Ummah Fadhilah &amp; PBI</span>
+        </button>
+
+        <button type="button" id="openTranslitBtn" class="action-pill btn-translit-pill" title="Panduan Kaedah Transliterasi Arab–Rumi Aplikasi" aria-label="Buka Kaedah Transliterasi Arab–Rumi">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+          <span class="btn-label">Transliterasi</span>
         </button>
 
         <button type="button" id="btn-open-bookmarks" class="action-pill" aria-haspopup="dialog" aria-controls="bookmarks-dialog">
@@ -519,6 +524,19 @@
       <button type="button" class="dialog-close-btn" id="closeQuizLockModal" aria-label="Tutup">&times;</button>
     </div>
     <div id="quizLockModalBody" class="dialog-body"></div>
+  </dialog>
+
+  <!-- TRANSLITERASI DIALOG -->
+  <dialog id="translitModal" class="app-dialog translit-dialog" closedby="any" aria-labelledby="translitModalTitle">
+    <div class="dialog-header">
+      <h2 id="translitModalTitle">Kaedah Transliterasi Arab–Rumi Aplikasi</h2>
+      <button type="button" class="dialog-close-btn" id="closeTranslitModal" aria-label="Tutup Kaedah Transliterasi">&times;</button>
+    </div>
+    <div id="translitModalBody" class="dialog-body translit-modal-body"></div>
+    <div class="translit-dialog-foot">
+      <span class="translit-foot-note">Piawaian Akademik · JAKIM / DBP — <em>Ṣinā‘at al-Ḥayāh</em></span>
+      <button type="button" id="footerCloseTranslitModal" class="fq-btn primary">✕ Tutup</button>
+    </div>
   </dialog>
 
   <div id="toast-live" class="toast-banner" role="status" aria-live="polite" hidden></div>

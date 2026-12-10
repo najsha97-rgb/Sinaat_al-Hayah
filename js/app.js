@@ -2615,6 +2615,95 @@
       document.getElementById('quizLockModal')?.close();
     });
 
+    const TRANSLIT_CONSONANTS = [
+      ['ا / أ / إ', '— (awal) / ’', 'Aḥmad, Islām, al-Qur’ān, iḥyā’'],
+      ['ب', 'b', 'bāb, binā’, al-baqā’'],
+      ['ت', 't', 'tamaddun, tarbiyah, tajdīd'],
+      ['ث', 'th', 'thawābit, al-tsawrah, ḥadīth'],
+      ['ج', 'j', 'jisr al-‘ubūr, jamā‘ah, jihād'],
+      ['ح', 'ḥ', 'ḥayāh, al-ḥikmah, Muḥammad'],
+      ['خ', 'kh', 'khātimah, khilāfah, akhlāq'],
+      ['د', 'd', 'da‘wah, al-dīn, tamaddun'],
+      ['ذ', 'dh', 'dhikr, badhl, al-nadhīr'],
+      ['ر', 'r', 'al-Rashid, rūḥiyyah, risālah'],
+      ['ز', 'z', 'zaman, zakāh, al-tawāzun'],
+      ['س', 's', 'siyāsah, salām, sakīnah'],
+      ['ش', 'sy', 'syarī‘ah, syūrā, syu‘ūr'],
+      ['ص', 'ṣ', 'ṣinā‘ah, maṣlaḥah, ṣabr'],
+      ['ض', 'ḍ', 'ḥaḍārah, faḍīlah, farḍ'],
+      ['ط', 'ṭ', 'takhṭīṭ, al-ṭā‘ah, al-ṭamūḥ'],
+      ['ظ', 'ẓ', 'niẓām, ẓāhir, muḥāfaẓah'],
+      ['ع', '‘', 'ṣinā‘at al-ḥayāh, ‘aql, da‘wah'],
+      ['غ', 'gh', 'ghāyah, ghuluw, al-maghrib'],
+      ['ف', 'f', 'fiqh, faḍīlah, fann'],
+      ['ق', 'q', 'qiyādah, iqtisād, al-qiyam'],
+      ['ك', 'k', 'kitāb, kamāl, ḥikmah'],
+      ['ل', 'l', 'li-llāh, al-‘ulūm, al-māl'],
+      ['م', 'm', 'māl, mu‘allim, tamaddun'],
+      ['ن', 'n', 'al-nūr, niẓām, nafs'],
+      ['هـ', 'h', 'himmah, hidāyah, burhān'],
+      ['و', 'w', 'waḥy, watan, wafā’'],
+      ['ي', 'y', 'rūḥiyyah, ḥarakiyyah, al-yaqīn'],
+      ['ة', 'h / t', 'ḥayāh (waqaf) · ṣinā‘at al-ḥayāh (iḍāfah)'],
+      ['ء', '’', 'iḥyā’, ‘ulamā’, binā’'],
+    ];
+
+    function renderTranslitModal() {
+      const body = document.getElementById('translitModalBody');
+      if (!body) return;
+      const half = Math.ceil(TRANSLIT_CONSONANTS.length / 2);
+      const renderRows = (rows) => rows.map(([ar, rumi, ex]) => `
+        <tr>
+          <td class="translit-ar-glyph" dir="rtl" lang="ar">${escHtml(ar)}</td>
+          <td><span class="translit-rumi-code">${escHtml(rumi)}</span></td>
+          <td><em>${escHtml(ex)}</em></td>
+        </tr>
+      `).join('');
+      body.innerHTML = `
+        <div class="translit-intro">
+          <h2>Piawaian Transliterasi Arab–Rumi <em>Ṣinā‘at al-Ḥayāh</em></h2>
+          <p>Aplikasi ini menggunakan sistem transliterasi ilmiah <strong>Akademik Nusantara / JAKIM–DBP</strong> (berasaskan jadual Library of Congress dengan penyesuaian konsonan Melayu seperti <strong>sy</strong> bagi <em>ش</em>), supaya bacaan istilah tamadun, pembaharuan teori haraki dan nama tokoh kekal tepat serta seragam.</p>
+        </div>
+        <div>
+          <h3 class="translit-section-title">1. Jadual Padanan Konsonan Arab – Rumi (30 Huruf &amp; Tanda)</h3>
+          <div class="translit-two-col">
+            <div class="translit-table-wrap"><table class="translit-table"><thead><tr><th>Huruf</th><th>Rumi</th><th>Contoh dalam Aplikasi</th></tr></thead><tbody>${renderRows(TRANSLIT_CONSONANTS.slice(0, half))}</tbody></table></div>
+            <div class="translit-table-wrap"><table class="translit-table"><thead><tr><th>Huruf</th><th>Rumi</th><th>Contoh dalam Aplikasi</th></tr></thead><tbody>${renderRows(TRANSLIT_CONSONANTS.slice(half))}</tbody></table></div>
+          </div>
+        </div>
+        <div>
+          <h3 class="translit-section-title">2. Vokal Pendek, Vokal Panjang (Mad), Diftong &amp; Syaddah</h3>
+          <div class="translit-table-wrap">
+            <table class="translit-table">
+              <thead><tr><th>Kategori</th><th>Tanda / Gabungan</th><th>Padanan Rumi</th><th>Contoh Penggunaan</th></tr></thead>
+              <tbody>
+                <tr><td>Vokal Pendek</td><td><span class="translit-ar-glyph" dir="rtl" lang="ar">فَتْحَة · كَسْرَة · ضَمَّة</span></td><td><span class="translit-rumi-code">a · i · u</span></td><td><em>fiqh, ‘ilm, khuluq</em></td></tr>
+                <tr><td>Vokal Panjang (Mad)</td><td><span class="translit-ar-glyph" dir="rtl" lang="ar">ا / ى · ي · و</span></td><td><span class="translit-rumi-code">ā · ī · ū</span></td><td><em>ṣinā‘ah, ḥayāh, syūrā</em></td></tr>
+                <tr><td>Diftong</td><td><span class="translit-ar-glyph" dir="rtl" lang="ar">ـَوْ · ـَيْ</span></td><td><span class="translit-rumi-code">aw · ay</span></td><td><em>dawlah, awlawiyyāt, al-‘ayn</em></td></tr>
+                <tr><td>Syaddah / Tasydīd</td><td>Huruf berganda</td><td><span class="translit-rumi-code">bb, dd, -iyy / -iyyah</span></td><td><em>Muḥammad, tamaddun, rūḥiyyah</em></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <h3 class="translit-section-title">3. Kaedah Penulisan &amp; Penyelarasan Bahasa Melayu</h3>
+          <ul class="translit-rules-list">
+            <li><strong>Kata Sandang (<em>Alif-Lām</em> / الـ):</strong> Ditulis secara seragam dengan <strong>al-</strong> tanpa asimilasi syamsiah demi memelihara akar kata Arab (cth: <em>al-Rashid</em>, <em>al-Ḥayāh</em>, <em>al-Nūr</em>).</li>
+            <li><strong>Pembezaan <em>‘Ayn</em> (‘) dan <em>Hamzah</em> (’):</strong> Konsonan <strong>ع</strong> diwakili koma terbalik membuka (<strong>‘</strong>, cth: <em>ṣinā‘ah</em>, <em>da‘wah</em>), manakala hamzah tengah/akhir <strong>ء</strong> diwakili apostrof menutup (<strong>’</strong>, cth: <em>binā’</em>, <em>‘ulamā’</em>).</li>
+            <li><strong>Kata Pinjaman DBP vs Istilah Teknikal:</strong> Kata pinjaman Arab baku dalam ejaan DBP dikekalkan selesa dibaca dalam prosa Melayu (<em>al-Quran, hadis, solat, jihad, dakwah, takwa, tarbiah</em>), manakala judul karya, nama tokoh dan istilah khusus Arab menggunakan transliterasi penuh.</li>
+          </ul>
+        </div>
+      `;
+    }
+
+    function openTranslitModal() {
+      renderTranslitModal();
+      document.getElementById('translitModal')?.showModal();
+    }
+    document.getElementById('openTranslitBtn')?.addEventListener('click', openTranslitModal);
+    document.getElementById('closeTranslitModal')?.addEventListener('click', () => document.getElementById('translitModal')?.close());
+    document.getElementById('footerCloseTranslitModal')?.addEventListener('click', () => document.getElementById('translitModal')?.close());
+
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }

@@ -3,7 +3,7 @@
  * Perlindungan Penuh Navigasi Bersih (Clean URLs) & Keserasian Pelayan Tempatan / Cloudflare Pages
  */
 
-const CACHE_NAME = 'sinaat-pwa-v39-translit';
+const CACHE_NAME = 'sinaat-pwa-v39-translit-tablet';
 const ASSETS_TO_CACHE = [
   './',
   './infografik.html',

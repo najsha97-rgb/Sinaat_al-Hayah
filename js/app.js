@@ -225,7 +225,7 @@
         if (myId !== state.ttsSessionId) return;
         if (e && (e.error === 'canceled' || e.error === 'interrupted')) return;
         stopArabicSpeech();
-        showToast('Suara Arab gagal dimainkan. Pasang pek Arabic di Tetapan Teks-ke-Pertuturan telefon.');
+        showToast('Suara Arab gagal dimainkan. Guna Chrome, Firefox atau Edge (elak Samsung/Mi Browser) & pasang pek Arabic di Tetapan TTS telefon.');
       };
       window.speechSynthesis.speak(u);
     };
@@ -243,7 +243,7 @@
     const voices = getArabicVoices();
     const chosen = pickArabicVoice();
     if (!voices.length) {
-      bar.innerHTML = '<span>ℹ️ Tip Bacaan Arab: Buka di <strong>Microsoft Edge</strong> atau pasang pek bahasa <em>Arabic (Saudi Arabia)</em> untuk suara <strong>Microsoft Hamed / Zariyah</strong>.</span>';
+      bar.innerHTML = '<span>ℹ️ Tip Bacaan Arab: Guna <strong>Chrome</strong>, <strong>Firefox</strong> atau <strong>Edge</strong> (elak <em>Samsung / Mi Browser</em>) &amp; pasang pek <em>Arabic</em> di Tetapan TTS telefon.</span>';
       return;
     }
     const sel = document.createElement('select');

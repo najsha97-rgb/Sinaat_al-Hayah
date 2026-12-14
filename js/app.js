@@ -169,12 +169,12 @@
     const parts = clean.split(/(?<=[.!?؟،:;])\s+/);
     const out = [];
     for (const p of parts) {
-      if (p.length <= 210) {
+      if (p.length <= 155) {
         out.push(p);
       } else {
         let buf = '';
         for (const w of p.split(' ')) {
-          if ((buf + ' ' + w).length > 200) {
+          if ((buf + ' ' + w).length > 150) {
             if (buf) out.push(buf.trim());
             buf = w;
           } else {
@@ -193,12 +193,10 @@
       return;
     }
     const voice = pickArabicVoice();
-    if (!voice) {
-      showToast('Suara Arab (ar-SA) belum ditemui. Buka di Microsoft Edge atau aktifkan pek bahasa Arab.');
-      return;
-    }
+    const synth = window.speechSynthesis;
+    const wasBusy = synth && (synth.speaking || synth.pending);
     stopArabicSpeech();
-    const isOnlineNeural = /online|natural/i.test(voice.name || '');
+    const isOnlineNeural = !!(voice && /online|natural/i.test(voice.name || ''));
     const chunks = texts.flatMap((t) => splitSpeechChunks(t, isOnlineNeural));
     if (!chunks.length) {
       showToast('Tiada teks Arab untuk dibacakan di subtajuk ini.');
@@ -219,18 +217,19 @@
       }
       const chunkText = chunks[idx++];
       const u = new SpeechSynthesisUtterance(chunkText);
-      u.voice = voice;
-      u.lang = voice.lang || 'ar-SA';
+      if (voice) u.voice = voice;
+      u.lang = (voice && voice.lang) ? voice.lang : 'ar-SA';
       u.rate = isBasmalahText(chunkText) ? Math.min(state.ttsRate, 0.88) : state.ttsRate;
       u.onend = next;
       u.onerror = (e) => {
         if (myId !== state.ttsSessionId) return;
         if (e && (e.error === 'canceled' || e.error === 'interrupted')) return;
         stopArabicSpeech();
+        showToast('Suara Arab gagal dimainkan. Pasang pek Arabic di Tetapan Teks-ke-Pertuturan telefon.');
       };
       window.speechSynthesis.speak(u);
     };
-    next();
+    if (wasBusy) { setTimeout(next, 55); } else { next(); }
   }
 
   function renderVoiceBar() {

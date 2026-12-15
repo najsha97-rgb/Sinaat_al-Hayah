@@ -120,9 +120,51 @@
     });
   }
 
+  const R2_AUDIO_BASE = 'https://pub-b787df2470f24616a37ee7897414a45b.r2.dev/09-sinaat-al-hayah';
+  let r2AudioKeys = new Set();
+  const ttsAudio = new Audio();
+  ttsAudio.preload = 'auto';
+
+  function audioHashKey(raw) {
+    const s = String(raw || '').replace(/\s+/g, ' ').trim();
+    let h1 = 0x811c9dc5;
+    let h2 = 0x811c9dc5;
+    for (let i = 0; i < s.length; i++) {
+      const c = s.charCodeAt(i);
+      h1 = Math.imul(h1 ^ c, 0x01000193) >>> 0;
+      h2 = Math.imul(h2 ^ (c + i), 0x85ebca6b) >>> 0;
+    }
+    return h1.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0');
+  }
+
+  async function loadR2AudioManifest() {
+    try {
+      const resp = await fetch(`${R2_AUDIO_BASE}/manifest.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (!resp.ok) return;
+      const payload = await resp.json();
+      if (payload && Array.isArray(payload.keys)) {
+        r2AudioKeys = new Set(payload.keys);
+        renderVoiceBar();
+      }
+    } catch (_) {}
+  }
+
+  function stopR2Audio() {
+    ttsAudio.onended = null;
+    ttsAudio.onerror = null;
+    try {
+      ttsAudio.pause();
+      if (ttsAudio.getAttribute('src')) {
+        ttsAudio.removeAttribute('src');
+        ttsAudio.load();
+      }
+    } catch (_) {}
+  }
+
   function stopArabicSpeech() {
     state.ttsSessionId++;
     state.speakingScope = null;
+    stopR2Audio();
     if ('speechSynthesis' in window) {
       try { window.speechSynthesis.cancel(); } catch {}
     }
@@ -188,17 +230,27 @@
   }
 
   function speakArabicTexts(texts, scope) {
-    if (!('speechSynthesis' in window)) {
+    const voice = pickArabicVoice();
+    const isOnlineNeural = !!(voice && /online|natural/i.test(voice.name || ''));
+    const queue = [];
+    let hasR2 = false;
+    for (const t of (texts || [])) {
+      const k = audioHashKey(t);
+      if (k && r2AudioKeys.has(k)) {
+        hasR2 = true;
+        queue.push({ audioUrl: `${R2_AUDIO_BASE}/${k}.mp3`, fallbackText: t });
+      } else {
+        splitSpeechChunks(t, isOnlineNeural).forEach((c) => queue.push({ text: c }));
+      }
+    }
+    if (!hasR2 && !('speechSynthesis' in window)) {
       showToast('Pelayar ini tidak menyokong bacaan suara Arab.');
       return;
     }
-    const voice = pickArabicVoice();
-    const synth = window.speechSynthesis;
+    const synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
     const wasBusy = synth && (synth.speaking || synth.pending);
     stopArabicSpeech();
-    const isOnlineNeural = !!(voice && /online|natural/i.test(voice.name || ''));
-    const chunks = texts.flatMap((t) => splitSpeechChunks(t, isOnlineNeural));
-    if (!chunks.length) {
+    if (!queue.length) {
       showToast('Tiada teks Arab untuk dibacakan di subtajuk ini.');
       return;
     }
@@ -208,14 +260,36 @@
 
     let idx = 0;
     const next = () => {
-      if (myId !== state.ttsSessionId || idx >= chunks.length) {
+      if (myId !== state.ttsSessionId || idx >= queue.length) {
         if (myId === state.ttsSessionId) {
           state.speakingScope = null;
           syncSpeakButtons();
         }
         return;
       }
-      const chunkText = chunks[idx++];
+      const item = queue[idx++];
+      if (item.audioUrl) {
+        stopR2Audio();
+        ttsAudio.src = item.audioUrl;
+        ttsAudio.playbackRate = state.ttsRate || 0.95;
+        ttsAudio.onended = () => { if (myId === state.ttsSessionId) next(); };
+        ttsAudio.onerror = () => {
+          if (myId !== state.ttsSessionId) return;
+          const fb = item.fallbackText ? splitSpeechChunks(item.fallbackText, isOnlineNeural) : [];
+          if (fb.length && synth && getArabicVoices().length) {
+            queue.splice(idx, 0, ...fb.map((c) => ({ text: c })));
+            next();
+            return;
+          }
+          stopArabicSpeech();
+          showToast('Gagal memuat audio Arab dari R2 — semak sambungan internet.');
+        };
+        const p = ttsAudio.play();
+        if (p && typeof p.catch === 'function') p.catch(() => { if (ttsAudio.onerror) ttsAudio.onerror(); });
+        return;
+      }
+      if (!synth) { stopArabicSpeech(); return; }
+      const chunkText = item.text;
       const u = new SpeechSynthesisUtterance(chunkText);
       if (voice) u.voice = voice;
       u.lang = (voice && voice.lang) ? voice.lang : 'ar-SA';
@@ -229,32 +303,40 @@
       };
       window.speechSynthesis.speak(u);
     };
-    if (wasBusy) { setTimeout(next, 55); } else { next(); }
+    if (queue[0].audioUrl || !wasBusy) { next(); } else { setTimeout(next, 55); }
   }
 
   function renderVoiceBar() {
     const bar = document.getElementById('ar-voice-bar');
     if (!bar) return;
-    if (!('speechSynthesis' in window) || state.displayMode === 'malay') {
+    const hasR2 = r2AudioKeys.size > 0;
+    if ((!('speechSynthesis' in window) && !hasR2) || state.displayMode === 'malay') {
       bar.hidden = true;
       return;
     }
     bar.hidden = false;
     const voices = getArabicVoices();
     const chosen = pickArabicVoice();
-    if (!voices.length) {
+    if (!voices.length && !hasR2) {
       bar.innerHTML = '<span>ℹ️ Tip Bacaan Arab: Guna <strong>Chrome</strong>, <strong>Firefox</strong> atau <strong>Edge</strong> (elak <em>Samsung / Mi Browser</em>) &amp; pasang pek <em>Arabic</em> di Tetapan TTS telefon.</span>';
       return;
     }
     const sel = document.createElement('select');
     sel.setAttribute('aria-label', 'Pilih suara Arab');
-    voices.forEach((v) => {
+    if (voices.length) {
+      voices.forEach((v) => {
+        const opt = document.createElement('option');
+        opt.value = v.name;
+        opt.textContent = `${v.name.replace(/Microsoft |Online \(Natural\) - /g, '')} (${v.lang})`;
+        if (chosen && v.name === chosen.name) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    } else {
       const opt = document.createElement('option');
-      opt.value = v.name;
-      opt.textContent = `${v.name.replace(/Microsoft |Online \(Natural\) - /g, '')} (${v.lang})`;
-      if (chosen && v.name === chosen.name) opt.selected = true;
+      opt.value = '';
+      opt.textContent = `Audio Awan R2 (Hamed ar-SA · ${r2AudioKeys.size} segmen)`;
       sel.appendChild(opt);
-    });
+    }
     sel.addEventListener('change', (e) => {
       state.arVoice = e.target.value;
       try { localStorage.setItem(STORAGE.arVoice, state.arVoice); } catch {}
@@ -272,6 +354,7 @@
     rateSel.addEventListener('change', (e) => {
       state.ttsRate = parseFloat(e.target.value) || 0.95;
       try { localStorage.setItem(STORAGE.ttsRate, String(state.ttsRate)); } catch {}
+      if (ttsAudio && !ttsAudio.paused) ttsAudio.playbackRate = state.ttsRate;
     });
 
     bar.innerHTML = '<span>🎙️ <strong>Suara Arab:</strong></span>';
@@ -759,6 +842,7 @@
     }
     const spkBtn = document.getElementById('btn-speak-subtopic');
     if (spkBtn) spkBtn.hidden = state.displayMode === 'malay';
+    loadR2AudioManifest();
     renderVoiceBar();
 
     const missingBanner = document.getElementById('missing-scan-banner');

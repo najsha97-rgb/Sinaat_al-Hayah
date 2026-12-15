@@ -3,7 +3,7 @@
  * Perlindungan Penuh Navigasi Bersih (Clean URLs) & Keserasian Pelayan Tempatan / Cloudflare Pages
  */
 
-const CACHE_NAME = 'sinaat-pwa-v39-translit-tablet-tts5';
+const CACHE_NAME = 'sinaat-pwa-v39-translit-tablet-r2';
 const ASSETS_TO_CACHE = [
   './',
   './infografik.html',
@@ -11,7 +11,7 @@ const ASSETS_TO_CACHE = [
   './images/hero-bg.jpg',
   './images/hero-bg-dark.jpg',
   './css/style.css?v=39_translit',
-  './js/app.js?v=39_translit',
+  './js/app.js?v=39_translit_r2',
   './data/sinaat_data.js',
   './data/sinaat_data.json',
   './data/sinaat_quotes.js',

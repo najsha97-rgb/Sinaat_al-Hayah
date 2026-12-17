@@ -1746,7 +1746,7 @@ textarea,
 }
 
 .peradaban-modal-box {
-  background: var(--bg-card);
+  background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-top: 4px solid #0284c7;
   border-radius: 20px;
@@ -2500,3 +2500,106 @@ dialog.app-dialog.translit-dialog[open] { display: flex; flex-direction: column;
 .translit-ar-glyph { font-family: var(--font-amiri); font-size: 1.16rem; font-weight: 700; color: var(--accent-primary); }
 .translit-rumi-code { display: inline-block; padding: 0.1rem 0.42rem; border-radius: 6px; background: var(--bg-banner); color: var(--accent-gold); font-weight: 700; font-family: Georgia, serif; }
 .translit-rules-list { margin: 0; padding-inline-start: 1.2rem; display: grid; gap: 0.42rem; font-size: 0.87rem; line-height: 1.58; color: var(--ink-primary); }
+
+/* ==========================================================================
+   UMMAH FADHILAH (UM), KUASA NASIONAL (KN) & PBI — LIGHT MODE CONTRAST POLISH
+   ========================================================================== */
+[data-theme="light"],
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+[data-theme="light"] .peradaban-modal-overlay,
+:root:has(> head > meta[name="color-scheme"][content="light"]) .peradaban-modal-overlay {
+  background: rgba(15, 23, 42, 0.55);
+}
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-modal-box,
+:root:has(> head > meta[name="color-scheme"][content="light"]) #modalPeradabanSpotlight .peradaban-modal-box {
+  background: #ffffff !important;
+  border-color: rgba(2, 132, 199, 0.35) !important;
+  color: #0f172a !important;
+}
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-modal-header,
+:root:has(> head > meta[name="color-scheme"][content="light"]) #modalPeradabanSpotlight .peradaban-modal-header {
+  background: #f8fafc;
+  border-bottom-color: #cbd5e1;
+}
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-modal-badge,
+:root:has(> head > meta[name="color-scheme"][content="light"]) #modalPeradabanSpotlight .peradaban-modal-badge {
+  background: #e0f2fe !important;
+  color: #0369a1 !important;
+  border-color: rgba(2, 132, 199, 0.38) !important;
+}
+[data-theme="light"] #modalPeradabanSpotlight #peradaban-title,
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-card-header h3,
+:root:has(> head > meta[name="color-scheme"][content="light"]) #modalPeradabanSpotlight #peradaban-title,
+:root:has(> head > meta[name="color-scheme"][content="light"]) #modalPeradabanSpotlight .peradaban-card-header h3 {
+  color: #0369a1 !important;
+}
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-card-header span,
+:root:has(> head > meta[name="color-scheme"][content="light"]) #modalPeradabanSpotlight .peradaban-card-header span {
+  color: #92400e !important;
+}
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-card-highlight,
+:root:has(> head > meta[name="color-scheme"][content="light"]) #modalPeradabanSpotlight .peradaban-card-highlight {
+  background: #f0f9ff !important;
+  border-color: rgba(2, 132, 199, 0.32) !important;
+}
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-desc-text,
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-modal-body > div > p,
+:root:has(> head > meta[name="color-scheme"][content="light"]) #modalPeradabanSpotlight .peradaban-desc-text,
+:root:has(> head > meta[name="color-scheme"][content="light"]) #modalPeradabanSpotlight .peradaban-modal-body > div > p {
+  color: #1e293b !important;
+}
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-desc-text strong,
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-modal-body h3,
+:root:has(> head > meta[name="color-scheme"][content="light"]) #modalPeradabanSpotlight .peradaban-desc-text strong,
+:root:has(> head > meta[name="color-scheme"][content="light"]) #modalPeradabanSpotlight .peradaban-modal-body h3 {
+  color: #02140d !important;
+}
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-pillar-card,
+:root:has(> head > meta[name="color-scheme"][content="light"]) #modalPeradabanSpotlight .peradaban-pillar-card {
+  background: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+}
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-pillar-titles h4,
+:root:has(> head > meta[name="color-scheme"][content="light"]) #modalPeradabanSpotlight .peradaban-pillar-titles h4 {
+  color: #0f172a !important;
+}
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-pillar-tag,
+:root:has(> head > meta[name="color-scheme"][content="light"]) #modalPeradabanSpotlight .peradaban-pillar-tag {
+  color: #92400e !important;
+}
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-matrix-table,
+:root:has(> head > meta[name="color-scheme"][content="light"]) #modalPeradabanSpotlight .peradaban-matrix-table {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+}
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-matrix-table th,
+:root:has(> head > meta[name="color-scheme"][content="light"]) #modalPeradabanSpotlight .peradaban-matrix-table th {
+  background: #e2e8f0 !important;
+  color: #0f172a !important;
+  border-bottom: 2px solid #94a3b8 !important;
+}
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-matrix-table td,
+:root:has(> head > meta[name="color-scheme"][content="light"]) #modalPeradabanSpotlight .peradaban-matrix-table td {
+  color: #1e293b !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-matrix-table td strong,
+:root:has(> head > meta[name="color-scheme"][content="light"]) #modalPeradabanSpotlight .peradaban-matrix-table td strong {
+  color: #02140d !important;
+}
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-matrix-table tbody tr:nth-child(even) td,
+:root:has(> head > meta[name="color-scheme"][content="light"]) #modalPeradabanSpotlight .peradaban-matrix-table tbody tr:nth-child(even) td {
+  background: #f8fafc;
+}
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-modal-body > div:last-child,
+:root:has(> head > meta[name="color-scheme"][content="light"]) #modalPeradabanSpotlight .peradaban-modal-body > div:last-child {
+  background: linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 100%) !important;
+  border-color: #10b981 !important;
+}
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-modal-body > div:last-child h4,
+:root:has(> head > meta[name="color-scheme"][content="light"]) #modalPeradabanSpotlight .peradaban-modal-body > div:last-child h4 {
+  color: #065f46 !important;
+}

@@ -3,7 +3,7 @@
  * Perlindungan Penuh Navigasi Bersih (Clean URLs) & Keserasian Pelayan Tempatan / Cloudflare Pages
  */
 
-const CACHE_NAME = 'sinaat-pwa-v40-pbi-light';
+const CACHE_NAME = 'sinaat-pwa-v40-pbi-light-pbi-buku';
 const ASSETS_TO_CACHE = [
   './',
   './infografik.html',
@@ -24,6 +24,7 @@ const ASSETS_TO_CACHE = [
   './icons/icon-512.png',
   './icons/favicon.png',
   './js/baqarah-player.js?v=1',
+  './Gagasan_Ummah_Fadhilah_Kuasa_Nasional_dan_PBI.pdf',
 ];
 
 function unwrapRedirect(res) {

@@ -910,7 +910,7 @@
         capWrap.className = 'cover-caption-card';
         const capBadge = document.createElement('span');
         capBadge.className = 'pill-tag';
-        capBadge.textContent = 'KULIT RASMI KITAB';
+        capBadge.textContent = 'KULIT RASMI BUKU';
         const capTitle = document.createElement('p');
         capTitle.className = 'cover-caption-title';
         capTitle.textContent = 'Membina Kehidupan (Ṣinā‘at al-Ḥayāh)';

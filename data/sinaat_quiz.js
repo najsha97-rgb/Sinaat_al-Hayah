@@ -18,7 +18,7 @@
       groupId: 'g1',
       type: 'single',
       topic: 'Epigraf Pembuka',
-      q: 'Apakah seruan teras Epigraf Pembuka kitab Ṣinā‘at al-Ḥayāh terhadap pendakwah Muslim?',
+      q: 'Apakah seruan teras Epigraf Pembuka buku Ṣinā‘at al-Ḥayāh terhadap pendakwah Muslim?',
       opts: [
         'Mengekalkan tradisi lama tanpa menilai semula kesannya di lapangan',
         'Memecahkan kejumudan berfikir dan mangga usang, lalu melangkah ke ufuk luas bersama ilmu dan al-Quran untuk memutar roda ketamadunan',
@@ -81,7 +81,7 @@
         { a: 'Ilmu bersama al-Kitab', b: 'Paduan wahyu al-Quran dengan penguasaan disiplin ilmu semasa' },
         { a: 'Kembali ke pintu fitrah', b: 'Pendekatan lembut yang menambat kesetiaan jiwa manusia tanpa paksaan' }
       ],
-      exp: 'Simbol-simbol ini menjadi kerangka falsafah kepada keseluruhan teori membina kehidupan dalam kitab ini.'
+      exp: 'Simbol-simbol ini menjadi kerangka falsafah kepada keseluruhan teori membina kehidupan dalam buku ini.'
     },
     {
       groupId: 'g1',
@@ -1098,7 +1098,7 @@
       groupId: 'g8',
       type: 'match',
       topic: 'Padanan Teras Penutup & Intisari Buku',
-      q: 'Padankan bahagian penutup kitab (Kolum A) dengan penekanan khususnya (Kolum B):',
+      q: 'Padankan bahagian penutup buku (Kolum A) dengan penekanan khususnya (Kolum B):',
       pairs: [
         { a: 'Kata Akhir (Wa Ba‘du)', b: '12 pembaharuan teori di atas asas manhaj dakwah sedia ada' },
         { a: 'Pembaharuan #4 (Madrasah Keindahan)', b: 'Memasukkan estetika dan pengetahuan am dalam tarbiah kepimpinan' },
@@ -1111,7 +1111,7 @@
       groupId: 'g8',
       type: 'tf',
       topic: 'Wasiat Dwi-Paksi Menuju Peradaban Baru Islam (PBI)',
-      q: 'Wasiat penutup kitab Ṣinā‘at al-Ḥayāh memadukan dua paksi utama iaitu ketakwaan kepada Allah SWT (Paksi Ruhiyyah) dan kesungguhan membina kehidupan bermasyarakat (Paksi Ketamadunan), tanpa memisahkan rohaniah daripada kerja tamadun.',
+      q: 'Wasiat penutup buku Ṣinā‘at al-Ḥayāh memadukan dua paksi utama iaitu ketakwaan kepada Allah SWT (Paksi Ruhiyyah) dan kesungguhan membina kehidupan bermasyarakat (Paksi Ketamadunan), tanpa memisahkan rohaniah daripada kerja tamadun.',
       ans: true,
       exp: 'Benar! Gabungan takwa dan pembinaan kehidupan (taqwallāh + ṣinā‘at al-ḥayāh) merupakan inti sari terakhir yang ditinggalkan oleh al-Rāsyid.'
     },
@@ -1133,7 +1133,7 @@
       groupId: 'g8',
       type: 'fill',
       topic: 'Lengkapkan Misi Blurb & Mustakhlaṣ',
-      q: 'Isikan tempat kosong bagi Intisari (Mustakhlaṣ) dan Kulit Belakang kitab:',
+      q: 'Isikan tempat kosong bagi Intisari (Mustakhlaṣ) dan Kulit Belakang buku:',
       parts: [
         'Melalui Mustakhlaṣ dan Blurb Edisi Arab 2004, pengarang mengajak para pendakwah menyemak khazanah bekalan lalu melaksanakan pembahagian [0] menerusi pendekatan berseni dan berinovasi demi memendekkan [1] menuju kebangkitan tamadun Islam.'
       ],

@@ -1,7 +1,7 @@
 {
   "name": "Ṣinā‘at al-Ḥayāh — Membina Kehidupan",
   "short_name": "Ṣinā‘at al-Ḥayāh",
-  "description": "Ekosistem pembacaan digital dwibahasa Arab–Melayu bagi kitab Ṣinā‘at al-Ḥayāh (Membina Kehidupan) karya Muḥammad Aḥmad al-Rāsyid.",
+  "description": "Ekosistem pembacaan digital dwibahasa Arab–Melayu bagi buku Ṣinā‘at al-Ḥayāh (Membina Kehidupan) karya Muḥammad Aḥmad al-Rāsyid.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

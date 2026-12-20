@@ -2820,3 +2820,29 @@ html[data-theme="dark"] {
   }
 }
 /* === END_HERITAGE_BARS_FOOTERS_V1 === */
+
+/* === FOOTER_UKIRAN_QR_TRANSPARENT_V1 === */
+/* Let footer woodcarving / heritage background show cleanly through QR card */
+.pwa-credit-footer::before,
+.pwa-credit-standalone::before,
+.app-footer::before,
+.site-footer::before {
+  -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.70) 0%, rgba(0, 0, 0, 0.95) 78%) !important;
+  mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.70) 0%, rgba(0, 0, 0, 0.95) 78%) !important;
+}
+.pwa-infaq-card {
+  background: transparent !important;
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html[data-theme="light"] .pwa-infaq-card,
+html[data-theme="sepia"] .pwa-infaq-card,
+body[data-theme="light"] .pwa-infaq-card,
+body[data-theme="sepia"] .pwa-infaq-card,
+[data-theme="dark"] .pwa-infaq-card,
+body.dark .pwa-infaq-card {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+/* === END_FOOTER_UKIRAN_QR_TRANSPARENT_V1 === */

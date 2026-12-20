@@ -3,7 +3,7 @@
  * Perlindungan Penuh Navigasi Bersih (Clean URLs) & Keserasian Pelayan Tempatan / Cloudflare Pages
  */
 
-const CACHE_NAME = 'sinaat-pwa-v40-pbi-light-pbi-buku-infaq-v2-softdark2-tb4';
+const CACHE_NAME = 'sinaat-pwa-v40-pbi-light-pbi-buku-infaq-v2-softdark2-tb5';
 const ASSETS_TO_CACHE = [
   './images/qr-infaq-duitnow.jpg',
   './',

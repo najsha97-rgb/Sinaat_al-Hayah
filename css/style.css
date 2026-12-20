@@ -2846,3 +2846,87 @@ body.dark .pwa-infaq-card {
   background-color: transparent !important;
 }
 /* === END_FOOTER_UKIRAN_QR_TRANSPARENT_V1 === */
+
+/* === FOOTER_SPLIT_TRANSPARENT_QR_V1 === */
+
+:root { --ft-top-bg: rgba(255, 255, 255, 0.80); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="sepia"]):not(:has(> head > meta[name="color-scheme"][content="light"])) {
+    --ft-top-bg: rgba(20, 28, 24, 0.82);
+  }
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]),
+:root[data-theme="dark"], body[data-theme="dark"], html[data-theme="dark"], [data-theme="dark"], body.dark {
+  --ft-top-bg: rgba(20, 28, 24, 0.82);
+}
+.pwa-credit-standalone {
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding: 0 !important;
+  overflow: hidden;
+}
+.pwa-credit-standalone::before {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+.pwa-credit-standalone > .pwa-credit-band {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  background: var(--ft-top-bg);
+  padding: 1rem 1.25rem 0.9rem;
+}
+.pwa-credit-standalone > .pwa-credit-band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--hbf-frieze);
+  background-repeat: repeat;
+  background-size: var(--hbf-size);
+  background-position: center top;
+  opacity: var(--hbf-op);
+}
+.pwa-credit-standalone > .pwa-infaq-wrap {
+  position: relative;
+  z-index: 0;
+  margin-top: 0 !important;
+  padding: 1.05rem 1.25rem 1.4rem !important;
+  background: transparent !important;
+  background-color: transparent !important;
+}
+.pwa-credit-standalone .pwa-infaq-cta {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.72);
+}
+.pwa-credit-standalone .pwa-infaq-thanks {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+}
+:root[data-theme="light"] .pwa-credit-standalone .pwa-infaq-cta,
+body[data-theme="light"] .pwa-credit-standalone .pwa-infaq-cta,
+[data-theme="light"] .pwa-credit-standalone .pwa-infaq-cta,
+:root[data-theme="sepia"] .pwa-credit-standalone .pwa-infaq-cta,
+body[data-theme="sepia"] .pwa-credit-standalone .pwa-infaq-cta,
+[data-theme="sepia"] .pwa-credit-standalone .pwa-infaq-cta, html:not([data-theme="dark"]):not(:has(> head > meta[name="color-scheme"][content="dark"])) body:not(.dark) .pwa-credit-standalone .pwa-infaq-cta {
+  color: #4a1c04;
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.94), 0 0 10px rgba(255, 255, 255, 0.85);
+}
+:root[data-theme="light"] .pwa-credit-standalone .pwa-infaq-thanks,
+body[data-theme="light"] .pwa-credit-standalone .pwa-infaq-thanks,
+[data-theme="light"] .pwa-credit-standalone .pwa-infaq-thanks,
+:root[data-theme="sepia"] .pwa-credit-standalone .pwa-infaq-thanks,
+body[data-theme="sepia"] .pwa-credit-standalone .pwa-infaq-thanks,
+[data-theme="sepia"] .pwa-credit-standalone .pwa-infaq-thanks, html:not([data-theme="dark"]):not(:has(> head > meta[name="color-scheme"][content="dark"])) body:not(.dark) .pwa-credit-standalone .pwa-infaq-thanks {
+  color: #1c1917;
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.94), 0 0 10px rgba(255, 255, 255, 0.85);
+}
+@media print {
+  .pwa-credit-standalone > .pwa-credit-band::before {
+    display: none !important;
+  }
+}
+/* === END_FOOTER_SPLIT_TRANSPARENT_QR_V1 === */

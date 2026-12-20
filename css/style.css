@@ -2633,3 +2633,54 @@ dialog.app-dialog.translit-dialog[open] { display: flex; flex-direction: column;
 :root:has(> head > meta[name="color-scheme"][content="light"]) #modalPeradabanSpotlight .peradaban-modal-body > div:last-child h4 {
   color: #065f46 !important;
 }
+
+/* === TOPBAR_HERITAGE_PATTERN_V1 === */
+
+:root {
+  --tb-frieze: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='74' height='74' viewBox='0 0 74 74'%3E %3Cpath d='M0 37 L13 37 M61 37 L74 37 M37 0 L37 13 M37 61 L37 74' stroke='%2392400e' stroke-opacity='0.08' stroke-width='0.9'/%3E %3Cpolygon points='60.00,37.00 53.42,41.40 56.92,48.50 49.02,49.02 48.50,56.92 41.40,53.42 37.00,60.00 32.60,53.42 25.50,56.92 24.98,49.02 17.08,48.50 20.58,41.40 14.00,37.00 20.58,32.60 17.08,25.50 24.98,24.98 25.50,17.08 32.60,20.58 37.00,14.00 41.40,20.58 48.50,17.08 49.02,24.98 56.92,25.50 53.42,32.60' fill='%23023324' fill-opacity='0.025' stroke='%23023324' stroke-opacity='0.095' stroke-width='1.0'/%3E %3Cpolygon points='46.53,42.50 37.00,48.00 27.47,42.50 27.47,31.50 37.00,26.00 46.53,31.50' fill='none' stroke='%230f766e' stroke-opacity='0.095' stroke-width='0.9'/%3E %3Crect x='33' y='33' width='8' height='8' fill='none' stroke='%2392400e' stroke-opacity='0.08' stroke-width='0.85'/%3E %3Ccircle cx='0' cy='0' r='7' fill='none' stroke='%2392400e' stroke-opacity='0.08' stroke-width='0.8'/%3E %3Ccircle cx='74' cy='0' r='7' fill='none' stroke='%2392400e' stroke-opacity='0.08' stroke-width='0.8'/%3E %3Ccircle cx='0' cy='74' r='7' fill='none' stroke='%2392400e' stroke-opacity='0.08' stroke-width='0.8'/%3E %3Ccircle cx='74' cy='74' r='7' fill='none' stroke='%2392400e' stroke-opacity='0.08' stroke-width='0.8'/%3E %3C/svg%3E");
+  --tb-frieze-size: 74px 74px;
+  --tb-frieze-opacity: 0.90;
+  --tb-crown: linear-gradient(90deg, rgba(16,185,129,0.14), rgba(245,158,11,0.55), rgba(16,185,129,0.14));
+}
+:root[data-theme="dark"],
+body[data-theme="dark"],
+[data-theme="dark"],
+html[data-theme="dark"] {
+  --tb-frieze: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='74' height='74' viewBox='0 0 74 74'%3E %3Cpath d='M0 37 L13 37 M61 37 L74 37 M37 0 L37 13 M37 61 L37 74' stroke='%23fde68a' stroke-opacity='0.13' stroke-width='0.9'/%3E %3Cpolygon points='60.00,37.00 53.42,41.40 56.92,48.50 49.02,49.02 48.50,56.92 41.40,53.42 37.00,60.00 32.60,53.42 25.50,56.92 24.98,49.02 17.08,48.50 20.58,41.40 14.00,37.00 20.58,32.60 17.08,25.50 24.98,24.98 25.50,17.08 32.60,20.58 37.00,14.00 41.40,20.58 48.50,17.08 49.02,24.98 56.92,25.50 53.42,32.60' fill='%235eead4' fill-opacity='0.04' stroke='%235eead4' stroke-opacity='0.17' stroke-width='1.0'/%3E %3Cpolygon points='46.53,42.50 37.00,48.00 27.47,42.50 27.47,31.50 37.00,26.00 46.53,31.50' fill='none' stroke='%23a7f3d0' stroke-opacity='0.17' stroke-width='0.9'/%3E %3Crect x='33' y='33' width='8' height='8' fill='none' stroke='%23fde68a' stroke-opacity='0.13' stroke-width='0.85'/%3E %3Ccircle cx='0' cy='0' r='7' fill='none' stroke='%23fde68a' stroke-opacity='0.13' stroke-width='0.8'/%3E %3Ccircle cx='74' cy='0' r='7' fill='none' stroke='%23fde68a' stroke-opacity='0.13' stroke-width='0.8'/%3E %3Ccircle cx='0' cy='74' r='7' fill='none' stroke='%23fde68a' stroke-opacity='0.13' stroke-width='0.8'/%3E %3Ccircle cx='74' cy='74' r='7' fill='none' stroke='%23fde68a' stroke-opacity='0.13' stroke-width='0.8'/%3E %3C/svg%3E");
+  --tb-frieze-opacity: 0.92;
+}
+.site-header {
+  isolation: isolate;
+}
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--tb-frieze);
+  background-repeat: repeat;
+  background-size: var(--tb-frieze-size);
+  background-position: left center;
+  opacity: var(--tb-frieze-opacity);
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.40) 26%, rgba(0, 0, 0, 0.34) 74%, rgba(0, 0, 0, 0.95) 100%);
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.40) 26%, rgba(0, 0, 0, 0.34) 74%, rgba(0, 0, 0, 0.95) 100%);
+}
+.site-header::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 2px;
+  pointer-events: none;
+  z-index: 1;
+  background: var(--tb-crown);
+  opacity: 0.85;
+}
+@media print {
+  .site-header::before,
+  .site-header::after {
+    display: none !important;
+  }
+}
+/* === END_TOPBAR_HERITAGE_PATTERN_V1 === */

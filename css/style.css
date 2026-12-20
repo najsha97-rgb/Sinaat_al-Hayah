@@ -35,13 +35,13 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     /* Mod Gelap: Deep Forest Midnight Emerald + High-Contrast Ink */
-    --bg-page: #030E0A;
-    --bg-sidebar: #051610;
-    --bg-surface: #071B15;
-    --bg-surface-muted: #0C261E;
-    --bg-header: rgba(4, 18, 13, 0.96);
-    --bg-banner: #0E261D;
-    --bg-arabic: #081F18;
+    --bg-page: #0C3627;
+    --bg-sidebar: #0e3d2d;
+    --bg-surface: #114133;
+    --bg-surface-muted: #12392D;
+    --bg-header: rgba(13, 58, 42, 0.93);
+    --bg-banner: #15392B;
+    --bg-arabic: #0D3328;
     --ink-primary: #FFFFFF;
     --ink-secondary: #ECFDF5;
     --ink-muted: #D1FAE5;
@@ -62,13 +62,13 @@
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) {
   color-scheme: dark;
-  --bg-page: #061712;
-  --bg-sidebar: #09201A;
-  --bg-surface: #09201A;
-  --bg-surface-muted: #0E2A22;
-  --bg-header: rgba(6, 23, 18, 0.94);
-  --bg-banner: #142C23;
-  --bg-arabic: #0A241D;
+  --bg-page: #103d30;
+  --bg-sidebar: #0F342A;
+  --bg-surface: #0F342A;
+  --bg-surface-muted: #143D31;
+  --bg-header: rgba(16, 61, 48, 0.91);
+  --bg-banner: #1C3E31;
+  --bg-arabic: #10382D;
   --ink-primary: #F0FDF4;
   --ink-secondary: #CBD5E1;
   --ink-muted: #84A396;
@@ -113,12 +113,12 @@
 
 @supports (color: light-dark(white, black)) {
   :root {
-    --bg-page: light-dark(#F0F6F3, #0d3026);
-    --bg-surface: light-dark(#FFFFFF, #10392E);
-    --bg-surface-muted: light-dark(#E6EFEA, #164235);
-    --bg-header: light-dark(rgba(255, 255, 255, 0.95), rgba(13, 48, 38, 0.91));
-    --bg-banner: light-dark(#FDF8E7, #1E4234);
-    --bg-arabic: light-dark(#F4F8F5, #113D31);
+    --bg-page: light-dark(#F0F6F3, #124436);
+    --bg-surface: light-dark(#FFFFFF, #164D3E);
+    --bg-surface-muted: light-dark(#E6EFEA, #1c5544);
+    --bg-header: light-dark(rgba(255, 255, 255, 0.95), rgba(18, 68, 54, 0.88));
+    --bg-banner: light-dark(#FDF8E7, #265442);
+    --bg-arabic: light-dark(#F4F8F5, #175141);
     --ink-primary: light-dark(#062319, #F0FDF4);
     --ink-secondary: light-dark(#2C4A3E, #CBD5E1);
     --ink-muted: light-dark(#5A786C, #84A396);
@@ -376,14 +376,14 @@ body {
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) [role="tab"][aria-selected="true"] {
-  background: linear-gradient(135deg, #064E3B 0%, #10B981 100%);
+  background: linear-gradient(135deg, #08664D 0%, #10B981 100%);
   color: #FFFFFF;
   border-color: #34D399;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) [role="tab"][aria-selected="true"] {
-    background: linear-gradient(135deg, #064E3B 0%, #10B981 100%);
+    background: linear-gradient(135deg, #08664D 0%, #10B981 100%);
     color: #FFFFFF;
     border-color: #34D399;
   }
@@ -573,7 +573,11 @@ body {
 .section-header-card,
 .summary-overview-card,
 .summary-single-card {
-  background: light-dark(linear-gradient(135deg, #FFFFFF 0%, #F4F8FC 100%), linear-gradient(135deg, #0a2140 0%, #0C294E 50%, #0E3563 100%));
+  background-color: #f4f9fd;
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.86) 0%, rgba(242, 248, 253, 0.80) 100%), url('../images/hero-pattern-bg.jpg');
+  background-position: center 78%;
+  background-size: cover;
+  background-repeat: no-repeat;
   border: 1.5px solid light-dark(rgba(2, 132, 199, 0.28), rgba(56, 189, 248, 0.45));
   border-radius: 18px;
   padding: 22px 24px;
@@ -581,29 +585,54 @@ body {
   transition: all 0.25s ease;
 }
 
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .chapter-hero,
+  :root:not([data-theme="light"]) .section-header-card,
+  :root:not([data-theme="light"]) .summary-overview-card,
+  :root:not([data-theme="light"]) .summary-single-card {
+    background-color: #0b2640;
+    background-image: linear-gradient(135deg, rgba(8, 22, 42, 0.18) 0%, rgba(11, 38, 64, 0.08) 55%, rgba(8, 22, 42, 0.24) 100%), url('../images/hero-pattern-bg.jpg');
+    background-position: center 78%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    border-color: rgba(56, 189, 248, 0.45);
+    box-shadow: 0 0 28px rgba(56, 189, 248, 0.16), 0 10px 32px rgba(0, 0, 0, 0.50);
+  }
+}
+
 [data-theme="light"] .chapter-hero,
 [data-theme="light"] .section-header-card,
 [data-theme="light"] .summary-overview-card,
 [data-theme="light"] .summary-single-card {
-  background: linear-gradient(135deg, #FFFFFF 0%, #F4F8FC 100%) !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.86) 0%, rgba(242, 248, 253, 0.80) 100%), url('../images/hero-pattern-bg.jpg') center 78% / cover no-repeat !important;
   border-color: rgba(2, 132, 199, 0.28) !important;
   box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06) !important;
 }
 
 [data-theme="dark"] .chapter-hero,
-[data-theme="dark"] .section-header-card,
+[data-theme="dark"] .section-header-card {
+  background: linear-gradient(135deg, rgba(8, 22, 42, 0.18) 0%, rgba(11, 38, 64, 0.08) 55%, rgba(8, 22, 42, 0.24) 100%), url('../images/hero-pattern-bg.jpg') center 78% / cover no-repeat !important;
+  border-color: rgba(56, 189, 248, 0.45) !important;
+  box-shadow: 0 0 28px rgba(56, 189, 248, 0.16), 0 10px 32px rgba(0, 0, 0, 0.50) !important;
+}
+
 [data-theme="dark"] .summary-overview-card,
 [data-theme="dark"] .summary-single-card {
-  background: linear-gradient(135deg, #0a2140 0%, #0C294E 50%, #0E3563 100%) !important;
+  background: linear-gradient(135deg, rgba(8, 24, 46, 0.48) 0%, rgba(11, 38, 64, 0.36) 55%, rgba(8, 24, 46, 0.48) 100%), url('../images/hero-pattern-bg.jpg') center 78% / cover no-repeat !important;
   border-color: rgba(56, 189, 248, 0.45) !important;
   box-shadow: 0 0 28px rgba(56, 189, 248, 0.16), 0 10px 32px rgba(0, 0, 0, 0.50) !important;
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .chapter-hero,
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .section-header-card,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .section-header-card {
+  background: linear-gradient(135deg, rgba(8, 22, 42, 0.18) 0%, rgba(11, 38, 64, 0.08) 55%, rgba(8, 22, 42, 0.24) 100%), url('../images/hero-pattern-bg.jpg') center 78% / cover no-repeat;
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: 0 0 28px rgba(56, 189, 248, 0.16), 0 10px 32px rgba(0, 0, 0, 0.50);
+}
+
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .summary-overview-card,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .summary-single-card {
-  background: linear-gradient(135deg, #061325 0%, #081B33 50%, #0A2647 100%);
+  background: linear-gradient(135deg, rgba(8, 24, 46, 0.48) 0%, rgba(11, 38, 64, 0.36) 55%, rgba(8, 24, 46, 0.48) 100%), url('../images/hero-pattern-bg.jpg') center 78% / cover no-repeat;
   border-color: rgba(56, 189, 248, 0.45);
   box-shadow: 0 0 28px rgba(56, 189, 248, 0.16), 0 10px 32px rgba(0, 0, 0, 0.50);
 }
@@ -842,13 +871,13 @@ body {
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .subtopic-card {
-  background: rgba(14, 32, 26, 0.88);
+  background: rgba(22, 50, 40, 0.85);
   border: 1px solid rgba(56, 189, 248, 0.18);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .subtopic-card {
-    background: rgba(14, 32, 26, 0.88);
+    background: rgba(22, 50, 40, 0.85);
     border: 1px solid rgba(56, 189, 248, 0.18);
   }
 }
@@ -1129,7 +1158,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  background: linear-gradient(135deg, #061325 0%, #0A2647 100%);
+  background: linear-gradient(135deg, rgba(8, 22, 42, 0.22) 0%, rgba(11, 38, 64, 0.14) 100%), url('../images/hero-pattern-bg.jpg') center 78% / cover no-repeat;
   border: 1.5px solid rgba(56, 189, 248, 0.40);
   border-radius: 14px;
   padding: 10px 16px;
@@ -1137,8 +1166,9 @@ body {
   margin-bottom: 6px;
 }
 
+[data-theme="light"] .summary-subtopic-bar,
 :root:has(> head > meta[name="color-scheme"][content="light"]) .summary-subtopic-bar {
-  background: linear-gradient(135deg, #F0F7FF 0%, #E6F0FA 100%);
+  background: linear-gradient(135deg, rgba(248, 252, 255, 0.86) 0%, rgba(235, 245, 252, 0.80) 100%), url('../images/hero-pattern-bg.jpg') center center / cover no-repeat !important;
   border-color: rgba(2, 132, 199, 0.35);
   box-shadow: 0 4px 14px rgba(2, 132, 199, 0.08);
 }
@@ -1964,13 +1994,13 @@ body::before {
   body::before { display: none !important; }
 }
 [data-theme="dark"] {
-  --bg-page: #09281D;
-  --bg-sidebar: #0b3023;
-  --bg-surface: #0E3429;
-  --bg-surface-muted: #143E31;
-  --bg-header: rgba(10, 44, 32, 0.93);
-  --bg-banner: #173D2F;
-  --bg-arabic: #0E382B;
+  --bg-page: #0E3D2C;
+  --bg-sidebar: #104532;
+  --bg-surface: #134839;
+  --bg-surface-muted: #1A5140;
+  --bg-header: rgba(15, 65, 47, 0.90);
+  --bg-banner: #1E503D;
+  --bg-arabic: #134C3B;
   --ink-primary: #FFFFFF;
   --ink-secondary: #ECFDF5;
   --ink-muted: #D1FAE5;
@@ -2002,7 +2032,7 @@ body::before {
 }
 [data-theme="dark"] .fq-score-pill,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .fq-score-pill {
-  background: #086b51;
+  background: #0a8363;
   color: #ecfdf5;
   border-color: #34d399;
 }
@@ -2108,7 +2138,7 @@ body::before {
 }
 [data-theme="dark"] .fq-dash-pct,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .fq-dash-pct {
-  background: #086b51;
+  background: #0a8363;
   color: #ecfdf5;
   border-color: #34d399;
 }
@@ -2184,7 +2214,7 @@ body::before {
 }
 [data-theme="dark"] .quiz-type-badge,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .quiz-type-badge {
-  background: #152956;
+  background: #1a336a;
   color: #bae6fd;
   border-color: #38bdf8;
 }
@@ -2224,7 +2254,7 @@ body::before {
 .quiz-opt.wrong { background: #fee2e2; border-color: #b91c1c; color: #7f1d1d; }
 [data-theme="dark"] .quiz-opt.correct,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .quiz-opt.correct {
-  background: #086b51; border-color: #34d399; color: #ecfdf5;
+  background: #0a8363; border-color: #34d399; color: #ecfdf5;
 }
 [data-theme="dark"] .quiz-opt.wrong,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .quiz-opt.wrong {
@@ -2260,7 +2290,7 @@ body::before {
 .quiz-multi-row.is-wrong { background: #fee2e2; border-color: #b91c1c; color: #7f1d1d; }
 [data-theme="dark"] .quiz-multi-row.is-correct,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .quiz-multi-row.is-correct {
-  background: #086b51; border-color: #34d399; color: #ecfdf5;
+  background: #0a8363; border-color: #34d399; color: #ecfdf5;
 }
 [data-theme="dark"] .quiz-multi-row.is-wrong,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .quiz-multi-row.is-wrong {
@@ -2299,7 +2329,7 @@ body::before {
 .quiz-match-slot.is-wrong { border-style: solid; background: #fee2e2; border-color: #b91c1c; color: #7f1d1d; }
 [data-theme="dark"] .quiz-match-slot.is-correct,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .quiz-match-slot.is-correct {
-  background: #086b51; border-color: #34d399; color: #ecfdf5;
+  background: #0a8363; border-color: #34d399; color: #ecfdf5;
 }
 [data-theme="dark"] .quiz-match-slot.is-wrong,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .quiz-match-slot.is-wrong {
@@ -2353,7 +2383,7 @@ body::before {
 .quiz-tf-btn.is-wrong { background: #fee2e2; border-color: #b91c1c; color: #7f1d1d; }
 [data-theme="dark"] .quiz-tf-btn.is-correct,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .quiz-tf-btn.is-correct {
-  background: #086b51; border-color: #34d399; color: #ecfdf5;
+  background: #0a8363; border-color: #34d399; color: #ecfdf5;
 }
 [data-theme="dark"] .quiz-tf-btn.is-wrong,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .quiz-tf-btn.is-wrong {
@@ -2386,7 +2416,7 @@ body::before {
 .quiz-fill-select.is-wrong { background: #fee2e2; border-color: #b91c1c; color: #7f1d1d; }
 [data-theme="dark"] .quiz-fill-select.is-correct,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .quiz-fill-select.is-correct {
-  background: #086b51; border-color: #34d399; color: #ecfdf5;
+  background: #0a8363; border-color: #34d399; color: #ecfdf5;
 }
 [data-theme="dark"] .quiz-fill-select.is-wrong,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .quiz-fill-select.is-wrong {
@@ -2407,11 +2437,11 @@ body::before {
 .quiz-exp.err { border-color: #b91c1c; background: #fef2f2; color: #7f1d1d; }
 [data-theme="dark"] .quiz-exp.ok,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .quiz-exp.ok {
-  border-color: #34d399; background: #084b34; color: #d1fae5;
+  border-color: #34d399; background: #0a6244; color: #d1fae5;
 }
 [data-theme="dark"] .quiz-exp.err,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .quiz-exp.err {
-  border-color: #f87171; background: #560f0f; color: #fee2e2;
+  border-color: #f87171; background: #6c1313; color: #fee2e2;
 }
 
 .chapter-end-quiz-box {

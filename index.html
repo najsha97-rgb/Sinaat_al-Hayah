@@ -39,7 +39,7 @@
     rel="stylesheet">
   <link rel="icon" type="image/png" href="./icons/favicon.png">
   <link rel="manifest" href="./manifest.json">
-  <link rel="stylesheet" href="./css/style.css?v=44_fokus1">
+  <link rel="stylesheet" href="./css/style.css?v=45_bukhari_segar">
   <script defer src="./data/sinaat_data.js"></script>
   <script defer src="./data/sinaat_quotes.js"></script>
   <script defer src="./data/sinaat_glossary.js"></script>
@@ -221,18 +221,30 @@
       gap: 10px;
       padding: 8px 16px;
       border-radius: 999px;
-      border: 1px solid var(--infaq-border, rgba(148, 106, 24, 0.34));
-      background: var(--infaq-bg, rgba(4, 108, 78, 0.05));
-      color: var(--infaq-cta, #8d6110);
+      border: 1px solid rgba(120, 69, 9, 0.36);
+      background: rgba(252, 250, 244, 0.90);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #4a2703;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.14);
       font-size: 0.86rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
     }
     .pwa-infaq-trigger-pill:hover {
       transform: translateY(-1px);
-      background: var(--infaq-pill-bg, rgba(4, 108, 78, 0.12));
-      border-color: var(--infaq-cta, #8d6110);
+      background: rgba(255, 255, 255, 0.97);
+      border-color: #0f766e;
+      box-shadow: 0 5px 16px rgba(15, 23, 42, 0.18);
+    }
+    [data-theme="dark"] .pwa-infaq-trigger-pill,
+    body.dark .pwa-infaq-trigger-pill,
+    body.dark-theme .pwa-infaq-trigger-pill {
+      background: rgba(16, 40, 38, 0.88);
+      border-color: rgba(234, 179, 84, 0.56);
+      color: #faf0d7;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.48);
     }
     .pwa-infaq-seed-badge,
     .pwa-infaq-buddy-qr {
@@ -245,24 +257,31 @@
       width: 24px;
       height: 24px;
       border-radius: 999px;
-      background: rgba(5, 150, 105, 0.14);
-      color: #047857;
+      background: rgba(15, 76, 58, 0.14);
+      color: #0b4635;
     }
     [data-theme="dark"] .pwa-infaq-seed-badge,
     body.dark .pwa-infaq-seed-badge,
     body.dark-theme .pwa-infaq-seed-badge {
-      background: rgba(16, 185, 129, 0.18);
-      color: #34d399;
+      background: rgba(110, 210, 194, 0.22);
+      color: #6ee7d7;
     }
     .pwa-infaq-buddy-qr {
       gap: 5px;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
-      background: var(--infaq-pill-bg, rgba(4, 108, 78, 0.10));
-      border: 1px solid var(--infaq-pill-border, rgba(4, 108, 78, 0.28));
-      color: var(--infaq-pill-color, #065f46);
+      background: rgba(15, 76, 58, 0.12);
+      border: 1px solid rgba(15, 76, 58, 0.34);
+      color: #0b3b2c;
       font-size: 0.76rem;
       font-weight: 700;
+    }
+    [data-theme="dark"] .pwa-infaq-buddy-qr,
+    body.dark .pwa-infaq-buddy-qr,
+    body.dark-theme .pwa-infaq-buddy-qr {
+      background: rgba(234, 179, 84, 0.18);
+      border-color: rgba(234, 179, 84, 0.52);
+      color: #fde08d;
     }
     .pwa-infaq-modal-backdrop {
       position: fixed;
@@ -297,8 +316,8 @@
     body.dark .pwa-infaq-modal-dialog,
     body.dark-theme .pwa-infaq-modal-dialog,
     :root:not([data-theme="light"]):not([data-theme="sepia"]) body.dark .pwa-infaq-modal-dialog {
-      background: #102033;
-      border-color: rgba(240, 201, 101, 0.36);
+      background: #173532;
+      border-color: rgba(240, 201, 101, 0.38);
       color: #f8fafc;
     }
     .pwa-infaq-modal-dialog .pwa-infaq-qr-frame {

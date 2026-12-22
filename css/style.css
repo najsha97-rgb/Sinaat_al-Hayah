@@ -1969,20 +1969,22 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: url('../images/hero-bg.jpg') center top / cover no-repeat;
-  opacity: 0.52;
+  background: url('../images/hero-bg.jpg') center 44% / cover no-repeat;
+  opacity: 0.56;
 }
 [data-theme="dark"] body::before,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) body::before {
   background-image: url('../images/hero-bg-dark.jpg');
-  opacity: 0.68;
-  filter: saturate(1.04) brightness(0.96);
+  background-position: center 44%;
+  opacity: 0.72;
+  filter: saturate(1.06) brightness(0.95);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"])) body::before {
     background-image: url('../images/hero-bg-dark.jpg');
-    opacity: 0.68;
-    filter: saturate(1.04) brightness(0.96);
+    background-position: center 44%;
+    opacity: 0.72;
+    filter: saturate(1.06) brightness(0.95);
   }
 }
 .sidebar-desktop, .article-card, .panel-card {
@@ -2959,7 +2961,7 @@ dialog.drawer-dialog .chapter-nav-btn.active {
   border-color: rgba(180, 130, 50, 0.55);
 }
 
-/* Dark Mode (Luminous / Agak Cerah): Bright Soft Sage-Emerald Glass Main vs Warm Luminous Slate-Bronze Sidebar & Drawer */
+/* Dark Mode (Luminous / Agak Cerah): Bright Soft Eucalyptus-Teal Glass Main vs Warm Luminous Slate-Bronze Sidebar & Drawer */
 [data-theme="dark"] .subtopic-card,
 [data-theme="dark"] .article-card,
 [data-theme="dark"] .panel-card,
@@ -2974,8 +2976,8 @@ dialog.drawer-dialog .chapter-nav-btn.active {
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .glossary-card,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .fq-card,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .fq-dash-card {
-  background: linear-gradient(160deg, rgba(32, 86, 68, 0.88) 0%, rgba(26, 72, 57, 0.90) 100%);
-  border-color: rgba(110, 210, 172, 0.24);
+  background: linear-gradient(160deg, rgba(25, 74, 68, 0.88) 0%, rgba(20, 61, 56, 0.90) 100%);
+  border-color: rgba(110, 210, 194, 0.24);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
@@ -3011,8 +3013,8 @@ dialog.drawer-dialog .chapter-nav-btn.active {
   :root:not([data-theme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"])) .glossary-card,
   :root:not([data-theme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"])) .fq-card,
   :root:not([data-theme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"])) .fq-dash-card {
-    background: linear-gradient(160deg, rgba(32, 86, 68, 0.88) 0%, rgba(26, 72, 57, 0.90) 100%);
-    border-color: rgba(110, 210, 172, 0.24);
+    background: linear-gradient(160deg, rgba(25, 74, 68, 0.88) 0%, rgba(20, 61, 56, 0.90) 100%);
+    border-color: rgba(110, 210, 194, 0.24);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
   }

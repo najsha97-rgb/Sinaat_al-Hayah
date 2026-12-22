@@ -1641,7 +1641,7 @@ textarea,
   text-transform: uppercase;
   padding: 2px 9px;
   border-radius: 999px;
-  background: light-dark(rgba(217, 119, 6, 0.14), rgba(250, 204, 21, 0.18));
+  background: light-dark(rgba(217, 119, 6, 0.14), rgba(218, 196, 134, 0.16));
   color: light-dark(#92400e, #fde047);
   border: 1px solid light-dark(rgba(217, 119, 6, 0.35), rgba(250, 204, 21, 0.4));
   margin-bottom: 8px;
@@ -2930,3 +2930,108 @@ body[data-theme="sepia"] .pwa-credit-standalone .pwa-infaq-thanks,
   }
 }
 /* === END_FOOTER_SPLIT_TRANSPARENT_QR_V1 === */
+
+/* === TWO_TONE_MAIN_SIDEBAR_V2_BRIGHT === */
+/* Preserves .chapter-hero / .section-header-card / .summary-* hero-pattern-bg.jpg & topbar woodcarving untouched */
+/* Light Mode (Bright): Pure Pearl Ivory Main Cards vs Soft Warm Champagne-Sandstone Sidebar & Drawer */
+.subtopic-card,
+.article-card,
+.panel-card,
+.quote-card,
+.glossary-card,
+.fq-card,
+.fq-dash-card {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.96) 0%, rgba(252, 251, 246, 0.94) 100%);
+  border-color: rgba(180, 130, 50, 0.22);
+}
+.sidebar-desktop,
+dialog.drawer-dialog {
+  background: linear-gradient(180deg, rgba(246, 239, 224, 0.95) 0%, rgba(239, 230, 210, 0.96) 100%);
+  border-color: rgba(180, 130, 50, 0.30);
+}
+.sidebar-desktop .chapter-nav-btn:hover,
+dialog.drawer-dialog .chapter-nav-btn:hover {
+  background: rgba(255, 255, 255, 0.72);
+}
+.sidebar-desktop .chapter-nav-btn.active,
+dialog.drawer-dialog .chapter-nav-btn.active {
+  background: rgba(255, 252, 245, 0.92);
+  border-color: rgba(180, 130, 50, 0.55);
+}
+
+/* Dark Mode (Luminous / Agak Cerah): Bright Soft Sage-Emerald Glass Main vs Warm Luminous Slate-Bronze Sidebar & Drawer */
+[data-theme="dark"] .subtopic-card,
+[data-theme="dark"] .article-card,
+[data-theme="dark"] .panel-card,
+[data-theme="dark"] .quote-card,
+[data-theme="dark"] .glossary-card,
+[data-theme="dark"] .fq-card,
+[data-theme="dark"] .fq-dash-card,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .subtopic-card,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .article-card,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .panel-card,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .quote-card,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .glossary-card,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fq-card,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fq-dash-card {
+  background: linear-gradient(160deg, rgba(32, 86, 68, 0.88) 0%, rgba(26, 72, 57, 0.90) 100%);
+  border-color: rgba(110, 210, 172, 0.24);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+[data-theme="dark"] .sidebar-desktop,
+[data-theme="dark"] dialog.drawer-dialog,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .sidebar-desktop,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) dialog.drawer-dialog {
+  background: linear-gradient(180deg, rgba(60, 56, 74, 0.90) 0%, rgba(48, 45, 62, 0.92) 100%);
+  border-color: rgba(218, 196, 134, 0.24);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #f8fafc;
+}
+[data-theme="dark"] .sidebar-desktop .chapter-nav-btn:hover,
+[data-theme="dark"] dialog.drawer-dialog .chapter-nav-btn:hover,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .sidebar-desktop .chapter-nav-btn:hover,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) dialog.drawer-dialog .chapter-nav-btn:hover {
+  background: rgba(218, 196, 134, 0.12);
+}
+[data-theme="dark"] .sidebar-desktop .chapter-nav-btn.active,
+[data-theme="dark"] dialog.drawer-dialog .chapter-nav-btn.active,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .sidebar-desktop .chapter-nav-btn.active,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) dialog.drawer-dialog .chapter-nav-btn.active {
+  background: rgba(218, 196, 134, 0.16);
+  border-color: rgba(218, 196, 134, 0.38);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"])) .subtopic-card,
+  :root:not([data-theme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"])) .article-card,
+  :root:not([data-theme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"])) .panel-card,
+  :root:not([data-theme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"])) .quote-card,
+  :root:not([data-theme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"])) .glossary-card,
+  :root:not([data-theme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"])) .fq-card,
+  :root:not([data-theme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"])) .fq-dash-card {
+    background: linear-gradient(160deg, rgba(32, 86, 68, 0.88) 0%, rgba(26, 72, 57, 0.90) 100%);
+    border-color: rgba(110, 210, 172, 0.24);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  :root:not([data-theme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"])) .sidebar-desktop,
+  :root:not([data-theme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"])) dialog.drawer-dialog {
+    background: linear-gradient(180deg, rgba(60, 56, 74, 0.90) 0%, rgba(48, 45, 62, 0.92) 100%);
+    border-color: rgba(218, 196, 134, 0.24);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #f8fafc;
+  }
+  :root:not([data-theme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"])) .sidebar-desktop .chapter-nav-btn:hover,
+  :root:not([data-theme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"])) dialog.drawer-dialog .chapter-nav-btn:hover {
+    background: rgba(218, 196, 134, 0.12);
+  }
+  :root:not([data-theme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"])) .sidebar-desktop .chapter-nav-btn.active,
+  :root:not([data-theme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"])) dialog.drawer-dialog .chapter-nav-btn.active {
+    background: rgba(218, 196, 134, 0.16);
+    border-color: rgba(218, 196, 134, 0.38);
+  }
+}
+/* === END_TWO_TONE_MAIN_SIDEBAR_V2_BRIGHT === */

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ms">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,28 +13,33 @@
       const theme = isDark ? 'dark' : 'light';
       if (m && (saved === 'light' || saved === 'dark')) m.content = saved;
       document.documentElement.setAttribute('data-theme', theme);
-    } catch {}
+    } catch { }
   </script>
   <meta name="theme-color" content="#0c4a3e">
-  <meta name="description" content="Pembaca digital dwibahasa Arab–Melayu, ringkasan eksklusif, 60 mutiara kata hikmah, dan 45 glosari istilah buku Ṣinā‘at al-Ḥayāh karya Muḥammad Aḥmad al-Rāsyid.">
+  <meta name="description"
+    content="Pembaca digital dwibahasa Arab–Melayu, ringkasan eksklusif, 60 mutiara kata hikmah, dan 45 glosari istilah buku Ṣinā‘at al-Ḥayāh karya Muḥammad Aḥmad al-Rāsyid.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sinaat-al-hayah.pages.dev/">
   <meta property="og:title" content="Ṣinā‘at al-Ḥayāh — Membina Kehidupan | Dwibahasa Arab–Melayu">
-  <meta property="og:description" content="Ekosistem pembacaan digital dwibahasa Arab–Melayu (Selari, Arab & Melayu + Suara Arab + Tasykil), ringkasan eksklusif 41 subtajuk, 60 mutiara kata hikmah, dan 45 glosari istilah.">
+  <meta property="og:description"
+    content="Ekosistem pembacaan digital dwibahasa Arab–Melayu (Selari, Arab & Melayu + Suara Arab + Tasykil), ringkasan eksklusif 41 subtajuk, 60 mutiara kata hikmah, dan 45 glosari istilah.">
   <meta property="og:image" content="https://sinaat-al-hayah.pages.dev/icons/icon-512.png">
   <meta property="og:image:type" content="image/png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://sinaat-al-hayah.pages.dev/">
   <meta name="twitter:title" content="Ṣinā‘at al-Ḥayāh — Membina Kehidupan | Dwibahasa Arab–Melayu">
-  <meta name="twitter:description" content="Ekosistem pembacaan digital dwibahasa Arab–Melayu (Selari, Arab & Melayu + Suara Arab + Tasykil), ringkasan eksklusif 41 subtajuk, 60 mutiara kata hikmah, dan 45 glosari istilah.">
+  <meta name="twitter:description"
+    content="Ekosistem pembacaan digital dwibahasa Arab–Melayu (Selari, Arab & Melayu + Suara Arab + Tasykil), ringkasan eksklusif 41 subtajuk, 60 mutiara kata hikmah, dan 45 glosari istilah.">
   <meta name="twitter:image" content="https://sinaat-al-hayah.pages.dev/icons/icon-512.png">
   <title>Ṣinā‘at al-Ḥayāh — Membina Kehidupan | PWA</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap"
+    rel="stylesheet">
   <link rel="icon" type="image/png" href="./icons/favicon.png">
   <link rel="manifest" href="./manifest.json">
-  <link rel="stylesheet" href="./css/style.css?v=40_pbi_light_sd2_tb5">
+  <link rel="stylesheet" href="./css/style.css?v=43_calm1">
   <script defer src="./data/sinaat_data.js"></script>
   <script defer src="./data/sinaat_quotes.js"></script>
   <script defer src="./data/sinaat_glossary.js"></script>
@@ -50,6 +56,7 @@
       --infaq-pill-border: rgba(4, 108, 78, 0.28);
       --infaq-pill-color: #065f46;
     }
+
     [data-theme="sepia"] .pwa-infaq-wrap {
       --infaq-bg: rgba(122, 80, 9, 0.05);
       --infaq-border: rgba(122, 80, 9, 0.25);
@@ -60,6 +67,7 @@
       --infaq-pill-border: rgba(122, 80, 9, 0.28);
       --infaq-pill-color: #6b4306;
     }
+
     [data-theme="dark"] .pwa-infaq-wrap,
     body.dark .pwa-infaq-wrap {
       --infaq-bg: rgba(255, 255, 255, 0.05);
@@ -71,6 +79,7 @@
       --infaq-pill-border: rgba(240, 201, 101, 0.36);
       --infaq-pill-color: #f0c965;
     }
+
     .pwa-infaq-wrap {
       width: 100%;
       margin: 0.9rem auto 0;
@@ -79,6 +88,7 @@
       display: flex;
       justify-content: center;
     }
+
     .pwa-infaq-card {
       width: 100%;
       max-width: 560px;
@@ -93,6 +103,7 @@
       border: 1px solid var(--infaq-border);
       text-align: left;
     }
+
     .pwa-infaq-qr-frame {
       flex: 0 0 auto;
       background: #ffffff !important;
@@ -102,6 +113,7 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
       line-height: 0;
     }
+
     .pwa-infaq-qr-img {
       display: block;
       width: 128px;
@@ -111,11 +123,13 @@
       filter: none !important;
       opacity: 1 !important;
     }
+
     .pwa-infaq-copy {
       display: flex;
       flex-direction: column;
       gap: 0.32rem;
     }
+
     .pwa-infaq-cta {
       margin: 0;
       font-size: 0.98rem;
@@ -123,12 +137,14 @@
       color: var(--infaq-cta);
       line-height: 1.38;
     }
+
     .pwa-infaq-thanks {
       margin: 0;
       font-size: 0.86rem;
       font-style: italic;
       color: var(--infaq-thanks);
     }
+
     .pwa-infaq-pill {
       display: inline-block;
       align-self: flex-start;
@@ -143,6 +159,7 @@
       background: var(--infaq-pill-bg);
       border: 1px solid var(--infaq-pill-border);
     }
+
     .pwa-credit-standalone {
       margin: 1.8rem auto 0;
       padding: 1rem 1.25rem;
@@ -153,33 +170,41 @@
       font-size: 0.86rem;
       color: #4b5750;
     }
+
     [data-theme="dark"] .pwa-credit-standalone,
     body.dark .pwa-credit-standalone {
       border-color: rgba(240, 201, 101, 0.28);
       background: rgba(20, 28, 24, 0.82);
       color: #d3bfa9;
     }
+
     .pwa-credit-standalone .pwa-credit-line {
       margin: 0;
     }
+
     .pwa-credit-standalone .pwa-credit-line strong {
       color: #8d6110;
     }
+
     [data-theme="dark"] .pwa-credit-standalone .pwa-credit-line strong,
     body.dark .pwa-credit-standalone .pwa-credit-line strong {
       color: #f0c965;
     }
+
     @media (max-width: 560px) {
       .pwa-infaq-card {
         flex-direction: column;
         text-align: center;
         padding: 0.95rem 0.85rem;
       }
+
       .pwa-infaq-pill {
         align-self: center;
       }
     }
+
     @media print {
+
       .pwa-infaq-wrap,
       .pwa-credit-standalone {
         display: none !important;
@@ -187,14 +212,21 @@
     }
   </style>
 </head>
+
 <body>
   <a href="#main-content" class="skip-link">Langkau ke kandungan utama</a>
 
   <header class="site-header">
     <div class="header-inner">
       <div class="brand-group">
-        <button type="button" id="btn-mobile-drawer" class="icon-btn mobile-only" aria-label="Buka senarai bab" aria-haspopup="dialog" aria-controls="mobile-drawer-dialog">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <button type="button" id="btn-mobile-drawer" class="icon-btn mobile-only" aria-label="Buka senarai bab"
+          aria-haspopup="dialog" aria-controls="mobile-drawer-dialog">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
         </button>
         <img src="./icons/icon-192.png" alt="" class="brand-logo" width="40" height="40">
         <div class="brand-text">
@@ -204,46 +236,91 @@
       </div>
 
       <div class="header-actions">
-        <button type="button" id="btn-open-search" class="action-pill" aria-haspopup="dialog" aria-controls="search-dialog">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <button type="button" id="btn-open-search" class="action-pill" aria-haspopup="dialog"
+          aria-controls="search-dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
           <span class="btn-label">Cari</span>
         </button>
 
-        <a href="./infografik.html" class="action-pill" title="Buka Infografik Visual &amp; Aliran Siri Buku" style="text-decoration:none;">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+        <a href="./infografik.html" class="action-pill" title="Buka Infografik Visual &amp; Aliran Siri Buku"
+          style="text-decoration:none;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <path d="M3 9h18" />
+            <path d="M9 21V9" />
+          </svg>
           <span class="btn-label">Infografik</span>
         </a>
 
-        <button type="button" id="btn-open-peradaban" class="action-pill" title="Wawasan Ummah Fadhilah &amp; PBI" onclick="openPeradabanModal()">
+        <button type="button" id="btn-open-peradaban" class="action-pill" title="Wawasan Ummah Fadhilah &amp; PBI"
+          onclick="openPeradabanModal()">
           <span style="font-size:1.05rem; line-height:1;">🌍</span>
           <span class="btn-label">Ummah Fadhilah &amp; PBI</span>
         </button>
 
-        <button type="button" id="openTranslitBtn" class="action-pill btn-translit-pill" title="Panduan Kaedah Transliterasi Arab–Rumi Aplikasi" aria-label="Buka Kaedah Transliterasi Arab–Rumi">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+        <button type="button" id="openTranslitBtn" class="action-pill btn-translit-pill"
+          title="Panduan Kaedah Transliterasi Arab–Rumi Aplikasi" aria-label="Buka Kaedah Transliterasi Arab–Rumi">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m5 8 6 6" />
+            <path d="m4 14 6-6 2-3" />
+            <path d="M2 5h12" />
+            <path d="M7 2h1" />
+            <path d="m22 22-5-10-5 10" />
+            <path d="M14 18h6" />
+          </svg>
           <span class="btn-label">Transliterasi</span>
         </button>
 
-        <button type="button" id="btn-open-bookmarks" class="action-pill" aria-haspopup="dialog" aria-controls="bookmarks-dialog">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        <button type="button" id="btn-open-bookmarks" class="action-pill" aria-haspopup="dialog"
+          aria-controls="bookmarks-dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+          </svg>
           <span class="btn-label">Penanda</span>
           <span id="bookmark-count" class="badge-count" hidden>0</span>
         </button>
 
-        <button type="button" id="btn-theme-toggle" class="icon-btn" aria-label="Tukar tema warna" aria-pressed="false" title="Tukar mod terang/gelap">
-          <svg id="icon-sun" class="theme-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-          <svg id="icon-moon" class="theme-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <button type="button" id="btn-theme-toggle" class="icon-btn" aria-label="Tukar tema warna" aria-pressed="false"
+          title="Tukar mod terang/gelap">
+          <svg id="icon-sun" class="theme-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+          <svg id="icon-moon" class="theme-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
         </button>
       </div>
     </div>
 
     <nav class="tabs-nav" aria-label="Bahagian Ekosistem Buku">
       <div class="tabs-bar" focusgroup="tablist nomemory" role="tablist" aria-label="Mod Kandungan">
-        <button type="button" role="tab" id="tab-reader" aria-controls="panel-reader" aria-selected="true">Teks Penuh</button>
-        <button type="button" role="tab" id="tab-summary" aria-controls="panel-summary" aria-selected="false">Ringkasan Eksklusif</button>
-        <button type="button" role="tab" id="tab-quotes" aria-controls="panel-quotes" aria-selected="false">Mutiara Hikmah <span class="tab-badge">60</span></button>
-        <button type="button" role="tab" id="tab-glossary" aria-controls="panel-glossary" aria-selected="false">Glosari Istilah <span class="tab-badge">45</span></button>
-        <button type="button" role="tab" id="tab-quiz" aria-controls="panel-quiz" aria-selected="false">Kuiz Pengukuhan <span class="tab-badge">84</span></button>
+        <button type="button" role="tab" id="tab-reader" aria-controls="panel-reader" aria-selected="true">Teks
+          Penuh</button>
+        <button type="button" role="tab" id="tab-summary" aria-controls="panel-summary" aria-selected="false">Ringkasan
+          Eksklusif</button>
+        <button type="button" role="tab" id="tab-quotes" aria-controls="panel-quotes" aria-selected="false">Mutiara
+          Hikmah <span class="tab-badge">60</span></button>
+        <button type="button" role="tab" id="tab-glossary" aria-controls="panel-glossary" aria-selected="false">Glosari
+          Istilah <span class="tab-badge">45</span></button>
+        <button type="button" role="tab" id="tab-quiz" aria-controls="panel-quiz" aria-selected="false">Kuiz Pengukuhan
+          <span class="tab-badge">84</span></button>
       </div>
     </nav>
   </header>
@@ -255,7 +332,9 @@
         <div class="cover-meta">
           <p class="cover-author">Muḥammad Aḥmad al-Rāsyid</p>
           <p class="cover-stats" id="sidebar-stats">11 bahagian · 41 subtajuk · 89 nota kaki</p>
-          <p style="margin:4px 0 0;font-size:0.75rem;color:var(--ink-secondary);">Suntingan &amp; susunan web-PWA: <strong style="color:var(--accent-gold);">@Nagieb.SY</strong></p>
+          <p style="margin:4px 0 0;font-size:0.75rem;color:var(--ink-secondary);">Suntingan &amp; susunan web-PWA:
+            <strong style="color:var(--accent-gold);">@Nagieb.SY</strong>
+          </p>
         </div>
       </div>
 
@@ -272,14 +351,18 @@
               <span id="reader-badge" class="chapter-kicker">MUKADIMAH</span>
               <div class="hero-controls">
                 <button type="button" id="btn-bookmark-current" class="chip-btn" aria-pressed="false">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    aria-hidden="true">
+                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                  </svg>
                   <span>Tandai Bab</span>
                 </button>
               </div>
             </div>
             <h1 id="reader-chapter-title" class="chapter-title">Memuatkan buku...</h1>
             <p id="reader-chapter-ar" class="chapter-title-ar" lang="ar" dir="rtl"></p>
-            <p style="margin:4px 0 8px;font-size:0.82rem;color:var(--ink-secondary);">✍️ Suntingan dan susunan web-PWA oleh: <strong style="color:var(--accent-gold);">@Nagieb.SY</strong></p>
+            <p style="margin:4px 0 8px;font-size:0.82rem;color:var(--ink-secondary);">✍️ Suntingan dan susunan web-PWA
+              oleh: <strong style="color:var(--accent-gold);">@Nagieb.SY</strong></p>
 
             <div class="reader-toolbar">
               <div class="toolbar-group" role="group" aria-label="Mod paparan bahasa">
@@ -295,8 +378,10 @@
               </div>
 
               <div class="toolbar-group" role="group" aria-label="Kawalan Teks Arab">
-                <button type="button" id="btn-toggle-tasykil" class="mode-btn active" aria-pressed="true" title="Hidupkan atau sembunyikan baris tasykil Arab">Tasykil: HIDUP</button>
-                <button type="button" id="btn-speak-subtopic" class="mode-btn" title="Dengar bacaan teks Arab subtajuk ini (TTS Arab)">🔊 Dengar Arab</button>
+                <button type="button" id="btn-toggle-tasykil" class="mode-btn active" aria-pressed="true"
+                  title="Hidupkan atau sembunyikan baris tasykil Arab">Tasykil: HIDUP</button>
+                <button type="button" id="btn-speak-subtopic" class="mode-btn"
+                  title="Dengar bacaan teks Arab subtajuk ini (TTS Arab)">🔊 Dengar Arab</button>
               </div>
 
               <div class="toolbar-group">
@@ -309,7 +394,8 @@
           <div id="ar-voice-bar" class="ar-voice-bar" hidden></div>
 
           <div id="missing-scan-banner" class="notice-banner" hidden>
-            <strong>Nota Integriti Sumber:</strong> Bahagian akhir Bab 6 pada imbasan naskhah asal (halaman 132–133) tiada dalam sumber digital dan kekal ditanda secara amanah tanpa rekaan teks.
+            <strong>Nota Integriti Sumber:</strong> Bahagian akhir Bab 6 pada imbasan naskhah asal (halaman 132–133)
+            tiada dalam sumber digital dan kekal ditanda secara amanah tanpa rekaan teks.
           </div>
 
           <div id="reader-content" class="reader-stream"></div>
@@ -318,13 +404,17 @@
 
           <nav class="chapter-pager" aria-label="Navigasi antara subtajuk dan bab">
             <button type="button" id="btn-prev-item" class="pager-card pager-prev">
-              <svg class="pager-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+              <svg class="pager-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
               <span class="pager-text">
                 <span class="pager-kicker">SEBELUMNYA</span>
                 <span id="prev-item-title" class="pager-title">—</span>
               </span>
             </button>
-            <button type="button" id="btn-home-frontpage" class="pager-card pager-home js-home-btn" title="Kembali ke Paparan Utama (Home)">
+            <button type="button" id="btn-home-frontpage" class="pager-card pager-home js-home-btn"
+              title="Kembali ke Paparan Utama (Home)">
               <span class="pager-title">🏠 Home</span>
             </button>
             <button type="button" id="btn-next-item" class="pager-card pager-next">
@@ -332,7 +422,10 @@
                 <span class="pager-kicker">SETERUSNYA</span>
                 <span id="next-item-title" class="pager-title">—</span>
               </span>
-              <svg class="pager-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+              <svg class="pager-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
             </button>
           </nav>
         </div>
@@ -349,13 +442,13 @@
             <div class="toolbar-group" role="group" aria-label="Skop ringkasan">
               <button type="button" class="scope-btn active" data-scope="chapter">Keseluruhan Bab</button>
               <button type="button" class="scope-btn" data-scope="subtopic">Subtajuk Spesifik</button>
-              <a href="./pdf/Ringkasan_Eksklusif_Sinaat_al_Hayah.pdf" download="Ringkasan_Eksklusif_Sinaat_al_Hayah.pdf" class="scope-btn" style="text-decoration:none; display:inline-flex; align-items:center; gap:4px;" title="Muat Turun Ringkasan Eksklusif PDF">📥 PDF</a>
             </div>
           </div>
 
           <div id="summary-content" class="summary-stack"></div>
           <div class="panel-bottom-home">
-            <button type="button" class="pager-card pager-home js-home-btn" title="Kembali ke Paparan Utama (Home)">🏠 Home</button>
+            <button type="button" class="pager-card pager-home js-home-btn" title="Kembali ke Paparan Utama (Home)">🏠
+              Home</button>
           </div>
         </div>
       </div>
@@ -386,7 +479,8 @@
           <p id="quotes-count-info" class="results-meta"></p>
           <div id="quotes-grid" class="cards-grid"></div>
           <div class="panel-bottom-home">
-            <button type="button" class="pager-card pager-home js-home-btn" title="Kembali ke Paparan Utama (Home)">🏠 Home</button>
+            <button type="button" class="pager-card pager-home js-home-btn" title="Kembali ke Paparan Utama (Home)">🏠
+              Home</button>
           </div>
         </div>
       </div>
@@ -405,13 +499,15 @@
                 <option value="all">Semua Bahagian</option>
               </select>
               <label for="glossary-search" class="visually-hidden">Cari istilah glosari</label>
-              <input type="search" id="glossary-search" class="filter-input" placeholder="Cari istilah Arab atau Melayu...">
+              <input type="search" id="glossary-search" class="filter-input"
+                placeholder="Cari istilah Arab atau Melayu...">
             </div>
           </div>
           <p id="glossary-count-info" class="results-meta"></p>
           <div id="glossary-grid" class="glossary-list"></div>
           <div class="panel-bottom-home">
-            <button type="button" class="pager-card pager-home js-home-btn" title="Kembali ke Paparan Utama (Home)">🏠 Home</button>
+            <button type="button" class="pager-card pager-home js-home-btn" title="Kembali ke Paparan Utama (Home)">🏠
+              Home</button>
           </div>
         </div>
       </div>
@@ -426,7 +522,8 @@
             </div>
             <div class="fq-head-actions">
               <span id="quizScorePill" class="fq-score-pill">Keseluruhan: 0 / 84 (0%)</span>
-              <button type="button" class="fq-btn is-locked" id="btnQuizSchemaToggle" aria-disabled="true">🔒 Skema Jawapan</button>
+              <button type="button" class="fq-btn is-locked" id="btnQuizSchemaToggle" aria-disabled="true">🔒 Skema
+                Jawapan</button>
             </div>
           </div>
           <div id="quizDashboard" class="fq-dash"></div>
@@ -434,17 +531,21 @@
           <div id="quizSchemaBox" hidden></div>
           <div id="quizContainer" class="fq-list"></div>
           <div class="panel-bottom-home">
-            <button type="button" class="pager-card pager-home js-home-btn" title="Kembali ke Paparan Utama (Home)">🏠 Home</button>
+            <button type="button" class="pager-card pager-home js-home-btn" title="Kembali ke Paparan Utama (Home)">🏠
+              Home</button>
           </div>
         </div>
       </div>
-        <footer class="pwa-credit-footer pwa-credit-standalone"><div class="pwa-credit-band">
-      <p class="pwa-credit-line">✍️ Suntingan dan susunan web-PWA oleh: <strong>@Nagieb.SY</strong></p>
-      </div>
-<div class="pwa-infaq-wrap">
+      <footer class="pwa-credit-footer pwa-credit-standalone">
+        <div class="pwa-credit-band">
+          <p class="pwa-credit-line">✍️ Suntingan dan susunan web-PWA oleh: <strong>@Nagieb.SY</strong></p>
+        </div>
+        <div class="pwa-infaq-wrap">
           <div class="pwa-infaq-card">
             <div class="pwa-infaq-qr-frame">
-              <img src="./images/qr-infaq-duitnow.jpg" alt="Kod QR DuitNow — Infaq &amp; Menyumbang Untuk Pembangunan Web" width="128" height="136" class="pwa-infaq-qr-img" loading="lazy" />
+              <img src="./images/qr-infaq-duitnow.jpg"
+                alt="Kod QR DuitNow — Infaq &amp; Menyumbang Untuk Pembangunan Web" width="128" height="136"
+                class="pwa-infaq-qr-img" loading="lazy" />
             </div>
             <div class="pwa-infaq-copy">
               <p class="pwa-infaq-cta">“Infaq &amp; Menyumbang Untuk Pembangunan Web”</p>
@@ -453,15 +554,16 @@
             </div>
           </div>
         </div>
-    </footer>
-  </main>
+      </footer>
+    </main>
   </div>
 
   <!-- MOBILE DRAWER DIALOG -->
   <dialog id="mobile-drawer-dialog" class="drawer-dialog" closedby="any" aria-labelledby="drawer-dialog-title">
     <div class="dialog-header">
       <h2 id="drawer-dialog-title">Senarai Bab &amp; Bahagian</h2>
-      <button type="button" class="dialog-close-btn" data-close-dialog="mobile-drawer-dialog" aria-label="Tutup senarai bab">&times;</button>
+      <button type="button" class="dialog-close-btn" data-close-dialog="mobile-drawer-dialog"
+        aria-label="Tutup senarai bab">&times;</button>
     </div>
     <div class="drawer-body">
       <ul id="mobile-chapter-list" class="chapter-nav-list"></ul>
@@ -472,7 +574,8 @@
   <dialog id="footnote-dialog" class="app-dialog" closedby="any" aria-labelledby="fn-dialog-title">
     <div class="dialog-header">
       <h2 id="fn-dialog-title">Nota Kaki</h2>
-      <button type="button" class="dialog-close-btn" data-close-dialog="footnote-dialog" aria-label="Tutup nota kaki">&times;</button>
+      <button type="button" class="dialog-close-btn" data-close-dialog="footnote-dialog"
+        aria-label="Tutup nota kaki">&times;</button>
     </div>
     <div id="fn-dialog-body" class="dialog-body"></div>
   </dialog>
@@ -481,12 +584,14 @@
   <dialog id="search-dialog" class="app-dialog app-dialog--wide" closedby="any" aria-labelledby="search-dialog-title">
     <div class="dialog-header">
       <h2 id="search-dialog-title">Carian Seluruh Buku</h2>
-      <button type="button" class="dialog-close-btn" data-close-dialog="search-dialog" aria-label="Tutup carian">&times;</button>
+      <button type="button" class="dialog-close-btn" data-close-dialog="search-dialog"
+        aria-label="Tutup carian">&times;</button>
     </div>
     <div class="dialog-body">
       <div class="search-bar-box">
         <label for="global-search-input" class="visually-hidden">Kata kunci carian</label>
-        <input type="search" id="global-search-input" class="filter-input search-input-lg" placeholder="Taip perkataan Arab, Melayu, mutiara, atau istilah...">
+        <input type="search" id="global-search-input" class="filter-input search-input-lg"
+          placeholder="Taip perkataan Arab, Melayu, mutiara, atau istilah...">
       </div>
       <div id="global-search-results" class="search-results-list"></div>
     </div>
@@ -496,31 +601,42 @@
   <dialog id="bookmarks-dialog" class="app-dialog" closedby="any" aria-labelledby="bookmarks-dialog-title">
     <div class="dialog-header">
       <h2 id="bookmarks-dialog-title">Penanda Bacaan Disimpan</h2>
-      <button type="button" class="dialog-close-btn" data-close-dialog="bookmarks-dialog" aria-label="Tutup penanda">&times;</button>
+      <button type="button" class="dialog-close-btn" data-close-dialog="bookmarks-dialog"
+        aria-label="Tutup penanda">&times;</button>
     </div>
     <div id="bookmarks-list-body" class="dialog-body"></div>
   </dialog>
 
   <!-- PERADABAN & UMMAH FADHILAH MODAL -->
-  <div class="peradaban-modal-overlay" id="modalPeradabanSpotlight" style="display: none;" onclick="if(event.target===this)closePeradabanModal()">
+  <div class="peradaban-modal-overlay" id="modalPeradabanSpotlight" style="display: none;"
+    onclick="if(event.target===this)closePeradabanModal()">
     <div class="peradaban-modal-box" role="dialog" aria-modal="true" aria-labelledby="peradaban-title">
       <div class="peradaban-modal-header">
         <div class="peradaban-modal-badge">🌍 WAWASAN 100 TAHUN KEDUA (PBI)</div>
-        <button type="button" class="dialog-close-btn" onclick="closePeradabanModal()" aria-label="Tutup">&times;</button>
+        <button type="button" class="dialog-close-btn" onclick="closePeradabanModal()"
+          aria-label="Tutup">&times;</button>
       </div>
 
       <div class="peradaban-modal-body">
         <div style="margin-bottom: 4px;">
-          <h2 id="peradaban-title" style="margin: 0; font-size: 1.35rem; font-weight: 800; color: light-dark(#0369a1, #7dd3fc);">Ummah Fadhilah, Kuasa Nasional &amp; Peradaban Baru Islam</h2>
-          <p style="margin: 4px 0 0; font-size: 0.85rem; color: var(--ink-secondary);">Sumbangan Buku Membina Kehidupan (Ṣinā‘at al-Ḥayāh) Sebagai Jurutera Tamadun &amp; Formula Kelayakan Haraki</p>
+          <h2 id="peradaban-title"
+            style="margin: 0; font-size: 1.35rem; font-weight: 800; color: light-dark(#0369a1, #7dd3fc);">Ummah
+            Fadhilah, Kuasa Nasional &amp; Peradaban Baru Islam</h2>
+          <p style="margin: 4px 0 0; font-size: 0.85rem; color: var(--ink-secondary);">Sumbangan Buku Membina Kehidupan
+            (Ṣinā‘at al-Ḥayāh) Sebagai Jurutera Tamadun &amp; Formula Kelayakan Haraki</p>
         </div>
 
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:12px;background:light-dark(#f0f9ff, rgba(15, 23, 42, 0.7));border:1px solid light-dark(rgba(2, 132, 199, 0.35), rgba(56, 189, 248, 0.35));">
+        <div
+          style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:12px;background:light-dark(#f0f9ff, rgba(15, 23, 42, 0.7));border:1px solid light-dark(rgba(2, 132, 199, 0.35), rgba(56, 189, 248, 0.35));">
           <div>
-            <div style="font-size:0.86rem;font-weight:800;color:light-dark(#0369a1, #7dd3fc);">📕 Dokumen Am: Gagasan Ummah Fadhilah, Kuasa Nasional &amp; PBI</div>
-            <div style="font-size:0.78rem;color:var(--ink-secondary);margin-top:2px;">Kerangka tasawur strategik &amp; 8 Tonggak Kuasa Watan 100 Tahun Kedua (PDF, 425 KB).</div>
+            <div style="font-size:0.86rem;font-weight:800;color:light-dark(#0369a1, #7dd3fc);">📕 Dokumen Am: Gagasan
+              Ummah Fadhilah, Kuasa Nasional &amp; PBI</div>
+            <div style="font-size:0.78rem;color:var(--ink-secondary);margin-top:2px;">Kerangka tasawur strategik &amp; 8
+              Tonggak Kuasa Watan 100 Tahun Kedua (PDF, 425 KB).</div>
           </div>
-          <a href="./Gagasan_Ummah_Fadhilah_Kuasa_Nasional_dan_PBI.pdf" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:9px;background:light-dark(#0369a1, #0284c7);color:#ffffff;font-weight:700;font-size:0.84rem;text-decoration:none;flex-shrink:0;">📕 Buka Dokumen Am (.pdf)</a>
+          <a href="./Gagasan_Ummah_Fadhilah_Kuasa_Nasional_dan_PBI.pdf" target="_blank" rel="noopener"
+            style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:9px;background:light-dark(#0369a1, #0284c7);color:#ffffff;font-weight:700;font-size:0.84rem;text-decoration:none;flex-shrink:0;">📕
+            Buka Dokumen Am (.pdf)</a>
         </div>
 
         <!-- 1. Kedudukan Strategik -->
@@ -528,21 +644,31 @@
           <div class="peradaban-card-header">
             <span class="peradaban-card-icon">🧭</span>
             <div>
-              <h3 style="margin:0; font-size:1.05rem; font-weight:700; color: light-dark(#0369a1, #7dd3fc);">Trajektori 5 Fasa Pemikiran al-Rāsyid &amp; Kedudukan Ṣinā‘at al-Ḥayāh</h3>
-              <span style="font-size:0.75rem; color: light-dark(#b45309, #fde047); font-weight:600;">Jambatan Pembina Kehidupan Sebelum Fasa Teorisasi Perubahan</span>
+              <h3 style="margin:0; font-size:1.05rem; font-weight:700; color: light-dark(#0369a1, #7dd3fc);">Trajektori
+                5 Fasa Pemikiran al-Rāsyid &amp; Kedudukan Ṣinā‘at al-Ḥayāh</h3>
+              <span style="font-size:0.75rem; color: light-dark(#b45309, #fde047); font-weight:600;">Jambatan Pembina
+                Kehidupan Sebelum Fasa Teorisasi Perubahan</span>
             </div>
           </div>
           <p class="peradaban-desc-text">
-            Pemikiran al-Rāsyid berkembang secara berperingkat: bermula dengan <strong>Tetralogi Asas</strong> (<em>Al-Muntalaq, Al-‘Awā’iq, Al-Raqā’iq, Al-Masār</em>), diperkukuh dengan <strong>Manhajiyyah al-Tarbiyah al-Da‘wiyyah</strong> (sistem kurikulum kader), disusuli karya penting ini: <strong>Ṣinā‘at al-Ḥayāh</strong> (2004) sebagai <em>jurutera tamadun</em>, kemudian kematangan fiqh siyasah dalam <strong>Uṣūl al-Iftā' wa al-Ijtihād</strong> (4 jilid), sehinggalah terbitnya mahakarya akhir hayat beliau: <strong>Tanẓīr al-Taghyīr</strong> (Teorisasi Perubahan, 2012).
+            Pemikiran al-Rāsyid berkembang secara berperingkat: bermula dengan <strong>Tetralogi Asas</strong>
+            (<em>Al-Muntalaq, Al-‘Awā’iq, Al-Raqā’iq, Al-Masār</em>), diperkukuh dengan <strong>Manhajiyyah al-Tarbiyah
+              al-Da‘wiyyah</strong> (sistem kurikulum kader), disusuli karya penting ini: <strong>Ṣinā‘at
+              al-Ḥayāh</strong> (2004) sebagai <em>jurutera tamadun</em>, kemudian kematangan fiqh siyasah dalam
+            <strong>Uṣūl al-Iftā' wa al-Ijtihād</strong> (4 jilid), sehinggalah terbitnya mahakarya akhir hayat beliau:
+            <strong>Tanẓīr al-Taghyīr</strong> (Teorisasi Perubahan, 2012).
           </p>
           <p class="peradaban-desc-text" style="margin-top: 6px;">
-            Justeru, <strong>Ṣinā‘at al-Ḥayāh</strong> ialah prasyarat mutlak: umat tidak mampu melaksanakan peralihan kuasa dan perubahan sistemik (<em>Tanẓīr al-Taghyīr</em>) tanpa terlebih dahulu melahirkan pasukan pembina berdaya saing (<em>al-akiffā'</em>) yang menguasai formula <strong>Harta, Ilmu, dan Keindahan</strong>.
+            Justeru, <strong>Ṣinā‘at al-Ḥayāh</strong> ialah prasyarat mutlak: umat tidak mampu melaksanakan peralihan
+            kuasa dan perubahan sistemik (<em>Tanẓīr al-Taghyīr</em>) tanpa terlebih dahulu melahirkan pasukan pembina
+            berdaya saing (<em>al-akiffā'</em>) yang menguasai formula <strong>Harta, Ilmu, dan Keindahan</strong>.
           </p>
         </div>
 
         <!-- 2. Lima Teras Sumbangan Operasi -->
         <div>
-          <h3 style="font-size:1rem; font-weight:800; color: var(--ink-primary); margin:0 0 10px; display:flex; align-items:center; gap:8px;">
+          <h3
+            style="font-size:1rem; font-weight:800; color: var(--ink-primary); margin:0 0 10px; display:flex; align-items:center; gap:8px;">
             <span>📌</span> <span>Lima Teras Sumbangan Operasi Ṣinā‘at al-Ḥayāh</span>
           </h3>
 
@@ -556,7 +682,8 @@
                 </div>
               </div>
               <p class="peradaban-desc-text">
-                Menolak pasif dan fatalisme; membekalkan da'i dengan <strong>Sabar yang Indah, Ilmu yang Mantap, Harta yang Melimpah, dan Keindahan yang Mempesona</strong>.
+                Menolak pasif dan fatalisme; membekalkan da'i dengan <strong>Sabar yang Indah, Ilmu yang Mantap, Harta
+                  yang Melimpah, dan Keindahan yang Mempesona</strong>.
               </p>
             </div>
 
@@ -569,7 +696,8 @@
                 </div>
               </div>
               <p class="peradaban-desc-text">
-                Model organisasi berasaskan nukleus fikrah, kapasiti orbit &le; 90 elektron aktif untuk mengelakkan pereputan dalaman, dan pakatan strategik yang memelihara jati diri.
+                Model organisasi berasaskan nukleus fikrah, kapasiti orbit &le; 90 elektron aktif untuk mengelakkan
+                pereputan dalaman, dan pakatan strategik yang memelihara jati diri.
               </p>
             </div>
 
@@ -582,7 +710,8 @@
                 </div>
               </div>
               <p class="peradaban-desc-text">
-                Model 20 Juta Populasi &rarr; 500k Elit &rarr; 250k Sasaran &rarr; <strong>1,000–3,000 Pasukan Pembina Khusus</strong> (Ulama Fiqh, Pemikir, Orator, Sasterawan, Falak, Doktor).
+                Model 20 Juta Populasi &rarr; 500k Elit &rarr; 250k Sasaran &rarr; <strong>1,000–3,000 Pasukan Pembina
+                  Khusus</strong> (Ulama Fiqh, Pemikir, Orator, Sasterawan, Falak, Doktor).
               </p>
             </div>
 
@@ -595,7 +724,8 @@
                 </div>
               </div>
               <p class="peradaban-desc-text">
-                Melahirkan golongan layak berdaya saing: integriti ekonomi pasar, penguasaan teleskop dan pisau bedah, serta estetika arsitektur dan seni khat penakluk jiwa.
+                Melahirkan golongan layak berdaya saing: integriti ekonomi pasar, penguasaan teleskop dan pisau bedah,
+                serta estetika arsitektur dan seni khat penakluk jiwa.
               </p>
             </div>
 
@@ -608,7 +738,8 @@
                 </div>
               </div>
               <p class="peradaban-desc-text">
-                Nisbah 1,000 kesatria memandu 20,000 pengikut, dominasi berpaksi Palestin, jambatan sosial khidmat marhaen, dan 10 benteng kawalan mutu fikrah.
+                Nisbah 1,000 kesatria memandu 20,000 pengikut, dominasi berpaksi Palestin, jambatan sosial khidmat
+                marhaen, dan 10 benteng kawalan mutu fikrah.
               </p>
             </div>
           </div>
@@ -616,7 +747,8 @@
 
         <!-- 3. Pemetaan 8 Tonggak Kuasa Nasional -->
         <div>
-          <h3 style="font-size:1rem; font-weight:800; color: var(--ink-primary); margin:0 0 10px; display:flex; align-items:center; gap:8px;">
+          <h3
+            style="font-size:1rem; font-weight:800; color: var(--ink-primary); margin:0 0 10px; display:flex; align-items:center; gap:8px;">
             <span>🏛️</span> <span>Pemetaan dengan Lapan (8) Tonggak Kuasa Nasional</span>
           </h3>
 
@@ -676,12 +808,17 @@
         </div>
 
         <!-- 4. Wawasan PBI: Wasiat Dwi-Paksi -->
-        <div style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(2, 132, 199, 0.15) 100%); border: 1px solid light-dark(#10b981, #34d399); border-radius: 14px; padding: 16px 20px;">
-          <h4 style="margin: 0 0 6px; font-size: 0.98rem; font-weight: 800; color: light-dark(#065f46, #6ee7b7); display:flex; align-items:center; gap:8px;">
+        <div
+          style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(2, 132, 199, 0.15) 100%); border: 1px solid light-dark(#10b981, #34d399); border-radius: 14px; padding: 16px 20px;">
+          <h4
+            style="margin: 0 0 6px; font-size: 0.98rem; font-weight: 800; color: light-dark(#065f46, #6ee7b7); display:flex; align-items:center; gap:8px;">
             <span>🚀</span> <span>Wawasan 100 Tahun Kedua Menuju Peradaban Baru Islam (PBI)</span>
           </h4>
           <p class="peradaban-desc-text" style="margin: 0;">
-            Pengarang menutup karyanya dengan <strong>Wasiat Dwi-Paksi</strong>: memadukan <strong>Takwa kepada Allah SWT (Paksi Ruhiyyah)</strong> dengan <strong>Membina Kehidupan (Paksi Ketamadunan)</strong>. 12 Pembaharuan Teori Haraki menjadi peta jalan bagi generasi 2026 ke hadapan untuk bangkit menegakkan kepimpinan adil dan peradaban yang diredai Allah Taala.
+            Pengarang menutup karyanya dengan <strong>Wasiat Dwi-Paksi</strong>: memadukan <strong>Takwa kepada Allah
+              SWT (Paksi Ruhiyyah)</strong> dengan <strong>Membina Kehidupan (Paksi Ketamadunan)</strong>. 12
+            Pembaharuan Teori Haraki menjadi peta jalan bagi generasi 2026 ke hadapan untuk bangkit menegakkan
+            kepimpinan adil dan peradaban yang diredai Allah Taala.
           </p>
         </div>
       </div>
@@ -701,7 +838,8 @@
   <dialog id="translitModal" class="app-dialog translit-dialog" closedby="any" aria-labelledby="translitModalTitle">
     <div class="dialog-header">
       <h2 id="translitModalTitle">Kaedah Transliterasi Arab–Rumi Aplikasi</h2>
-      <button type="button" class="dialog-close-btn" id="closeTranslitModal" aria-label="Tutup Kaedah Transliterasi">&times;</button>
+      <button type="button" class="dialog-close-btn" id="closeTranslitModal"
+        aria-label="Tutup Kaedah Transliterasi">&times;</button>
     </div>
     <div id="translitModalBody" class="dialog-body translit-modal-body"></div>
     <div class="translit-dialog-foot">
@@ -713,4 +851,5 @@
   <div id="toast-live" class="toast-banner" role="status" aria-live="polite" hidden></div>
   <script defer src="./js/baqarah-player.js?v=1"></script>
 </body>
+
 </html>

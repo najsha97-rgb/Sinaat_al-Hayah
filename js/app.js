@@ -2792,5 +2792,42 @@
     }
   }
 
+
+  // === STANDARD MOD FOKUS BACAAN (F / Esc) ===
+  (function initStandardFocusMode() {
+    const KEY = 'sinaat_focus_mode';
+    const btn = document.getElementById('focusModeBtn');
+    function applyFocus(on) {
+      document.body.classList.toggle('focus-mode', !!on);
+      if (btn) {
+        btn.classList.toggle('active', !!on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        btn.textContent = on ? '🎯 Keluar Fokus' : '🎯 Fokus';
+      }
+      try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (_) {}
+    }
+    if (btn) {
+      btn.addEventListener('click', () => {
+        applyFocus(!document.body.classList.contains('focus-mode'));
+      });
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && document.body.classList.contains('focus-mode')) {
+        applyFocus(false);
+        return;
+      }
+      if (e.key && e.key.toLowerCase() === 'f' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        const tag = (e.target && e.target.tagName || '').toLowerCase();
+        if (tag !== 'input' && tag !== 'textarea' && tag !== 'select' && !e.target?.isContentEditable) {
+          e.preventDefault();
+          applyFocus(!document.body.classList.contains('focus-mode'));
+        }
+      }
+    });
+    try {
+      if (localStorage.getItem(KEY) === '1') applyFocus(true);
+    } catch (_) {}
+  })();
+
   document.addEventListener('DOMContentLoaded', init);
 })();

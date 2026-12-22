@@ -3,7 +3,7 @@
  * Perlindungan Penuh Navigasi Bersih (Clean URLs) & Keserasian Pelayan Tempatan / Cloudflare Pages
  */
 
-const CACHE_NAME = 'sinaat-pwa-v43-calm1';
+const CACHE_NAME = 'sinaat-pwa-v44-fokus1';
 const ASSETS_TO_CACHE = [
   './images/qr-infaq-duitnow.jpg',
   './',
@@ -12,8 +12,8 @@ const ASSETS_TO_CACHE = [
   './images/hero-bg.jpg',
   './images/hero-bg-dark.jpg',
   './images/hero-pattern-bg.jpg',
-  './css/style.css?v=43_calm1',
-  './js/app.js?v=39_translit_r2',
+  './css/style.css?v=44_fokus1',
+  './js/app.js?v=44_fokus1',
   './data/sinaat_data.js',
   './data/sinaat_data.json',
   './data/sinaat_quotes.js',

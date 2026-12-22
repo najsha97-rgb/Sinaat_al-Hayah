@@ -3035,3 +3035,30 @@ dialog.drawer-dialog .chapter-nav-btn.active {
   }
 }
 /* === END_TWO_TONE_MAIN_SIDEBAR_V2_BRIGHT === */
+
+/* === STANDARD_FOCUS_MODE_V1 === */
+body.focus-mode .sidebar-desktop,
+body.focus-mode .tabs-nav,
+body.focus-mode .chapter-hero,
+body.focus-mode .pwa-credit-footer {
+  display: none !important;
+}
+body.focus-mode .main-workspace {
+  margin-left: 0 !important;
+  width: 100% !important;
+  max-width: 980px !important;
+  margin-inline: auto !important;
+}
+#focusModeBtn {
+  width: auto !important;
+  padding: 0 11px !important;
+  font-size: 0.84rem !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+}
+#focusModeBtn.active {
+  background: #0f766e !important;
+  color: #ffffff !important;
+  border-color: #14b8a6 !important;
+}
+/* === END_STANDARD_FOCUS_MODE_V1 === */

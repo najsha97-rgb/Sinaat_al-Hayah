@@ -211,6 +211,167 @@
       }
     }
   </style>
+
+  <style id="pwa-infaq-modal-style">
+    .pwa-infaq-trigger-pill {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--infaq-border, rgba(148, 106, 24, 0.34));
+      background: var(--infaq-bg, rgba(4, 108, 78, 0.05));
+      color: var(--infaq-cta, #8d6110);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+    .pwa-infaq-trigger-pill:hover {
+      transform: translateY(-1px);
+      background: var(--infaq-pill-bg, rgba(4, 108, 78, 0.12));
+      border-color: var(--infaq-cta, #8d6110);
+    }
+    .pwa-infaq-seed-badge,
+    .pwa-infaq-buddy-qr {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .pwa-infaq-seed-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: rgba(5, 150, 105, 0.14);
+      color: #047857;
+    }
+    [data-theme="dark"] .pwa-infaq-seed-badge,
+    body.dark .pwa-infaq-seed-badge,
+    body.dark-theme .pwa-infaq-seed-badge {
+      background: rgba(16, 185, 129, 0.18);
+      color: #34d399;
+    }
+    .pwa-infaq-buddy-qr {
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--infaq-pill-bg, rgba(4, 108, 78, 0.10));
+      border: 1px solid var(--infaq-pill-border, rgba(4, 108, 78, 0.28));
+      color: var(--infaq-pill-color, #065f46);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .pwa-infaq-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(5px);
+    }
+    .pwa-infaq-modal-backdrop.open {
+      display: flex;
+    }
+    .pwa-infaq-modal-dialog {
+      width: 100%;
+      max-width: 420px;
+      border-radius: 18px;
+      padding: 22px 20px;
+      background: #ffffff;
+      border: 1px solid rgba(6, 95, 70, 0.28);
+      color: #0f172a;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    [data-theme="dark"] .pwa-infaq-modal-dialog,
+    body.dark .pwa-infaq-modal-dialog,
+    body.dark-theme .pwa-infaq-modal-dialog,
+    :root:not([data-theme="light"]):not([data-theme="sepia"]) body.dark .pwa-infaq-modal-dialog {
+      background: #102033;
+      border-color: rgba(240, 201, 101, 0.36);
+      color: #f8fafc;
+    }
+    .pwa-infaq-modal-dialog .pwa-infaq-qr-frame {
+      background: #ffffff !important;
+      padding: 8px;
+      border-radius: 12px;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      line-height: 0;
+    }
+    .pwa-infaq-modal-dialog .pwa-infaq-qr-img {
+      width: 152px;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+    }
+    .pwa-infaq-modal-cta {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #8d6110;
+    }
+    .pwa-infaq-modal-thanks {
+      margin: 0;
+      font-size: 0.88rem;
+      font-style: italic;
+      color: #1c2420;
+    }
+    .pwa-infaq-modal-pill {
+      display: inline-block;
+      padding: 0.22rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: #065f46;
+      background: rgba(4, 108, 78, 0.09);
+      border: 1px solid rgba(4, 108, 78, 0.28);
+    }
+    [data-theme="dark"] .pwa-infaq-modal-cta,
+    body.dark .pwa-infaq-modal-cta,
+    body.dark-theme .pwa-infaq-modal-cta {
+      color: #f0c965;
+    }
+    [data-theme="dark"] .pwa-infaq-modal-thanks,
+    body.dark .pwa-infaq-modal-thanks,
+    body.dark-theme .pwa-infaq-modal-thanks {
+      color: #f2e8dc;
+    }
+    [data-theme="dark"] .pwa-infaq-modal-pill,
+    body.dark .pwa-infaq-modal-pill,
+    body.dark-theme .pwa-infaq-modal-pill {
+      color: #f0c965;
+      background: rgba(240, 201, 101, 0.14);
+      border-color: rgba(240, 201, 101, 0.36);
+    }
+    .pwa-infaq-modal-close {
+      margin-top: 6px;
+      cursor: pointer;
+      padding: 7px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(4, 108, 78, 0.3);
+      background: rgba(4, 108, 78, 0.10);
+      color: #065f46;
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+    [data-theme="dark"] .pwa-infaq-modal-close,
+    body.dark .pwa-infaq-modal-close,
+    body.dark-theme .pwa-infaq-modal-close {
+      border-color: rgba(212, 175, 55, 0.42);
+      background: rgba(212, 175, 55, 0.16);
+      color: #fde68a;
+    }
+  </style>
 </head>
 
 <body>
@@ -542,18 +703,16 @@
           <p class="pwa-credit-line">✍️ Suntingan dan susunan web-PWA oleh: <strong>@Nagieb.SY</strong></p>
         </div>
         <div class="pwa-infaq-wrap">
-          <div class="pwa-infaq-card">
-            <div class="pwa-infaq-qr-frame">
-              <img src="./images/qr-infaq-duitnow.jpg"
-                alt="Kod QR DuitNow — Infaq &amp; Menyumbang Untuk Pembangunan Web" width="128" height="136"
-                class="pwa-infaq-qr-img" loading="lazy" />
-            </div>
-            <div class="pwa-infaq-copy">
-              <p class="pwa-infaq-cta">“Infaq &amp; Menyumbang Untuk Pembangunan Web”</p>
-              <p class="pwa-infaq-thanks">JazakumulLahu khairan.</p>
-              <span class="pwa-infaq-pill">Malaysia National QR · DuitNow</span>
-            </div>
-          </div>
+          <button type="button" class="pwa-infaq-trigger-pill" id="pwaInfaqOpenBtn" aria-haspopup="dialog" aria-controls="pwaInfaqModal">
+            <span class="pwa-infaq-seed-badge" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>
+            </span>
+            <span>Wakaf Ilmu &amp; Infaq Pembangunan Web</span>
+            <span class="pwa-infaq-buddy-qr">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>
+              <span>Papar QR</span>
+            </span>
+          </button>
         </div>
       </footer>
     </main>
@@ -851,6 +1010,33 @@
 
   <div id="toast-live" class="toast-banner" role="status" aria-live="polite" hidden></div>
   <script defer src="./js/baqarah-player.js?v=1"></script>
+
+  <div class="pwa-infaq-modal-backdrop" id="pwaInfaqModal" role="dialog" aria-modal="true" aria-labelledby="pwaInfaqModalTitle">
+    <div class="pwa-infaq-modal-dialog">
+      <div class="pwa-infaq-qr-frame">
+        <img src="./images/qr-infaq-duitnow.jpg" alt="Kod QR DuitNow — Infaq &amp; Menyumbang Untuk Pembangunan Web" width="152" height="162" class="pwa-infaq-qr-img" loading="lazy" />
+      </div>
+      <p class="pwa-infaq-modal-cta" id="pwaInfaqModalTitle">“Infaq &amp; Menyumbang Untuk Pembangunan Web”</p>
+      <p class="pwa-infaq-modal-thanks">JazakumulLahu khairan wa barakalLahu fi malik.</p>
+      <span class="pwa-infaq-modal-pill">Malaysia National QR · DuitNow</span>
+      <button type="button" class="pwa-infaq-modal-close" id="pwaInfaqCloseBtn">✕ Tutup</button>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var openBtn = document.getElementById('pwaInfaqOpenBtn');
+      var modal = document.getElementById('pwaInfaqModal');
+      var closeBtn = document.getElementById('pwaInfaqCloseBtn');
+      if (!openBtn || !modal) return;
+      function setOpen(on) { modal.classList.toggle('open', !!on); }
+      openBtn.addEventListener('click', function () { setOpen(true); });
+      if (closeBtn) closeBtn.addEventListener('click', function () { setOpen(false); });
+      modal.addEventListener('click', function (e) { if (e.target === modal) setOpen(false); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('open')) setOpen(false);
+      });
+    })();
+  </script>
 </body>
 
 </html>
